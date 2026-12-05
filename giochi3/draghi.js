@@ -173,6 +173,8 @@ class Draghi {
     if (this.rispostaIA) { const r = this.rispostaIA; this.rispostaIA = null; this.applicaRisposta(r); return true; }
     // per sicurezza: "il master scrive" senza nessuna richiesta in corso non deve bloccare il tavolo
     if (this.attesaIA && !this.ultimaRichiesta && !this.attesaDM) { this.attesaIA = false; return true; }
+    // il racconto che l'IA sta scrivendo: si manda a tutti man mano che cresce (ogni 400 ms al massimo)
+    if (this.attesaIA && !this.attesaDM && this.anteprimaIA && this.anteprimaIA !== this.anteprimaMandata) { this.anteprimaMandata = this.anteprimaIA; return true; }
     if (this.attesaIA) return cambiato;
     if (this.erroreIA && this.ultimaRichiesta && this.tentativi < 3 && !this.attesaIA) { this.ripeti(); return true; }
     if (this.fase === 'combattimento' && this.combattimento) {
@@ -380,15 +382,15 @@ class Draghi {
     const messaggio = `${this.contesto()}\n\n=== ADESSO ===\n${richiesta}`;
     const lv = Math.round(this.pgVivi().reduce((s, i) => s + this.pg[i].livello, 0) / Math.max(1, this.pgVivi().length));
     return this.chiave && this.fetch
-      ? MASTER.chiamaGemini({ chiave: this.chiave, sistema: this.sistema(), messaggi: [{ ruolo: 'giocatori', testo: messaggio }], fetch: this.fetch, maxToken: this.lunghezza === 'lunghe' ? 6000 : 4096 }).then((r) => (r.errore ? { errore: r.errore } : MASTER.leggiRisposta(r.testo)))
+      ? MASTER.chiamaGemini({ chiave: this.chiave, sistema: this.sistema(), messaggi: [{ ruolo: 'giocatori', testo: messaggio }], fetch: this.fetch, maxToken: this.lunghezza === 'lunghe' ? 6000 : 4096, parziale: (t) => { this.anteprimaIA = MASTER.anteprima(t); } }).then((r) => (r.errore ? { errore: r.errore } : MASTER.leggiRisposta(r.testo)))
       : this.cp ? Promise.resolve(this.masterRiservaIncubo(tipo))
       : Promise.resolve(MASTER.masterRiserva({ pazza: this.pazza, inizio: tipo === 'inizio', esiti: tipo === 'esiti' ? this.ultimiEsiti : null, livello: lv, luogo: (this.mondo.luoghi.find((l) => l.id === this.posizione) || {}).nome }));
   }
   chiamaMaster() {
     const io = this.ultimaRichiesta;
-    this.attesaIA = true;
+    this.attesaIA = true; this.anteprimaIA = ''; this.anteprimaMandata = '';
     const fai = this.promessaMaster(io.tipo, io.richiesta);
-    fai.then((r) => { if (this.ultimaRichiesta !== io) return; this.attesaIA = false; if (r.errore) { this.erroreIA = r.errore; this.tentativi++; this.storia.pop(); } else { this.tentativi = 0; this.rispostaIA = r; } })
+    fai.then((r) => { if (this.ultimaRichiesta !== io) return; this.attesaIA = false; this.anteprimaIA = ''; if (r.errore) { this.erroreIA = r.errore; this.tentativi++; this.storia.pop(); } else { this.tentativi = 0; this.rispostaIA = r; } })
       .catch(() => { this.attesaIA = false; this.erroreIA = 'il master non risponde'; this.tentativi++; this.storia.pop(); });
   }
   ripeti() { const u = this.ultimaRichiesta; if (!u) return; this.erroreIA = null; this.chiediMaster(u.tipo, u.richiesta, { ia: u.ia }); }
@@ -630,7 +632,7 @@ class Draghi {
       if (fatti.length) {
         this.attesaRacconto = true;
         const msg = `Combattimento in corso (${r === fino ? `round ${r}` : `round ${r}-${fino}`}). Ecco cosa è successo secondo le regole (già deciso, non cambiarlo):\n${fatti.join('\n')}\nRaccontalo in modo vivido e cinematografico, in 3-6 frasi, senza aggiungere esiti diversi. Rispondi in JSON con solo {"narrazione": "…"}.`;
-        MASTER.chiamaGemini({ chiave: this.chiave, sistema: this.sistema(), messaggi: [{ ruolo: 'giocatori', testo: `${this.contesto()}\n\n=== ADESSO ===\n${msg}` }], fetch: this.fetch, maxToken: 1200 })
+        MASTER.chiamaGemini({ chiave: this.chiave, sistema: this.sistema(), messaggi: [{ ruolo: 'giocatori', testo: `${this.contesto()}\n\n=== ADESSO ===\n${msg}` }], fetch: this.fetch, maxToken: 1200, pensiero: 'minimal' })
           .then((x) => { this.attesaRacconto = false; if (!x.errore) this.raccontoPronto = MASTER.leggiRisposta(x.testo); })
           .catch(() => { this.attesaRacconto = false; });
       }
@@ -713,7 +715,7 @@ class Draghi {
       dm: this.dm, dmAuto: this.dmAuto, attesaDM: !!this.attesaDM, dmInfo: this.vistaDm(p),
       // stesso computer: quello che cambia da un giocatore all'altro (il browser mostra quello di chi ha il computer)
       locali: this.locali, perPosto: p === this.host && this.locali.length ? Object.fromEntries(this.locali.map((k) => [k, { suggerite: this.suggerite[k], tirati: this.tirati[k] ? this.tirati[k].valori : null, tiriFatti: this.tirati[k] ? this.tirati[k].volte : 0, mioPg: this.pg[k] ? this.pg[k].uid : null, mioId: this.pg[k] ? this.pg[k].uid : null }])) : null,
-      iaAttiva: !!(this.chiave && this.fetch), attesaIA: this.attesaIA, attesaLibera: !!this.attesaLibera, erroreIA: this.erroreIA, idea: this.idea,
+      iaAttiva: !!(this.chiave && this.fetch), attesaIA: this.attesaIA, anteprimaIA: this.attesaIA && !this.attesaDM ? (this.anteprimaMandata || '').slice(0, 9000) : '', attesaLibera: !!this.attesaLibera, erroreIA: this.erroreIA, idea: this.idea,
       suggerite: this.suggerite[p], tirati: this.tirati[p] ? this.tirati[p].valori : null, tiriFatti: this.tirati[p] ? this.tirati[p].volte : 0,
       pg: this.pg, mioPg: mio ? mio.uid : null,
       racconto: this.racconto.slice(-120), scelte: this.scelte, atmosfera: this.atmosfera,

@@ -85,39 +85,107 @@ function regoleBrevi(MOSTRI, CONDIZIONI) {
 - Esperienza tipica per livello del gruppo: un incontro medio vale circa 50-100 PX per personaggio al 1° livello, 300-500 al 5°. Una missione completata dà PX e ricompense. Dai l'ispirazione per una bella interpretazione.`;
 }
 
-async function chiamaGemini({ chiave, sistema, messaggi, fetch: f, temperatura = 0.95, maxToken = 4096, json = true, log = console, modelli = MODELLI }) {
+// VELOCITÀ (05/12/2026): i modelli Gemini 3.x di base "pensano" a lungo prima di scrivere (decine di secondi per
+// un racconto). Al master basta pensare poco: "low" per il racconto con le regole, "minimal" per i testi brevi.
+// Se Google non accetta il campo (modello vecchio), si riprova subito senza e non lo si manda più a quel modello.
+// Con `parziale` la risposta arriva a pezzi (streaming): il gioco fa vedere il racconto mentre l'IA lo scrive.
+const PENSIERO = 'low';
+const PRIMO_PEZZO_MS = 30000; // in streaming: se in 30 secondi non arriva niente si passa al modello dopo
+const senzaPensiero = new Set();
+
+function corpoGemini({ sistema, messaggi, temperatura, maxToken, json, pensiero, modello }) {
+  const gen = { temperature: temperatura, maxOutputTokens: maxToken, ...(json ? { responseMimeType: 'application/json' } : {}) };
+  if (pensiero && !senzaPensiero.has(modello)) gen.thinkingConfig = { thinkingLevel: pensiero };
+  return JSON.stringify({
+    systemInstruction: { parts: [{ text: sistema }] },
+    contents: messaggi.map((m) => ({ role: m.ruolo === 'master' ? 'model' : 'user', parts: [{ text: m.testo }] })),
+    generationConfig: gen,
+    safetySettings: SICUREZZA,
+  });
+}
+// il testo (senza i "pensieri") di un pezzo della risposta di Gemini
+function testoDi(dati) {
+  const c = dati && Array.isArray(dati.candidates) ? dati.candidates[0] : null;
+  return c && c.content && Array.isArray(c.content.parts) ? c.content.parts.filter((p) => typeof p.text === 'string' && !p.thought).map((p) => p.text).join('') : '';
+}
+// legge lo streaming SSE ("data: {…}" una riga per pezzo); avvisa `parziale` col testo arrivato fin qui
+async function leggiFlusso(res, parziale, primo) {
+  let testo = '', blocco = null, resto = '';
+  const pezzo = (riga) => {
+    const r = riga.trim();
+    if (!r.startsWith('data:')) return;
+    let d = null; try { d = JSON.parse(r.slice(5).trim()); } catch (e) { return; }
+    const t = testoDi(d);
+    if (d && d.promptFeedback && d.promptFeedback.blockReason) blocco = d.promptFeedback.blockReason;
+    if (t) { testo += t; try { parziale(testo); } catch (e) { /* l'anteprima non deve fermare la risposta */ } }
+  };
+  if (res.body && typeof res.body.getReader === 'function') {
+    const lettore = res.body.getReader();
+    const dec = new TextDecoder();
+    for (;;) {
+      const { done, value } = await lettore.read();
+      if (done) break;
+      primo();
+      resto += dec.decode(value, { stream: true });
+      const righe = resto.split(/\r?\n/); resto = righe.pop();
+      righe.forEach(pezzo);
+    }
+    resto += dec.decode(); if (resto) pezzo(resto);
+  } else {
+    // risposta tutta insieme (prove senza rete): un oggetto o un elenco di pezzi
+    primo();
+    const d = await res.json();
+    for (const x of Array.isArray(d) ? d : [d]) pezzo(`data: ${JSON.stringify(x)}`);
+  }
+  return { testo, blocco };
+}
+
+async function chiamaGemini({ chiave, sistema, messaggi, fetch: f, temperatura = 0.95, maxToken = 4096, json = true, log = console, modelli = MODELLI, pensiero = PENSIERO, parziale = null }) {
   const fx = f || (typeof fetch === 'function' ? fetch : null);
   if (!chiave || !fx) return { errore: 'manca la chiave' };
   for (let i = 0; i < modelli.length; i++) {
+    const modello = modelli[i];
     const ctl = typeof AbortController === 'function' ? new AbortController() : null;
     const timer = setTimeout(() => { if (ctl) ctl.abort(); }, TIMEOUT_MS);
+    let attesaPrimo = parziale ? setTimeout(() => { if (ctl) ctl.abort(); }, PRIMO_PEZZO_MS) : null;
+    const primo = () => { clearTimeout(attesaPrimo); attesaPrimo = null; };
     try {
-      const res = await fx(URL_BASE + encodeURIComponent(modelli[i]) + ':generateContent', {
+      const chiedi = () => fx(URL_BASE + encodeURIComponent(modello) + (parziale ? ':streamGenerateContent?alt=sse' : ':generateContent'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': chiave },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: sistema }] },
-          contents: messaggi.map((m) => ({ role: m.ruolo === 'master' ? 'model' : 'user', parts: [{ text: m.testo }] })),
-          generationConfig: { temperature: temperatura, maxOutputTokens: maxToken, ...(json ? { responseMimeType: 'application/json' } : {}) },
-          safetySettings: SICUREZZA,
-        }),
+        body: corpoGemini({ sistema, messaggi, temperatura, maxToken, json, pensiero, modello }),
         signal: ctl ? ctl.signal : undefined,
       });
-      if (res.status === 404) { log.warn(`[draghi] il modello ${modelli[i]} non c'è: provo il prossimo`); continue; }
+      let res = await chiedi();
+      // il modello non conosce il livello di pensiero: si riprova senza
+      if (res.status === 400 && pensiero && !senzaPensiero.has(modello)) { senzaPensiero.add(modello); log.warn(`[draghi] ${modello} non accetta thinkingLevel: riprovo senza`); res = await chiedi(); }
+      if (res.status === 404) { log.warn(`[draghi] il modello ${modello} non c'è: provo il prossimo`); continue; }
       // troppe richieste: il limite è per modello, quindi si prova il prossimo (di solito il "lite" ha ancora spazio)
-      if (res.status === 429) { log.warn(`[draghi] troppe richieste per ${modelli[i]}: provo il prossimo`); if (i < modelli.length - 1) continue; return { errore: 'Google dice che ci sono troppe richieste: riprovo tra poco', riprova: true }; }
+      if (res.status === 429) { log.warn(`[draghi] troppe richieste per ${modello}: provo il prossimo`); if (i < modelli.length - 1) continue; return { errore: 'Google dice che ci sono troppe richieste: riprovo tra poco', riprova: true }; }
       if (!res.ok) { log.warn(`[draghi] Gemini ha risposto ${res.status}`); if (i < modelli.length - 1) continue; return { errore: `il master non risponde (errore ${res.status})`, riprova: true }; }
-      const dati = await res.json();
-      const c = dati && Array.isArray(dati.candidates) ? dati.candidates[0] : null;
-      const testo = c && c.content && Array.isArray(c.content.parts) ? c.content.parts.filter((p) => typeof p.text === 'string' && !p.thought).map((p) => p.text).join('') : '';
-      if (!testo) { if (i < modelli.length - 1) continue; return { errore: dati && dati.promptFeedback && dati.promptFeedback.blockReason ? 'Google ha bloccato la richiesta' : 'il master non ha scritto niente', riprova: true }; }
-      return { testo, modello: modelli[i] };
+      let testo = '', blocco = null;
+      if (parziale) ({ testo, blocco } = await leggiFlusso(res, parziale, primo));
+      else { const dati = await res.json(); testo = testoDi(dati); blocco = dati && dati.promptFeedback && dati.promptFeedback.blockReason; }
+      if (!testo) { if (i < modelli.length - 1) continue; return { errore: blocco ? 'Google ha bloccato la richiesta' : 'il master non ha scritto niente', riprova: true }; }
+      return { testo, modello };
     } catch (e) {
       if (i < modelli.length - 1) continue;
       return { errore: e && e.name === 'AbortError' ? 'il master ci ha messo troppo' : 'il master non è raggiungibile', riprova: true };
-    } finally { clearTimeout(timer); }
+    } finally { clearTimeout(timer); clearTimeout(attesaPrimo); }
   }
   return { errore: 'nessun modello disponibile', riprova: true };
+}
+
+// l'anteprima del racconto mentre arriva (JSON ancora a metà): solo la narrazione, senza le chiavi
+function anteprima(testo) {
+  const t = String(testo || '').replace(/^\s*```(?:json)?\s*/, '');
+  if (/^\s*\{/.test(t)) {
+    const m = t.match(/"(?:narrazione|racconto|testo)"\s*:\s*"((?:[^"\\]|\\.)*)/);
+    if (!m) return '';
+    const v = m[1].replace(/\\u[0-9a-fA-F]{0,3}$/, '').replace(/\\$/, '');
+    try { return JSON.parse(`"${v}"`); } catch (e) { return v.replace(/\\n/g, '\n').replace(/\\"/g, '"').replace(/\\(.)/g, '$1'); }
+  }
+  return t.replace(/[{}]/g, '');
 }
 
 // dal testo della risposta all'oggetto (anche se l'IA ha messo il JSON dentro ```json … ``` o ha aggiunto testo)
@@ -194,4 +262,4 @@ function masterRiserva(stato) {
   return out;
 }
 
-module.exports = { istruzioni, regoleBrevi, chiamaGemini, leggiRisposta, normalizza, masterRiserva, AMBIENTAZIONI, MODELLI };
+module.exports = { istruzioni, regoleBrevi, chiamaGemini, anteprima, leggiRisposta, normalizza, masterRiserva, AMBIENTAZIONI, MODELLI };

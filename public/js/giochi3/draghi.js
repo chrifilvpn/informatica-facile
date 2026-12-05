@@ -111,7 +111,7 @@
     const ultimo = ui.drUltimaVoce || 0;
     const voci = p.racconto.map((v) => voce(ctx, v, v.id > ultimo && trascorso(ctx.ui, `dr-v${v.id}`) < 1500)).join('');
     const vuoto = !p.racconto.length ? '<p class="dr-vuoto">La storia sta per cominciare…</p>' : '';
-    return `<div class="dr-storia ${soloLettura ? 'compatta' : ''}" data-scorri="storia">${vuoto}${voci}${p.attesaIA && !soloLettura && !(p.attesaDM && DM().sonoDm(ctx)) ? '<div class="dr-voce dr-scrive"><span class="dr-piuma">🪶</span> Il master sta scrivendo<span class="dr-puntini"><i>.</i><i>.</i><i>.</i></span></div>' : ''}</div>`;
+    return `<div class="dr-storia ${soloLettura ? 'compatta' : ''}" data-scorri="storia">${vuoto}${voci}${p.attesaIA && !soloLettura && !(p.attesaDM && DM().sonoDm(ctx)) ? (p.anteprimaIA ? `<article class="dr-voce dr-master dr-anteprima">${formatta(p.anteprimaIA, p).replace(/<\/p>$/, ' <span class="dr-piuma">🪶</span></p>')}</article>` : '<div class="dr-voce dr-scrive"><span class="dr-piuma">🪶</span> Il master sta scrivendo<span class="dr-puntini"><i>.</i><i>.</i><i>.</i></span></div>') : ''}</div>`;
   }
   function luogoAttuale(p) { return p.mondo && p.mondo.luoghi.find((l) => l.id === p.mondo.posizione); }
   function testaStoria(ctx) {
