@@ -588,6 +588,7 @@ test/giochi3/draghi-master-solo.js
 test/giochi3/draghi-master.js
 test/giochi3/draghi-musica.js
 test/giochi3/draghi-stessopc.js
+test/giochi3/draghi-velocita.js
 test/giochi3/draghi-voce.js
 test/giochi3/draghi.js
 test/giochi3/escape.js

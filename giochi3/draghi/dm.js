@@ -274,7 +274,7 @@ const metodi = {
     const attesa = this.attesaDM ? `\n\nRICHIESTA IN ATTESA (i giocatori aspettano la risposta del master):\n${this.attesaDM.richiesta}` : this.liberaDM ? `\n\nAZIONE LIBERA DA GIUDICARE: ${this.liberaDM.chi} tenta «${this.liberaDM.testo}» (d20: ${this.liberaDM.d20})` : '';
     const prima = this.consigli.slice(-9, -1).map((c) => `${c.ruolo === 'dm' ? 'MASTER' : 'CONSIGLIERE'}: ${c.testo.slice(0, 800)}`).join('\n');
     const msg = `${this.contesto()}${attesa}\n\nFASE: ${this.fase}${this.combattimento ? ` (combattimento, round ${this.combattimento.round})` : ''}\n${prima ? `\nDOMANDE DI PRIMA:\n${prima}\n` : ''}\n=== IL MASTER CHIEDE ===\n${domanda}`;
-    return MASTER.chiamaGemini({ chiave: this.chiave, sistema: `${CONSIGLIERE}\n\n${this.sistema()}`, messaggi: [{ ruolo: 'giocatori', testo: msg }], fetch: this.fetch, json: false, temperatura: 0.8, maxToken: 1500 })
+    return MASTER.chiamaGemini({ chiave: this.chiave, sistema: `${CONSIGLIERE}\n\n${this.sistema()}`, messaggi: [{ ruolo: 'giocatori', testo: msg }], fetch: this.fetch, json: false, temperatura: 0.8, maxToken: 1500, pensiero: 'minimal' })
       .then((r) => (r.errore ? `⚠️ ${r.errore}. Intanto: ${this.consiglioRiserva(domanda)}` : String(r.testo || '').trim() || '…'));
   },
   // il testo grossolano del master -> racconto curato (o, senza IA, solo sistemato: maiuscole, spazi, punto finale)
@@ -282,7 +282,7 @@ const metodi = {
     if (!(this.chiave && this.fetch)) return Promise.resolve({ testo: sistemaTesto(testo), riserva: true });
     const tono = this.pazza ? 'MODALITÀ PAZZA: racconto comico, esagerato e assurdo, che fa ridere. Parolacce e volgarità del master restano (anzi, falle rendere ancora di più).' : this.cp ? 'Ambientazione HORROR: tono teso, cupo e opprimente, frasi brevi.' : `Tono dell'ambientazione: ${this.ambientazione || 'fantasy classico'}.`;
     const msg = `${this.contesto()}\n\n${tono}${this.lunghezza === 'brevi' ? ' Il tavolo vuole racconti brevi: resta corto.' : ''}\n\n=== IL MASTER HA SCRITTO (da riscrivere) ===\n${testo}`;
-    return MASTER.chiamaGemini({ chiave: this.chiave, sistema: RISCRITTORE, messaggi: [{ ruolo: 'giocatori', testo: msg }], fetch: this.fetch, json: false, temperatura: 0.8, maxToken: 2000 })
+    return MASTER.chiamaGemini({ chiave: this.chiave, sistema: RISCRITTORE, messaggi: [{ ruolo: 'giocatori', testo: msg }], fetch: this.fetch, json: false, temperatura: 0.8, maxToken: 2000, pensiero: 'minimal' })
       .then((r) => {
         const nuovo = r.errore ? '' : pulisciRiscritto(r.testo);
         return nuovo ? { testo: nuovo.slice(0, 9000) } : { errore: r.errore || 'l\'IA non ha scritto niente' };

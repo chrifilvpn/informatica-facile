@@ -789,7 +789,7 @@ class TempoReale {
 Vicino a ${pg.nome}: ${vicini.length ? vicini.map((v) => `${v.nome}${v.androide ? ' (androide)' : ''} a ${Math.round(v.d * 1.5)} m`).join(', ') : 'nessuno in vista'}. ${c && c.fuori && dist(c, p) < 20 ? `${c.ref.nome} è a ${Math.round(dist(c, p) * 1.5)} m (${c.stato}).` : 'La creatura non è in vista.'}
 ${pg.nome} (${pg.classe}, ${pg.pf}/${pg.pfMax} PF, paura ${g.incubo.stato[p.posto].paura}/10) scrive: «${testo}».
 Racconta l'esito in 1-3 frasi brevi, in italiano, al presente (i PNG parlano tra «»). Non muovere personaggi né creature, non dare oggetti: lo fa il gioco. Rispondi SOLO in JSON: {"narrazione": "…", "rumore": 0-5, "paura": -2..2}`;
-      MASTER.chiamaGemini({ chiave: g.chiave, sistema: g.sistema(), messaggi: [{ ruolo: 'giocatori', testo: msg }], fetch: g.fetch, maxToken: 600 })
+      MASTER.chiamaGemini({ chiave: g.chiave, sistema: g.sistema(), messaggi: [{ ruolo: 'giocatori', testo: msg }], fetch: g.fetch, maxToken: 600, pensiero: 'minimal' })
         .then((x) => {
           let o = null;
           if (!x.errore) { const t = String(x.testo || ''); try { o = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch (e) { o = { narrazione: MASTER.leggiRisposta(t).narrazione }; } }
