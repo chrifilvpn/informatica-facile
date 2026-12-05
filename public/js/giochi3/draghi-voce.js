@@ -64,7 +64,7 @@
   }
 
   // ---------- chi ascolta: cosa è già stato letto ----------
-  const S = { letto: null, inGioco: false };
+  const S = { letto: null, inGioco: false, gia: '' }; // gia: la parte del racconto in arrivo già messa in coda
   function acceso() {
     const b = document.getElementById('suono');
     return voglia && S.inGioco && !(window.Boss && window.Boss.attivo) && !(b && b.getAttribute('aria-pressed') === 'false');
@@ -80,8 +80,26 @@
     if (S.letto == null || ultimo < S.letto) { S.letto = ultimo; return; }
     const nuove = voci.filter((v) => v.id > S.letto);
     S.letto = Math.max(S.letto, ultimo);
-    if (!acceso()) return;
-    for (const v of nuove) metti(v.testo);
+    if (!acceso()) { S.gia = ''; return; }
+    for (const v of nuove) {
+      // la prima parte l'ha già letta mentre il master scriveva: si legge solo il resto
+      if (S.gia && v.testo.startsWith(S.gia)) { metti(v.testo.slice(S.gia.length)); S.gia = ''; continue; }
+      S.gia = '';
+      metti(v.testo);
+    }
+    // il master sta ancora scrivendo: si leggono subito le frasi già finite (così la voce parte prima)
+    if (p.attesaIA && p.anteprimaIA) {
+      const t = p.anteprimaIA;
+      if (!t.startsWith(S.gia)) S.gia = '';
+      const fine = fineFrasi(t);
+      if (fine > S.gia.length) { metti(t.slice(S.gia.length, fine), { aCapo: /^\s*\n/.test(t.slice(fine)) }); S.gia = t.slice(0, fine); }
+    } else if (!p.attesaIA) S.gia = '';
+  }
+  // dove finisce l'ultima frase completa (un punto seguito da uno spazio o da un a capo)
+  function fineFrasi(t) {
+    let fine = 0;
+    for (const m of t.matchAll(/[.!?…]+[»”"’)]*(?=\s)/g)) fine = m.index + m[0].length;
+    return fine;
   }
 
   // ---------- la coda e il lettore ----------
@@ -94,8 +112,11 @@
     if (R.ac.state === 'suspended' && R.ac.resume) R.ac.resume().catch(() => {});
     return R.ac;
   }
-  function metti(testo) {
-    for (const f of frasi(testo)) R.coda.push({ ...f, audio: null });
+  function metti(testo, { aCapo = true } = {}) {
+    const fr = frasi(testo);
+    // un pezzo che si ferma a metà paragrafo: dopo l'ultima frase la pausa breve, non quella del paragrafo
+    if (!aCapo && fr.length) fr[fr.length - 1].pausa = PAUSA_FRASE;
+    for (const f of fr) R.coda.push({ ...f, audio: null });
     if (R.coda.length > 60) R.coda.splice(0, R.coda.length - 60); // si è rimasti molto indietro: si salta il vecchio
     prepara();
     if (!R.gira) leggi();

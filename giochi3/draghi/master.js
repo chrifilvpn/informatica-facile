@@ -70,7 +70,7 @@ RISPONDI SOLO CON UN OGGETTO JSON (niente testo fuori dal JSON) con queste chiav
   ],
   "combattimento": {"nemici": [{"id": "goblin", "n": 3}, {"nome": "Bestia d'ombra", "pf": 45, "ca": 14, "gs": 3, "attacchi": [{"nome": "Artigli", "bonus": 5, "danno": "2d6+3", "tipo": "taglio"}], "multi": 2, "resistente": [], "immune": [], "simbolo": "🐾", "colore": "#3a2a4a", "descrizione": "…"}], "scena": "dungeon|grotta|foresta|villaggio|taverna|cripta|palude|montagna|strada|castello", "luce": "giorno|buio|torce", "sorpresa": "gruppo|nemici|null"},
   "scelte": ["idea 1", "idea 2", "idea 3"],
-  "diario": "solo se è successo qualcosa di importante: il diario della campagna aggiornato e riassunto (massimo 1500 caratteri)",
+  "diario": "solo se è successo qualcosa di importante: il diario della campagna aggiornato e riassunto (massimo 1000 caratteri, solo i fatti che contano)",
   "atmosfera": "calma|tensione|battaglia|mistero|festa|orrore|viaggio"
 }
 Chiavi delle abilità: acrobazia, animali, arcano, atletica, furtivita, indagare, inganno, intimidire, intrattenere, intuizione, medicina, natura, percezione, persuasione, rapidita, religione, sopravvivenza, storia. Caratteristiche: for, des, cos, int, sag, car.

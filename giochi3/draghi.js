@@ -147,6 +147,8 @@ class Draghi {
     if (this.fase === 'caduti') return this.cadutiDa + ATTESA_REVIVE;
     if (this.attesaIaDm()) return Date.now() + 400;
     if (this.fase === 'reale') return null;
+    // mentre il racconto arriva a pezzi si manda più spesso (la voce legge le frasi appena finite)
+    if (this.attesaIA && !this.attesaDM && this.anteprimaIA) return Date.now() + 250;
     if ((this.attesaIA && !this.attesaDM) || this.attesaRacconto || this.attesaLibera || this.liberaPronta) return Date.now() + 400;
     if (this.erroreIA && this.ultimaRichiesta && this.tentativi < 3) return Date.now() + 6000;
     if (this.fase === 'combattimento' && this.combattimento) {
