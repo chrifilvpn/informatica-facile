@@ -129,5 +129,23 @@ function carica() {
     assert.strictEqual(n, prima, 'mentre è giù non si chiama Edge (il browser usa la sua voce)');
     assert.strictEqual(String((await voce.leggi('Ciao a tutti.', 'diego', 'e')).audio), 'Ciao a tutti.', 'le frasi in memoria si sentono anche con Edge giù');
   }
+  // il racconto in arrivo (streaming): si leggono subito le frasi finite, poi a racconto completo solo il resto
+  {
+    const { VO, chieste } = carica();
+    const p = { racconto: [{ id: 1, tipo: 'sistema', testo: 'Pronti.' }], attesaIA: true, anteprimaIA: '' };
+    VO.aggiorna({ partita: p });
+    p.anteprimaIA = 'La porta si apre. Dentro c'; VO.aggiorna({ partita: p });
+    await new Promise((ok) => setImmediate(ok));
+    assert.deepStrictEqual(chieste, ['La porta si apre.'], `subito la prima frase: ${chieste}`);
+    p.anteprimaIA = 'La porta si apre. Dentro c\'è buio. Un rumore'; VO.aggiorna({ partita: p });
+    p.anteprimaIA = 'La porta si apre. Dentro c\'è buio. Un rumore'; VO.aggiorna({ partita: p });
+    await new Promise((ok) => setImmediate(ok));
+    assert.deepStrictEqual(chieste, ['La porta si apre.', 'Dentro c\'è buio.'], `niente doppioni: ${chieste}`);
+    p.attesaIA = false; p.anteprimaIA = '';
+    p.racconto.push({ id: 2, tipo: 'master', testo: 'La porta si apre. Dentro c\'è buio. Un rumore di passi.' });
+    VO.aggiorna({ partita: p });
+    for (let k = 0; k < 5; k++) await new Promise((ok) => setImmediate(ok));
+    assert.deepStrictEqual(chieste, ['La porta si apre.', 'Dentro c\'è buio.', 'Un rumore di passi.'], `solo il resto: ${chieste}`);
+  }
   console.log('✓ Draghi e Segrete, voce narrante: Edge (token, SSML, audio), memoria e limiti, testo pulito, frasi in coda');
 })().catch((e) => { console.error(e); process.exit(1); });
