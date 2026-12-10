@@ -79,7 +79,7 @@ const { GIOCHI } = require('../../giochi');
     // "sconfitta/sconfitti/sconfitto" secondo il nome
     assert.deepStrictEqual(LIVELLI.map((l) => l.vinta), ['sconfitta', 'sconfitti', 'sconfitti', 'sconfitti', 'sconfitti', 'sconfitta', 'sconfitto', 'sconfitta']);
     g.vinto = 0; g.chiudi();
-    assert.ok(/Medusa, regina del Chaos sconfitta!/.test(g.risultato.titolo), g.risultato.titolo);
+    assert.ok(/Medusa, regina del Caos sconfitta!/.test(g.risultato.titolo), g.risultato.titolo);
     const g2 = M.crea({ n: 1, opzioni: { livello: 2 }, bot: [null] }); g2.vinto = 0; g2.chiudi();
     assert.ok(/Arcieri del bosco sconfitti!/.test(g2.risultato.titolo), g2.risultato.titolo);
   }
