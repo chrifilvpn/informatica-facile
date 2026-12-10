@@ -1,4 +1,4 @@
-// TIGERBALL: giungla vista di lato, la fionda, le palline tigrate (una per giocatore, gli altri un po' trasparenti),
+// CANESTRO TIGRATO: giungla vista di lato, la fionda, le palline tigrate (una per giocatore, gli altri un po' trasparenti),
 // il cesto con le orecchie da tigre. Si mira trascinando all'indietro; la linea tratteggiata mostra l'inizio del volo.
 (() => {
   const { COLORI } = window.Arena;

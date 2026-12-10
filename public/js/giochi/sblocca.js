@@ -1,4 +1,4 @@
-// SBLOCCA IL BLOCCO (Unblock Me): griglia di legno 6×6 con i blocchi da trascinare (mouse o dito) lungo il loro verso.
+// SBLOCCA IL BLOCCO: griglia di legno 6×6 con i blocchi da trascinare (mouse o dito) lungo il loro verso.
 // La griglia è un elemento che resta vivo tra un aggiornamento e l'altro (come il canvas dei giochi d'azione), così un
 // trascinamento non si interrompe quando arrivano le mosse degli altri giocatori.
 (() => {

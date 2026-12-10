@@ -1,19 +1,19 @@
-// ALIEN: ISOLATION 3D — i modelli fatti a codice degli altri pericoli: il Working Joe (l'androide della Seegson:
-// pelle di gomma grigia, tuta da lavoro, occhi arancioni che brillano), il facehugger (otto dita ossute e la coda)
+// STAZIONE ABISSO 3D — i modelli fatti a codice degli altri pericoli: il robot (l'androide della Compagnia:
+// pelle di gomma grigia, tuta da lavoro, occhi arancioni che brillano), il ragno parassita (otto dita ossute e la coda)
 // e l'uovo (che si apre a quattro petali). Animazioni procedurali: camminata rigida, stretta al collo, bruciato;
 // corsa a zampette e salto; l'uovo che pulsa e si apre. Unità: metri.
 import * as THREE from '/js/three.module.min.js';
 
 const mat = (color, roughness = 0.7, metalness = 0.05, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
 
-// ---------- il Working Joe ----------
+// ---------- il robot ----------
 export function joe() {
   const gomma = mat(0x9a9890, 0.55, 0.05), tuta = mat(0x4e5a4a, 0.85), scuro = mat(0x2a2c2a, 0.6, 0.3);
   const occhio = new THREE.MeshBasicMaterial({ color: 0xff8a20, toneMapped: false });
   const gr = new THREE.Group();
   const bacino = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.2, 0.24), tuta); bacino.position.y = 0.95; gr.add(bacino);
   const busto = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.55, 0.28), tuta); busto.position.y = 1.32; gr.add(busto);
-  const pettorina = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.12, 0.02), mat(0xc8b860, 0.5)); pettorina.position.set(0, 1.45, 0.15); gr.add(pettorina); // la targhetta Seegson
+  const pettorina = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.12, 0.02), mat(0xc8b860, 0.5)); pettorina.position.set(0, 1.45, 0.15); gr.add(pettorina); // la targhetta la Compagnia
   const collo = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.12, 10), gomma); collo.position.y = 1.65; gr.add(collo);
   const testa = new THREE.Group(); testa.position.y = 1.8; gr.add(testa);
   const cranio = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), gomma); cranio.scale.set(0.9, 1.15, 1); testa.add(cranio);
@@ -53,7 +53,7 @@ export function joe() {
   return { oggetto: gr, aggiorna };
 }
 
-// ---------- il facehugger ----------
+// ---------- il ragno parassita ----------
 export function facehugger() {
   const pelle = mat(0xc9b88a, 0.45, 0.1, { emissive: 0x150f05 }), dita = mat(0xb8a87a, 0.5);
   const gr = new THREE.Group();

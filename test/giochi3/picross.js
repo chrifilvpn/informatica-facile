@@ -1,4 +1,4 @@
-// PICROSS A COLORI: indizi con i colori, risolutore di una fila (confronto con tutte le file possibili), ogni disegno
+// NONOGRAM A COLORI: indizi con i colori, risolutore di una fila (confronto con tutte le file possibili), ogni disegno
 // si risolve con la logica (con le caselle scoperte), mosse, aiuto e sfide tra computer.
 const assert = require('assert');
 process.env.TEST_VELOCE = process.env.TEST_VELOCE || '1';
@@ -74,5 +74,5 @@ assert.deepStrictEqual(PL.indiziFila([0, 0, 0]), []);
     primi[liv[g.risultato.vincitori[0]]]++;
   }
   assert.ok(primi.difficile > primi.facile, JSON.stringify(primi));
-  console.log(`✓ Picross a colori: indizi colorati, risolutore delle file controllato con tutte le file possibili, ${DISEGNI.length} disegni risolvibili con la logica (anche specchiati), mosse, aiuto; ${N} sfide tra computer: primi f/m/d ${primi.facile}/${primi.medio}/${primi.difficile} (${Date.now() - t0} ms)`);
+  console.log(`✓ Nonogram a colori: indizi colorati, risolutore delle file controllato con tutte le file possibili, ${DISEGNI.length} disegni risolvibili con la logica (anche specchiati), mosse, aiuto; ${N} sfide tra computer: primi f/m/d ${primi.facile}/${primi.medio}/${primi.difficile} (${Date.now() - t0} ms)`);
 }

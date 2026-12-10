@@ -1,4 +1,4 @@
-// MIGLIORIE dei giochi d'azione e Squid Game (novembre 2026): righe del Tetris animate, punti del round in corso di
+// MIGLIORIE dei giochi d'azione e Sfide estreme (novembre 2026): righe di Pioggia di blocchi animate, punti del round in corso di
 // Caselle colorate, conto alla rovescia di Monete in salita dopo il primo arrivato, mini classifica a fine round.
 const assert = require('assert');
 process.env.TEST_VELOCE = process.env.TEST_VELOCE || '1';
@@ -7,7 +7,7 @@ const path = require('path');
 const { GIOCHI } = require('../../giochi');
 const leggi = (f) => fs.readFileSync(path.join(__dirname, '../..', f), 'utf8');
 
-// ---- Tetris: le righe tolte arrivano al browser (tabellone di prima e quali righe) per mezzo secondo ----
+// ---- Pioggia di blocchi: le righe tolte arrivano al browser (tabellone di prima e quali righe) per mezzo secondo ----
 {
   const g = GIOCHI.tetris.crea({ n: 1, opzioni: {}, bot: [null] });
   const b = g.tab[0];
@@ -56,4 +56,4 @@ const leggi = (f) => fs.readFileSync(path.join(__dirname, '../..', f), 'utf8');
   const js = leggi('public/js/giochi/arena.js');
   assert.ok(/classificaRound/.test(js), 'arena.js disegna la classifica del round');
 }
-console.log('✓ Migliorie azione (novembre): righe del Tetris animate, punti del round di Caselle colorate, 15 secondi dopo il primo in Monete in salita, classifica di fine round');
+console.log('✓ Migliorie azione (novembre): righe di Pioggia di blocchi animate, punti del round di Caselle colorate, 15 secondi dopo il primo in Monete in salita, classifica di fine round');

@@ -128,7 +128,7 @@ module.exports = {
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     saltaAssenti: true,
     descrizione: 'Scambia due caramelle vicine per fare file di 3: con 4, 5 o a L nascono le caramelle speciali. Due minuti, stesso schema per tutti: chi fa più punti?',
-    alias: ['caramelle in fila', 'caramelle', 'candy crush', 'candy', 'match 3', 'tre in fila', 'dolcetti', 'bejeweled'],
+    alias: ['caramelle in fila', 'caramelle', 'match 3', 'tre in fila', 'dolcetti'],
     opzioni: [
       { id: 'durata', nome: 'Durata', valori: DURATE, etichette: ['2 minuti', '1 minuto', '3 minuti'], predefinito: 120 },
     ],

@@ -1,7 +1,7 @@
-// UNO: da 2 a 10 giocatori, una mano sola (vince chi finisce le carte).
+// Ultima carta: da 2 a 10 giocatori, una mano sola (vince chi finisce le carte).
 // Regole del sito: +2 si copre con +2 o +4, +4 si copre solo con +4 (le penalità si sommano);
 // 0 e 7 senza effetti; chi non può giocare pesca finché non trova una carta giocabile e la gioca;
-// si possono calare insieme più carte con lo stesso valore; chi resta con una carta senza aver detto UNO pesca 2.
+// si possono calare insieme più carte con lo stesso valore; chi resta con una carta senza aver detto ULTIMA! pesca 2.
 const { mescola } = require('./carte');
 const T = require('./trucco');
 
@@ -148,11 +148,11 @@ class Uno {
     this.colore = nera(carte[0]) ? a.colore : carte[n - 1].colore;
     this.ultima = { posto: p, carte: carte.map((c) => c.id) };
 
-    // UNO: chi resta con una carta deve averlo detto
+    // Ultima carta: chi resta con una carta deve averlo detto
     if (mano.length === 1 && !a.uno) {
       for (let k = 0; k < 2; k++) { const c = this.pesca1(); if (c) mano.push(c); }
-      this.annuncia(p, 'non ha detto UNO: pesca 2 carte', 'non hai detto UNO: peschi 2 carte');
-    } else if (mano.length === 1) this.annuncia(p, 'dice UNO!', 'UNO!', true);
+      this.annuncia(p, 'non ha detto ULTIMA!: pesca 2 carte', 'non hai detto ULTIMA!: peschi 2 carte');
+    } else if (mano.length === 1) this.annuncia(p, 'dice ULTIMA!', 'ULTIMA!', true);
 
     if (!mano.length) return this.chiudi(p);
 
@@ -278,7 +278,7 @@ function bot(g, p, livello) {
 module.exports = {
   meta: {
     id: 'uno',
-    nome: 'UNO',
+    nome: 'Ultima carta',
     tipo: 'tabellone',
     giocatori: [2, 3, 4, 5, 6, 7, 8, 9, 10],
     descrizione: 'Il classico: +2 su +2, +4 su +4, pesca finché non puoi giocare.',
@@ -291,7 +291,7 @@ module.exports = {
       '+2: il prossimo pesca 2 carte e salta il turno, a meno che non risponda con un altro +2 o con un +4: in quel caso le carte si sommano e passano al giocatore dopo. +4: si può coprire solo con un altro +4. Chi non risponde pesca tutte le carte accumulate e salta il turno.',
       'Se non hai carte giocabili premi Pesca: peschi una carta alla volta (le vedi arrivare una per una) finché non trovi una carta giocabile, e poi devi giocarla. Anche le carte di penalità dei +2 e +4 arrivano una alla volta.',
       'I +2 e i +4 non sono mai obbligatori. Se la carta giocabile che peschi è un +2 o un +4 puoi giocarla oppure tenerla (pulsante "Tienila") e passare il turno. E se le uniche carte giocabili che hai in mano sono +2 o +4, puoi comunque scegliere di pescare.',
-      'UNO: quando ti resta una sola carta devi dirlo. Il pulsante UNO! è sempre in basso a destra: premilo prima di giocare la penultima carta; se te ne dimentichi peschi 2 carte. Quando serve si illumina appena appena, quindi stai attento.',
+      'Ultima carta: quando ti resta una sola carta devi dirlo. Il pulsante ULTIMA! è sempre in basso a destra: premilo prima di giocare la penultima carta; se te ne dimentichi peschi 2 carte. Quando serve si illumina appena appena, quindi stai attento.',
       'Alla fine il vincitore prende i punti delle carte rimaste agli altri: numeri il loro valore, Salta/Inverti/+2 20 punti, Jolly e +4 50 punti.',
     ],
   },

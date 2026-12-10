@@ -162,7 +162,7 @@
 .cc-messaggio { margin: 0; font: 400 1.25rem var(--serif); text-align: center; }
 .cc-info { margin: 0; color: var(--tenue); font-size: .88rem; }
 
-/* ======================= BLOCK BLAST ======================= */
+/* ======================= INCASTRA I BLOCCHI ======================= */
 .bb { --bb-fondo: #232a55; --bb-vuota: #1a2046; --cella: min(9.2vw, 5.2vh, 46px);
   display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-start; justify-content: center; width: 100%; }
 .bb-principale { display: grid; justify-items: center; gap: .7rem; }
@@ -463,7 +463,7 @@
 .fw-tavolo.n8 .fw-giocata .fw-carta, .fw-tavolo.n9 .fw-giocata .fw-carta, .fw-tavolo.n10 .fw-giocata .fw-carta { --w: 36px; }
 .fw-tavolo.n8 .fw-ritratto, .fw-tavolo.n9 .fw-ritratto, .fw-tavolo.n10 .fw-ritratto { width: 2.6rem; height: 2.6rem; }
 
-/* ======================= WORDLE ======================= */
+/* ======================= PAROLA IN SEI ======================= */
 .wd { --wd-si: #3f9a62; --wd-quasi: #cf9f2e; --wd-no: #3c4a44; display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; align-items: flex-start; width: 100%; }
 .wd-centro { display: grid; justify-items: center; gap: .7rem; }
 .wd-info { margin: 0; color: var(--tenue); font-size: .9rem; }
@@ -559,7 +559,7 @@
 .sn-tela { display: block; border-radius: 10px; box-shadow: 0 10px 26px rgba(0, 0, 0, .35); touch-action: none; }
 .sn-nota { margin: 0; text-align: center; }
 
-/* ======================= TETRIS BATTLE ======================= */
+/* ======================= PIOGGIA DI BLOCCHI ======================= */
 .tt { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; align-items: flex-start; width: 100%; }
 .tt-gioco { display: flex; gap: .7rem; align-items: flex-start; }
 .tt-lato { display: grid; gap: .3rem; justify-items: center; min-width: 5rem; }
@@ -927,7 +927,7 @@ button.it-leva { cursor: pointer; }
 .ms-ogg.evidenzia { background: rgba(209, 154, 42, .3); }
 .ms-ogg.scelto { box-shadow: 0 0 0 3px var(--oro); }
 
-/* ======================= THE MIND ======================= */
+/* ======================= UNA MENTE SOLA ======================= */
 .mi { width: min(52rem, 100%); display: grid; justify-items: center; gap: .7rem; }
 .mi-testa { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: center; justify-content: center; }
 .mi-centro { width: 100%; min-height: 17rem; display: grid; place-items: center; }
@@ -976,7 +976,7 @@ button.it-leva { cursor: pointer; }
   .mi-centro { min-height: 13rem; }
 }
 
-/* ======================= FLIP 7 ======================= */
+/* ======================= SETTE DIVERSI ======================= */
 .f7 { width: min(64rem, 100%); display: grid; gap: .7rem; justify-items: center; }
 .f7-banco { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center; }
 .f7-mazzo { position: relative; display: grid; place-items: center; }
@@ -1068,7 +1068,7 @@ button.it-leva { cursor: pointer; }
 .so-cime svg { width: .7rem; height: .7rem; fill: currentColor; }
 @media (max-width: 600px) { .so-cime { display: none; } .so-riga { grid-template-columns: 5rem 1fr auto; } }
 
-/* ======================= ALLEGRO CHIRURGO ======================= */
+/* ======================= MANO FERMA ======================= */
 .ch { width: min(62rem, 100%); display: grid; justify-items: center; gap: .5rem; }
 .ch-box { width: 100%; display: grid; justify-items: center; }
 .ch-tela { display: block; border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, .4); touch-action: none; cursor: crosshair; }
@@ -1077,7 +1077,7 @@ button.it-leva { cursor: pointer; }
 .ch-riga { display: grid; grid-template-columns: 6rem 1fr 5.5rem; gap: .5rem; align-items: center; font-size: .85rem; }
 .ch-riga.mia span:first-child { color: var(--oro); font-weight: 700; }
 
-/* ======================= HUMAN BENCHMARK ======================= */
+/* ======================= SFIDA DEI RIFLESSI ======================= */
 .hb { width: min(46rem, 100%); display: grid; gap: .7rem; justify-items: center; }
 .hb-passi { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; list-style: none; margin: 0; padding: 0; }
 .hb-passi li { display: flex; gap: .3rem; align-items: center; padding: .25rem .6rem; border-radius: 999px; background: rgba(0, 0, 0, .22); color: var(--tenue); font-size: .82rem; }
@@ -1273,7 +1273,7 @@ button.it-leva { cursor: pointer; }
 .pf-gara { position: relative; width: 16rem; }
 .pf-gara b { position: absolute; top: 0; width: .6rem; height: .6rem; margin-left: -.3rem; border-radius: 50%; border: 1px solid #fff; }
 
-/* ---------- DUBITO (Liar's Bar) ---------- */
+/* ---------- DUBITO (al bar) ---------- */
 .lb { width: min(60rem, 100%); display: grid; justify-items: center; gap: .7rem; }
 .lb-posti { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; width: 100%; }
 .lb-posto { position: relative; min-width: 8.5rem; padding: .45rem .6rem; border-radius: 12px; background: rgba(0, 0, 0, .28); border: 2px solid transparent; display: grid; justify-items: center; gap: .25rem; transition: border-color .3s, opacity .3s; }
@@ -1393,7 +1393,7 @@ button.it-leva { cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) { .lb *, .lb-mano * { animation-duration: 1ms !important; animation-iteration-count: 1 !important; } }
 
-/* ---------- SASSO CARTA FORBICE: MENO UNO (Squid Game) ---------- */
+/* ---------- SASSO CARTA FORBICE: MENO UNO ---------- */
 .m1-coppia { display: flex; gap: 1rem; justify-content: center; }
 .m1-mano { width: 5.2rem; height: 6rem; border-radius: 14px; display: grid; place-items: center; align-content: center; gap: .1rem; background: rgba(255, 255, 255, .1); border: 2px solid rgba(255, 255, 255, .25); transition: transform .3s, opacity .4s; }
 .m1-mano span { font-size: 2.6rem; line-height: 1; }
@@ -1420,7 +1420,7 @@ button.it-leva { cursor: pointer; }
 .m1-fine { position: relative; display: grid; justify-items: center; gap: .3rem; padding: 2.5rem 1rem; }
 .m1-fine p { position: relative; margin: 0; }
 .m1-elim { font: 400 1.4rem var(--serif); animation: ts-sbuca .5s ease-out both; animation-delay: calc(var(--t, 0ms) + 600ms); }
-/* eliminazione in stile Squid Game (comune a tutti quei giochi): nome grigio chiaro e macchia rossa stilizzata */
+/* eliminazione da sfida estrema (comune a tutti quei giochi): nome grigio chiaro e macchia rossa stilizzata */
 .sq-grigio { color: #cfcfcf !important; opacity: .75; }
 .sq-macchia { position: absolute; left: 50%; top: 50%; width: 11rem; height: 7rem; margin: -3.5rem 0 0 -5.5rem; border-radius: 48% 52% 44% 56% / 55% 45% 58% 42%;
   background: radial-gradient(circle at 40% 45%, #b3122a 0 45%, #8e0e22 60%, transparent 62%), radial-gradient(circle at 80% 70%, #b3122a 0 12%, transparent 13%), radial-gradient(circle at 15% 80%, #b3122a 0 9%, transparent 10%), radial-gradient(circle at 85% 20%, #9e1026 0 8%, transparent 9%);
@@ -1782,7 +1782,7 @@ button.rl-c:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--oro); }
 @keyframes pf-regge { 0% { transform: scale(1.12); } 100% { transform: none; } }
 @keyframes pf-cade { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(26px) scale(.4) rotate(40deg); } }
 @media (prefers-reduced-motion: reduce) { .pf-vetro.attiva, .pf-vetro.appena, .pf-vetro.appena .pf-crepa { animation: none; } }
-/* Tetris sul telefono: colonne laterali più strette, niente sbordo a destra */
+/* Pioggia di blocchi sul telefono: colonne laterali più strette, niente sbordo a destra */
 @media (max-width: 480px) {
   .tt-gioco { gap: .35rem; max-width: 100%; }
   .tt-lato { min-width: 3.6rem; }
@@ -1840,7 +1840,7 @@ button.rl-c:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--oro); }
 .df-segno { fill: none; stroke: #e8221b; stroke-width: 6; stroke-dasharray: 0; animation: df-segno .9s ease-out; }
 .df-segno.prima { stroke-width: 4; stroke-dasharray: 10 8; opacity: .8; }
 @keyframes df-segno { from { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(1.6); } }
-/* Wordle sul telefono: griglia e tastiera (con Invio e Cancella) stanno tutte nello schermo */
+/* Parola in sei sul telefono: griglia e tastiera (con Invio e Cancella) stanno tutte nello schermo */
 @media (max-width: 620px) {
   .wd-centro { gap: .45rem; }
   .wd-griglia, .wd-riga { gap: 5px; }
@@ -2004,7 +2004,7 @@ button.rl-c:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--oro); }
   /* niente "tira giù per ricaricare" o rimbalzo della pagina mentre si gioca col dito */
   html:has(#schermo-gioco:not([hidden]) .ar, #schermo-gioco:not([hidden]) .tt, #schermo-gioco:not([hidden]) .sn, #schermo-gioco:not([hidden]) .ah, #schermo-gioco:not([hidden]) .ch, #schermo-gioco:not([hidden]) .pt, #schermo-gioco:not([hidden]) .ce), body:has(#schermo-gioco:not([hidden]) .ar, #schermo-gioco:not([hidden]) .tt, #schermo-gioco:not([hidden]) .sn, #schermo-gioco:not([hidden]) .ah, #schermo-gioco:not([hidden]) .ch, #schermo-gioco:not([hidden]) .pt, #schermo-gioco:not([hidden]) .ce) { overscroll-behavior: none; }
 }
-/* telefono in orizzontale, giochi senza campo disegnato (The Mind, Ponte fragile, Biglie, Pompa il pallone, Human Benchmark):
+/* telefono in orizzontale, giochi senza campo disegnato (Una mente sola, Ponte fragile, Biglie, Pompa il pallone, Sfida dei riflessi):
    l'altezza non basta per tabellone + carte + pulsanti, e il tabellone finiva schiacciato sotto la targhetta col nome.
    Qui la pagina scorre, come una pagina normale, e niente si sovrappone. */
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
@@ -2016,7 +2016,7 @@ button.rl-c:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--oro); }
   .pa-scena, .pa-svg { max-height: 62vh; }
   .hb-area { min-height: 62vh; } .hb-reaz { min-height: 56vh; }
 }
-/* ALIEN: ISOLATION 3D (la scena con .is-strato) SUL COMPUTER: la scena prende tutta la larghezza della finestra (prima si fermava a 64rem, circa metà di uno schermo
+/* STAZIONE ABISSO 3D (la scena con .is-strato) SUL COMPUTER: la scena prende tutta la larghezza della finestra (prima si fermava a 64rem, circa metà di uno schermo
    grande) e le istruzioni sotto non le rubano altezza: sono nei comandi (tasto H) e nelle Regole */
 @media (pointer: fine) {
   .ar:has(.is-strato) { width: 100%; }
@@ -2025,7 +2025,7 @@ button.rl-c:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--oro); }
   /* ⚙ e ⛶ restano sopra la scena anche quando il riquadro è più largo della tela (--tela-w lo mette arena.js) */
   .ar-box > .ar-sopra:has(.is-strato) { position: absolute; top: 0; bottom: 0; left: 50%; width: var(--tela-w, 100%); transform: translateX(-50%); }
 }
-/* telefono in orizzontale, giochi di carte e da tavolo con la mano (UNO, briscola, scopa, scala 40…): l'altezza non basta
+/* telefono in orizzontale, giochi di carte e da tavolo con la mano (Ultima carta, briscola, scopa, scala 40…): l'altezza non basta
    per avversari + tavolo + nome + mano, e il tavolo finiva sotto la mano. Come sopra, la pagina scorre e niente si sovrappone. */
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
   #schermo-gioco:is(:has(.tavolo:not(.libero)), :has(#mano:not([hidden]) > *), :has(.so), :has(.ms)):not(:has(.ar)):not(:has(.tt)):not(:has(.sn)):not(:has(.ah)):not(:has(.ch)):not(:has(.pt)):not(:has(.ce)) { height: auto; min-height: 100%; }

@@ -1,4 +1,4 @@
-// WANTED! (ispirato al minigioco del Nintendo DS, con personaggi originali): in alto c'è il manifesto del RICERCATO,
+// RICERCATO! (con personaggi originali): in alto c'è il manifesto del RICERCATO,
 // sotto una folla di facce. Il ricercato è uno solo: trovalo e cliccalo (o toccalo) prima degli altri.
 // Un clic sbagliato su un'altra faccia ti blocca per 2 secondi. La folla cambia a ogni round e diventa sempre più
 // difficile: griglia, facce sparse, file che scorrono, facce che rimbalzano, cerchi che girano, pioggia, calca.
@@ -194,13 +194,13 @@ class Wanted extends Arena {
 module.exports = {
   meta: {
     id: 'wanted',
-    nome: 'Wanted!',
+    nome: 'Ricercato!',
     tipo: 'tabellone',
     tempoReale: true,
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Il manifesto dice chi cercare: trovalo in mezzo alla folla prima degli altri! Dodici personaggi e sei difficoltà, da Facile a Impossibile.',
-    alias: ['wanted', 'ricercato', 'trova', 'folla', 'facce', 'trova il personaggio'],
+    alias: ['ricercato', 'trova', 'folla', 'facce', 'trova il personaggio'],
     opzioni: [
       { id: 'difficolta', nome: 'Difficoltà', valori: ['difficile', 'facile', 'normale', 'esperto', 'estremo', 'impossibile'], etichette: ['Difficile', 'Facile', 'Normale', 'Esperto', 'Estremo', 'Impossibile'], predefinito: 'difficile' },
       { id: 'round', nome: 'Round', valori: [15, 10, 25], etichette: ['15 round', '10 round', '25 round'], predefinito: 15 },

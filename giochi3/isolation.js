@@ -1,15 +1,15 @@
-// ALIEN: ISOLATION 3D — il primo gioco in 3D del sito, in prima persona. Un settore della stazione Sevastopol
-// (isolation/mappa.js): tutti insieme contro lo xenomorfo. Bisogna riaccendere i tre generatori (Medicina, Ingegneria,
-// Comunicazioni) per sbloccare l'attracco del Torrens e scappare. Lo xenomorfo è immortale: si evita, ci si nasconde
+// STAZIONE ABISSO 3D — il primo gioco in 3D del sito, in prima persona. Un settore della stazione Abisso
+// (isolation/mappa.js): tutti insieme contro il mostro. Bisogna riaccendere i tre generatori (Medicina, Ingegneria,
+// Comunicazioni) per sbloccare l'attracco del Speranza e scappare. Il mostro è immortale: si evita, ci si nasconde
 // (armadietti, sotto scrivanie e letti), lo si distrae coi razzi, lo si scaccia col lanciafiamme.
 // Il mostro lo fa l'IA (isolation/alieno.js: direttrice + mente che impara) oppure un giocatore scelto al tavolo, come
 // il master: vede al buio, sente i rumori, si muove nei condotti, apre gli armadietti, uccide da vicino.
-// MODALITÀ SURVIVAL (opzione del tavolo): uno o più xenomorfi (persone o computer) contro i sopravvissuti, che devono
-// completare insieme tante TASK (minigiochi ai terminali e ai generatori) e poi scappare sul Torrens. Chi sta fermo è
-// invisibile agli xenomorfi (se non gli sono attaccati), gli xenomorfi sentono i rumori come nuvolette sulla mappa e
+// MODALITÀ SURVIVAL (opzione del tavolo): uno o più mostri (persone o computer) contro i sopravvissuti, che devono
+// completare insieme tante TASK (minigiochi ai terminali e ai generatori) e poi scappare sulla Speranza. Chi sta fermo è
+// invisibile ai mostri (se non gli sono attaccati), i mostri sentono i rumori come nuvolette sulla mappa e
 // uccidono con un colpo davanti a sé; il lanciafiamme li stordisce per pochi secondi.
-// Nella classica ci sono anche (opzioni del tavolo) i WORKING JOE e i FACEHUGGER (isolation/creature.js) e gli
-// OBIETTIVI: il generatore dell'Ingegneria vuole il fusibile dei laboratori Lorenz, quello delle Comunicazioni la
+// Nella classica ci sono anche (opzioni del tavolo) i ROBOT e i RAGNI PARASSITI (isolation/creature.js) e gli
+// OBIETTIVI: il generatore dell'Ingegneria vuole il fusibile dei laboratori Ferri, quello delle Comunicazioni la
 // tessera della Sicurezza (basta che uno di voi li prenda).
 // Il server muove tutto 20 volte al secondo; il browser disegna in 3D (three.js) e muove subito il proprio personaggio
 // (Arena: movimento previsto). Unità: il decimetro (vedi mappa.js).
@@ -28,7 +28,7 @@ const STAZIONI = M.OGGETTI.m.map((t) => ({ t, tipo: 'm' })).concat(M.OGGETTI.G.m
 const MINIGIOCHI = ['fili', 'codice', 'sequenza', 'taratura'];
 const TASK_MIN = [0, 1.5, 2.5, 3.5]; // secondi minimi per difficoltà (sotto è un imbroglio)
 const TASK_BOT = [0, 6, 8.5, 11]; // quanto ci mette un compagno del computer
-const FERMO = 0.5; // dopo mezzo secondo fermo si diventa invisibili agli xenomorfi
+const FERMO = 0.5; // dopo mezzo secondo fermo si diventa invisibili ai mostri
 const ATTACCATO = 25; // ...tranne che a chi ti sta attaccato (2,5 m)
 const BOTOLA = 3; // secondi per strisciare da una botola all'altra
 const GEN_TEMPO = 10; // secondi per riaccendere un generatore
@@ -37,7 +37,7 @@ const FIAMMA = { portata: 65, cono: 0.55, durata: 0.7 };
 const BIT = { corre: 1, accucciato: 2, rilevatore: 4, respiro: 8 };
 // gli obiettivi della classica: quale generatore vuole cosa (k tessera, z fusibile)
 const SERVE = { 1: 'z', 2: 'k' };
-const NOMI_CHIAVI = { k: 'la tessera d\'accesso della Sicurezza', z: 'il fusibile dei laboratori Lorenz' };
+const NOMI_CHIAVI = { k: 'la tessera d\'accesso della Sicurezza', z: 'il fusibile dei laboratori Ferri' };
 const caso = (a, b) => a + Math.random() * (b - a);
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const angolo = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
@@ -51,7 +51,7 @@ class Isolation extends Arena {
     const op = o.opzioni || {};
     this.difficolta = ['facile', 'normale', 'difficile'].includes(op.difficolta) ? op.difficolta : 'normale';
     this.survival = op.modalita === 'survival';
-    // gli xenomorfi: posti del tavolo (scelto o a caso; i posti vuoti li gioca il computer) oppure l'IA; da soli è sempre l'IA
+    // i mostri: posti del tavolo (scelto o a caso; i posti vuoti li gioca il computer) oppure l'IA; da soli è sempre l'IA
     this.mostri = [];
     const posto = (chi) => { const c = Number(chi); return Number.isInteger(c) && c >= 1 && c <= this.n ? c - 1 : null; };
     if (this.survival) {
@@ -92,7 +92,7 @@ class Isolation extends Arena {
         fiato: FIATO, fiamma: 0, gen: null, bip: 0, passi: 0, mente: { fino: 0 }, morto: null, task: null, botola: null, fermo: 0, presa: null,
       });
     }
-    // gli xenomorfi partono da grate diverse (il primo sopra la mensa)
+    // i mostri partono da grate diverse (il primo sopra la mensa)
     this.alieni = [];
     for (let i = 0; i < this.nAlieni; i++) {
       const A = AI.nuovo(this.difficolta, [5, 2, 6][i]);
@@ -133,14 +133,14 @@ class Isolation extends Arena {
   rumore(x, y, r, tipo, chi = null) { if (chi !== null && this.winOn && this.winOn[chi]) return; this.rumori.push({ x, y, r, tipo, chi }); } // chi ha il trucco non fa rumore
   umano(k) { return this.umani.find((u) => u.k === k) || null; }
   get alieno() { return this.alieni[0]; }
-  // lo xenomorfo più vicino a un punto (prima quelli fuori dai condotti)
+  // il mostro più vicino a un punto (prima quelli fuori dai condotti)
   alienoVicino(p) {
     const fuori = this.alieni.filter((A) => !A.inCondotto), lista = fuori.length ? fuori : this.alieni;
     return lista.reduce((a, b) => (dist(a, p) <= dist(b, p) ? a : b));
   }
   mioAlieno(posto) { return this.alieni.find((A) => A.giocatore === posto && !this.bot[posto]) || null; }
   persona(A) { return A.giocatore !== undefined && A.giocatore !== null && !this.bot[A.giocatore]; }
-  // chi sta fermo è invisibile agli xenomorfi (survival), se non è attaccato
+  // chi sta fermo è invisibile ai mostri (survival), se non è attaccato
   invisibileA(A, u) { return this.survival && u.fermo > FERMO && dist(A, u) > ATTACCATO; }
   nascostoDel(u) { return !!(u.nascosto || u.botola); }
   // la difficoltà sale con le task già fatte: all'inizio 1-2 stelle, verso la fine 2-3
@@ -173,7 +173,7 @@ class Isolation extends Arena {
       if (this.bot[u.k]) this.pensaUmano(u, dt); else this.comandiUmano(u, dt);
       this.vivi(u, dt);
     }
-    // i razzi bruciano e fanno rumore (prima degli xenomorfi, così lo sentono)
+    // i razzi bruciano e fanno rumore (prima dei mostri, così lo sentono)
     for (const r of this.razzi) { r.t -= dt; if (Math.random() < dt * 2) this.rumore(r.x, r.y, RUMORE.razzo, 'razzo'); }
     this.razzi = this.razzi.filter((r) => r.t > 0);
     for (const A of this.alieni) {
@@ -216,7 +216,7 @@ class Isolation extends Arena {
     if (u.botola) return;
     if (torcia) this.torcia(u);
     if (inter) this.interagisci(u);
-    // preso da un Working Joe: niente passi, ma si può bruciarlo
+    // preso da un robot: niente passi, ma si può bruciarlo
     if (u.presa) { if (usa) this.fiamma(u); this.muoviUmano(u, 0, 0, dt); return; }
     // il minigioco finito nel browser (vale solo alla stazione giusta, col seme giusto e non troppo in fretta)
     if (c.tf) {
@@ -244,7 +244,7 @@ class Isolation extends Arena {
     }
     u.vx = (u.x - prima.x) / dt; u.vy = (u.y - prima.y) / dt;
     const vel = Math.hypot(u.vx, u.vy);
-    // fermi (girarsi non conta): dopo mezzo secondo invisibili agli xenomorfi
+    // fermi (girarsi non conta): dopo mezzo secondo invisibili ai mostri
     u.fermo = vel > 1 ? 0 : u.fermo + dt;
     // sotto una scrivania (accucciati dentro il quadretto del mobile)
     const [tx, ty] = M.quadretto(u);
@@ -264,7 +264,7 @@ class Isolation extends Arena {
     if (u.torcia) { u.batteria = Math.max(0, u.batteria - dt * 0.9); if (!u.batteria) { u.torcia = false; this.ev(['torciaSpenta', u.k]); } }
     if (u.rilevatore) { u.bip -= dt; if (u.bip <= 0) { u.bip = 1; this.rumore(u.x, u.y, RUMORE.rilevatore, 'bip', u.k); } }
     if (u.fiamma > 0) u.fiamma -= dt;
-    // la stretta del Working Joe: si muore se non ci si divincola in tempo
+    // la stretta del robot: si muore se non ci si divincola in tempo
     if (u.presa) {
       u.presa.t += dt;
       if (u.presa.t >= CR.JOE.stretta) { const J = this.joe.find((x) => x.id === u.presa.j); u.presa = null; this.morte(u, false, J || u, 'joe'); if (J) { J.stato = 'giro'; J.preda = null; J.percorso = null; } return; }
@@ -345,21 +345,21 @@ class Isolation extends Arena {
   }
   // cosa manca a un generatore per ripartire (null se niente)
   manca(i) { const c = this.obiettivi && SERVE[i]; return c && !this.chiavi[c] ? c : null; }
-  // il Working Joe afferra qualcuno per il collo
+  // il robot afferra qualcuno per il collo
   presa(u, J) {
     if (u.task) this.lasciaTask(u);
     this.lasciaGen(u);
     u.presa = { j: J.id, t: 0, colpi: 0 }; u.corre = false; u.rilevatore = false;
-    this.annuncia(u.k, 'è stato afferrato da un Working Joe! 🤖', 'un Working Joe ti ha preso per il collo: premi E più volte per liberarti! 🤖', true);
+    this.annuncia(u.k, 'è stato afferrato da un robot! 🤖', 'un robot ti ha preso per il collo: premi E più volte per liberarti! 🤖', true);
     this.ev(['presa', u.k, J.id]);
   }
-  // libero dalla stretta (divincolandosi o col fuoco di qualcuno): il Working Joe resta stordito un attimo
+  // libero dalla stretta (divincolandosi o col fuoco di qualcuno): il robot resta stordito un attimo
   liberato(u, fuoco) {
     const J = this.joe.find((x) => x.id === (u.presa && u.presa.j));
     u.presa = null;
     if (J) { J.stato = 'giro'; J.preda = null; J.percorso = null; J.stordito = Math.max(J.stordito, fuoco ? CR.JOE.stordito : 2.5); }
     this.ev(['libero', u.k]);
-    this.annuncia(u.k, 'si è liberato dal Working Joe', 'ti sei liberato! Scappa 🏃', false);
+    this.annuncia(u.k, 'si è liberato dal robot', 'ti sei liberato! Scappa 🏃', false);
   }
   lasciaGen(u) { if (u.gen !== null && this.generatori[u.gen].chi === u.k) this.generatori[u.gen].chi = null; u.gen = null; }
   lasciaTask(u) { const S = this.stazioni[u.task.s]; if (S && S.chi === u.k) S.chi = null; u.task = null; }
@@ -374,9 +374,9 @@ class Isolation extends Arena {
     this.ev(['task', si, u.k, this.fatte]);
     if (this.fatte >= this.obiettivo && !this.sbloccato) {
       this.sbloccato = true;
-      this.annuncia(null, `📡 ${this.fatte} task completate: il Torrens è attraccato! FUGGITE all'attracco (a est del corridoio principale)`, `📡 Task completate: il Torrens è attraccato! FUGGI all'attracco`, true);
+      this.annuncia(null, `📡 ${this.fatte} task completate: il Speranza è attraccato! FUGGITE all'attracco (a est del corridoio principale)`, `📡 Task completate: il Speranza è attraccato! FUGGI all'attracco`, true);
       this.ev(['sbloccato']);
-      // gli xenomorfi sentono le sirene: vanno a fare la guardia all'attracco
+      // i mostri sentono le sirene: vanno a fare la guardia all'attracco
       const e = M.centro([39, 15]);
       for (const A of this.alieni) {
         if (this.persona(A)) A.pings.push({ x: Math.round(e.x), y: Math.round(e.y), t: 8, tipo: 'fiuto' });
@@ -404,7 +404,7 @@ class Isolation extends Arena {
       // una persona viene stordita (nella survival resta ferma qualche secondo); il computer scappa nei condotti
       if (this.persona(A)) { A.stordito = 3; A.colpoT = this.survival ? 3 : 6; AI.impara(A, 'fuoco'); this.ev(['brucia', Math.round(A.x), Math.round(A.y)]); }
       else AI.brucia(this, A);
-      this.annuncia(u.k, this.survival ? 'stordisce uno xenomorfo col fuoco! 🔥' : 'scaccia lo xenomorfo col fuoco! 🔥', this.survival ? 'l\'hai stordito col fuoco! 🔥' : 'l\'hai scacciato col fuoco! 🔥');
+      this.annuncia(u.k, this.survival ? 'stordisce un mostro col fuoco! 🔥' : 'scaccia il mostro col fuoco! 🔥', this.survival ? 'l\'hai stordito col fuoco! 🔥' : 'l\'hai scacciato col fuoco! 🔥');
     }
   }
   // il razzo di segnalazione: si lancia avanti, fa luce rossa e tanto rumore
@@ -448,7 +448,7 @@ class Isolation extends Arena {
     this.rumore(c.x, c.y, RUMORE.generatore * 1.5, 'generatore');
     if (quanti === 3) {
       this.sbloccato = true;
-      this.annuncia(null, '📡 Il Torrens risponde: l\'attracco è aperto! Correte all\'uscita (a est del corridoio principale)', '📡 Il Torrens risponde: l\'attracco è aperto! Correte all\'uscita', true);
+      this.annuncia(null, '📡 Il Speranza risponde: l\'attracco è aperto! Correte all\'uscita (a est del corridoio principale)', '📡 Il Speranza risponde: l\'attracco è aperto! Correte all\'uscita', true);
       this.ev(['sbloccato']);
     }
   }
@@ -457,7 +457,7 @@ class Isolation extends Arena {
     this.lasciaGen(u);
     u.fuggito = true; u.nascosto = null;
     this.punti[u.k] += 5;
-    this.annuncia(u.k, 'è salito sul Torrens! 🚀', 'sei salito sul Torrens: sei salvo! 🚀', true);
+    this.annuncia(u.k, 'è salito sulla Speranza! 🚀', 'sei salito sulla Speranza: sei salvo! 🚀', true);
     this.ev(['fugge', u.k]);
   }
   morte(u, armadietto, A = this.alieno, causa = 'xeno') {
@@ -467,18 +467,18 @@ class Isolation extends Arena {
     u.vivo = false; u.morto = { x: A.x, y: A.y, armadietto: !!armadietto }; u.botola = null;
     if (u.nascosto) { const t = u.nascosto; u.nascosto = null; const [fx, fy] = M.verso[`${t.x},${t.y}`]; const c = M.centro([t.x + fx, t.y + fy]); u.x = c.x; u.y = c.y; }
     if (A.giocatore !== undefined && A.giocatore !== null) this.punti[A.giocatore] += 3;
-    const frasi = { xeno: ['è stato preso dallo xenomorfo 💀', 'lo xenomorfo ti ha preso 💀'], joe: ['è stato strangolato da un Working Joe 🤖', 'un Working Joe ti ha strangolato 🤖'], facehugger: ['è stato preso da un facehugger 🦀', 'un facehugger ti è saltato in faccia 🦀'] }[causa] || [];
+    const frasi = { xeno: ['è stato preso dal mostro 💀', 'il mostro ti ha preso 💀'], joe: ['è stato strangolato da un robot 🤖', 'un robot ti ha strangolato 🤖'], facehugger: ['è stato preso da un ragno parassita 🦀', 'un ragno parassita ti è saltato in faccia 🦀'] }[causa] || [];
     this.annuncia(u.k, frasi[0], frasi[1], true);
     this.ev(['morte', u.k, armadietto ? 1 : 0, causa === 'joe' ? 1 : causa === 'facehugger' ? 2 : 0]);
   }
 
-  // ---------- lo xenomorfo comandato da una persona ----------
+  // ---------- il mostro comandato da una persona ----------
   alienoGiocatore(A, dt) {
     const p = A.giocatore, c = this.cmd[p], [usa, inter] = this.premuti(p);
     A.yaw = c.yaw; A.pitch = c.pitch; A.t = (A.t || 0) + dt;
     if (A.stordito > 0) A.stordito -= dt;
     if (A.colpoT > 0) A.colpoT -= dt;
-    // i rumori che sente: nuvolette sulla mappa (e segni sullo schermo); ogni xenomorfo li sente per conto suo
+    // i rumori che sente: nuvolette sulla mappa (e segni sullo schermo); ogni mostro li sente per conto suo
     for (const n of this.rumori) {
       n.visti = n.visti || [];
       if (n.visti.includes(A.id)) continue;
@@ -561,9 +561,9 @@ class Isolation extends Arena {
       if ((A.inCondotto || dist(A, u) > 120) && m.nascostoDa > 4) { this.esceArmadietto(u); m.nascostoDa = 0; m.percorso = null; }
       return;
     }
-    // preso da un Working Joe: si divincola (E più volte) o lo brucia
+    // preso da un robot: si divincola (E più volte) o lo brucia
     if (u.presa) { m.divincola = (m.divincola || 0) - dt; if (u.carburante > 0 && Math.random() < 0.5) { const J = this.joe.find((x) => x.id === u.presa.j); if (J) u.yaw = Math.atan2(J.y - u.y, J.x - u.x); this.fiamma(u); } else if (m.divincola <= 0) { m.divincola = 0.3; this.interagisci(u); } return; }
-    // un Working Joe che lo segue da vicino: si allontana camminando (o lo brucia se è addosso)
+    // un robot che lo segue da vicino: si allontana camminando (o lo brucia se è addosso)
     const joe = this.joe.find((J) => J.stordito <= 0 && J.stato === 'insegue' && J.preda === u.k && dist(J, u) < 70);
     if (joe && !(A.stato === 'caccia' && A.preda === u.k)) {
       if (dist(joe, u) < 16 && u.carburante > 0) { u.yaw = Math.atan2(joe.y - u.y, joe.x - u.x); this.fiamma(u); }
@@ -678,15 +678,15 @@ class Isolation extends Arena {
 
   fineRound() {
     fineWin(this);
-    if (this.vittoria === 'umani') this.annuncia(null, '🚀 Il Torrens si stacca dalla Sevastopol: ce l\'avete fatta!', '🚀 Il Torrens si stacca dalla Sevastopol: ce l\'avete fatta!', true);
-    else this.annuncia(null, '👾 Lo xenomorfo ha vinto: nessuno ha lasciato la Sevastopol.', '👾 Lo xenomorfo ha vinto: nessuno ha lasciato la Sevastopol.', true);
+    if (this.vittoria === 'umani') this.annuncia(null, '🚀 Il Speranza si stacca dalla stazione Abisso: ce l\'avete fatta!', '🚀 Il Speranza si stacca dalla stazione Abisso: ce l\'avete fatta!', true);
+    else this.annuncia(null, '👾 Il mostro ha vinto: nessuno ha lasciato la stazione Abisso.', '👾 Il mostro ha vinto: nessuno ha lasciato la stazione Abisso.', true);
   }
   chiudi() {
     this.finita = true; this.fase = 'fine';
     const umani = this.umani.map((u) => u.k), mostro = this.mostri.slice();
     const vinti = this.vittoria === 'umani';
     const fazioni = [{ posti: umani, punti: vinti ? 1 : 0, nome: 'Sopravvissuti' }];
-    if (mostro.length) fazioni.push({ posti: mostro, punti: vinti ? 0 : 1, nome: mostro.length > 1 ? 'Xenomorfi' : 'Xenomorfo' });
+    if (mostro.length) fazioni.push({ posti: mostro, punti: vinti ? 0 : 1, nome: mostro.length > 1 ? 'Mostri' : 'Mostro' });
     this.risultato = { fazioni, etichetta: 'vittoria', pareggio: false, vincitori: vinti ? umani : mostro };
   }
 
@@ -718,7 +718,7 @@ class Isolation extends Arena {
     const eventi = this.eventi; this.eventi = [];
     const bit = (u) => (u.vivo ? 1 : 0) | (u.nascosto ? 2 : 0) | (u.accucciato ? 4 : 0) | (u.corre ? 8 : 0) | (u.rilevatore ? 16 : 0) | (u.torcia ? 32 : 0) | (u.fuggito ? 64 : 0) | (u.fiamma > 0 ? 128 : 0) | (u.sotto ? 256 : 0) | (u.trattiene ? 512 : 0) | (u.annusato ? 1024 : 0) | (u.botola ? 2048 : 0) | (u.task ? 4096 : 0) | (u.presa ? 8192 : 0);
     const io = this.umano(posto);
-    // allo xenomorfo non arrivano proprio chi è nascosto e (survival) chi sta fermo lontano da lui (invisibili)
+    // al mostro non arrivano proprio chi è nascosto e (survival) chi sta fermo lontano da lui (invisibili)
     let umani = this.umani;
     if (mioA) umani = umani.filter((u) => !u.vivo || u.fuggito || (!this.nascostoDel(u) && !this.invisibileA(mioA, u)));
     const out = {
@@ -742,13 +742,13 @@ class Isolation extends Arena {
   }
 }
 const IMPARATO = {
-  armadietto: '👁️ Lo xenomorfo ha capito che vi nascondete negli armadietti: ora li controlla più spesso.',
-  sotto: '👁️ Lo xenomorfo ha imparato a guardare sotto i mobili.',
-  corsa: '👁️ Lo xenomorfo ha capito che scappate correndo: ora vi taglia la strada.',
+  armadietto: '👁️ Il mostro ha capito che vi nascondete negli armadietti: ora li controlla più spesso.',
+  sotto: '👁️ Il mostro ha imparato a guardare sotto i mobili.',
+  corsa: '👁️ Il mostro ha capito che scappate correndo: ora vi taglia la strada.',
   fuoco: '👁️ Il fuoco lo spaventa meno: scappa per meno tempo.',
-  diversivo: '👁️ Lo xenomorfo non crede più ai razzi.',
+  diversivo: '👁️ Il mostro non crede più ai razzi.',
 };
-// !win + parola segreta: per 25 secondi lo xenomorfo non ti vede né ti sente (o, se sei tu lo xenomorfo, corri di più)
+// !win + parola segreta: per 25 secondi il mostro non ti vede né ti sente (o, se sei tu il mostro, corri di più)
 function aggiornaWin(g, dt) {
   const w = g.winOn || (g.winOn = {}), tw = g.winT || (g.winT = {});
   for (let p = 0; p < g.n; p++) {
@@ -762,39 +762,39 @@ function fineWin(g) { for (let p = 0; p < g.n; p++) { T_.consuma(g, p); if (g.wi
 module.exports = {
   meta: {
     id: 'isolation',
-    nome: 'Alien: Isolation 3D',
+    nome: 'Stazione Abisso 3D',
     tipo: 'tabellone',
     tempoReale: true,
     pausaBoss: true,
     tre_d: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
-    descrizione: 'Il primo gioco in 3D: in prima persona sulla stazione Sevastopol, tutti insieme contro lo xenomorfo. Riaccendete i generatori e scappate sul Torrens. Il mostro è l\'IA o uno di voi.',
-    alias: ['alien', 'alien isolation', 'isolation', 'xenomorfo', 'sevastopol', '3d', 'horror', 'alieno 3d', 'torrens', 'amanda ripley'],
+    descrizione: 'Il primo gioco in 3D: in prima persona sulla stazione Abisso, tutti insieme contro il mostro. Riaccendete i generatori e scappate sulla Speranza. Il mostro è l\'IA o uno di voi.',
+    alias: ['3d', 'horror', 'alieno 3d'],
     opzioni: [
-      { id: 'modalita', nome: 'Modalità', valori: ['classica', 'survival'], etichette: ['🔦 Classica: i generatori e la fuga', '🧪 Survival: task e xenomorfi giocatori'], predefinito: 'classica' },
-      { id: 'mostro', nome: 'Chi è lo xenomorfo', valori: ['ia', 'giocatore'], etichette: ['🤖 L\'IA (pensa e impara da sola)', '🧑 Un giocatore del tavolo'], predefinito: 'ia', se: { modalita: ['classica'] } },
+      { id: 'modalita', nome: 'Modalità', valori: ['classica', 'survival'], etichette: ['🔦 Classica: i generatori e la fuga', '🧪 Survival: task e mostri giocatori'], predefinito: 'classica' },
+      { id: 'mostro', nome: 'Chi è il mostro', valori: ['ia', 'giocatore'], etichette: ['🤖 L\'IA (pensa e impara da sola)', '🧑 Un giocatore del tavolo'], predefinito: 'ia', se: { modalita: ['classica'] } },
       { id: 'chi', nome: 'Se è un giocatore, chi', valori: ['caso', 1, 2, 3, 4, 5, 6, 7, 8], etichette: ['A caso', 'Il 1° posto (chi apre il tavolo)', 'Il 2° posto', 'Il 3° posto', 'Il 4° posto', 'Il 5° posto', 'Il 6° posto', 'Il 7° posto', 'L\'8° posto'], predefinito: 'caso', se: { modalita: ['classica'] } },
-      { id: 'alieni', nome: 'Quanti xenomorfi', valori: [1, 2, 3], etichette: ['Uno', 'Due', 'Tre'], predefinito: 1, se: { modalita: ['survival'] } },
-      { id: 'chiS', nome: 'Chi è lo xenomorfo', valori: ['caso', 1, 2, 3, 4, 5, 6, 7, 8], etichette: ['A caso', 'Il 1° posto (chi apre il tavolo)', 'Il 2° posto', 'Il 3° posto', 'Il 4° posto', 'Il 5° posto', 'Il 6° posto', 'Il 7° posto', 'L\'8° posto'], predefinito: 'caso', se: { modalita: ['survival'] } },
+      { id: 'alieni', nome: 'Quanti mostri', valori: [1, 2, 3], etichette: ['Uno', 'Due', 'Tre'], predefinito: 1, se: { modalita: ['survival'] } },
+      { id: 'chiS', nome: 'Chi è il mostro', valori: ['caso', 1, 2, 3, 4, 5, 6, 7, 8], etichette: ['A caso', 'Il 1° posto (chi apre il tavolo)', 'Il 2° posto', 'Il 3° posto', 'Il 4° posto', 'Il 5° posto', 'Il 6° posto', 'Il 7° posto', 'L\'8° posto'], predefinito: 'caso', se: { modalita: ['survival'] } },
       { id: 'task', nome: 'Task da completare (tutti insieme)', valori: [20, 30, 40], etichette: ['20', '30', '40'], predefinito: 20, se: { modalita: ['survival'] } },
       { id: 'tempoS', nome: 'Tempo', valori: [10, 5, 15, 20], etichette: ['10 minuti', '5 minuti', '15 minuti', '20 minuti'], predefinito: 10, se: { modalita: ['survival'] } },
       { id: 'difficolta', nome: 'Difficoltà', valori: ['normale', 'facile', 'difficile'], etichette: ['Normale', 'Facile', 'Difficile (incubo)'], predefinito: 'normale' },
       { id: 'durata', nome: 'Tempo', valori: [20, 30, 15], etichette: ['20 minuti', '30 minuti', '15 minuti'], predefinito: 20, se: { modalita: ['classica'] } },
       { id: 'obiettivi', nome: 'Tessera e fusibile', valori: ['si', 'no'], etichette: ['🔑 Sì: due generatori li vogliono', 'No: si riaccendono e basta'], predefinito: 'si', se: { modalita: ['classica'] } },
-      { id: 'androidi', nome: 'Working Joe', valori: ['pochi', 'tanti', 'no'], etichette: ['🤖 Due', '🤖 Quattro', 'Nessuno'], predefinito: 'pochi', se: { modalita: ['classica'] } },
-      { id: 'facehugger', nome: 'Facehugger', valori: ['si', 'no'], etichette: ['🥚 Sì, nelle uova', 'No'], predefinito: 'si', se: { modalita: ['classica'] } },
+      { id: 'androidi', nome: 'Robot di servizio', valori: ['pochi', 'tanti', 'no'], etichette: ['🤖 Due', '🤖 Quattro', 'Nessuno'], predefinito: 'pochi', se: { modalita: ['classica'] } },
+      { id: 'facehugger', nome: 'Ragno parassita', valori: ['si', 'no'], etichette: ['🥚 Sì, nelle uova', 'No'], predefinito: 'si', se: { modalita: ['classica'] } },
     ],
     regole: [
-      'Siete sulla stazione Sevastopol, in prima persona. Dovete riaccendere i TRE GENERATORI (San Cristobal Medicina, Ingegneria, Torre Solomons Comunicazioni) restando vicini per qualche secondo (E), poi raggiungere l\'attracco del Torrens, in fondo al corridoio principale, e salire a bordo. Basta che uno di voi si salvi per vincere tutti; se lo xenomorfo vi prende tutti (o finisce il tempo) vince lui.',
-      'Lo xenomorfo non si può uccidere. Vede chi ha la torcia accesa o sta nella luce, sente i passi (correre fa tanto rumore, accucciati quasi niente), le porte, i generatori e il bip del rilevatore. Gira anche nei condotti, sopra i soffitti: lo vedi solo col rilevatore di movimento.',
+      'Siete sulla stazione Abisso, in prima persona. Dovete riaccendere i TRE GENERATORI (Ospedale, Ingegneria, Torre delle Comunicazioni) restando vicini per qualche secondo (E), poi raggiungere l\'attracco del Speranza, in fondo al corridoio principale, e salire a bordo. Basta che uno di voi si salvi per vincere tutti; se il mostro vi prende tutti (o finisce il tempo) vince lui.',
+      'Il mostro non si può uccidere. Vede chi ha la torcia accesa o sta nella luce, sente i passi (correre fa tanto rumore, accucciati quasi niente), le porte, i generatori e il bip del rilevatore. Gira anche nei condotti, sopra i soffitti: lo vedi solo col rilevatore di movimento.',
       'Comandi: WASD o frecce per muoversi, il mouse per guardare (clicca sulla scena per bloccarlo), Maiusc per correre, C per accucciarsi, Q (o il tasto destro) per il rilevatore di movimento, F per la torcia, E per usare (armadietti, generatori), clic per il lanciafiamme, G per lanciare un razzo, spazio tenuto per trattenere il respiro. Sul telefono si gioca in orizzontale a schermo pieno: joystick a sinistra (spinto fino al bordo si corre), il dito trascinato sulla scena per guardare, pulsanti a destra (🔥 lanciafiamme, USA, ▼ accucciarsi, 📡 rilevatore, 🔦 torcia, 🎆 razzo, 😮 respiro); ⛶ torna alla pagina per la chat.',
-      'Nascondersi: E davanti a un armadietto per entrarci (E per uscire), oppure accucciati sotto scrivanie e letti. Se lo xenomorfo annusa l\'armadietto, trattieni il respiro (spazio) ma non troppo a lungo. Il lanciafiamme lo fa scappare nei condotti; i razzi lo attirano lontano (fanno rumore finché bruciano). Batterie, carburante e razzi si raccolgono passandoci sopra: cambiano posto a ogni partita, ce ne sono di più se siete in tanti e ricompaiono dopo un po\'.',
-      'Lo xenomorfo ha due intelligenze, come nel gioco vero: la direttrice decide quando mandarlo verso di voi (non sa mai esattamente dove siete) e quando concedervi una tregua; la mente impara le vostre abitudini: più usate lo stesso trucco (armadietti, fuoco, razzi, correre) meno funziona.',
-      'Lo xenomorfo può farlo anche un giocatore (opzione del tavolo): vede al buio, sente i rumori (puntini sullo schermo), corre col fiato, attacca col clic, apre gli armadietti con E e con E su una grata entra nei condotti (si vede la pianta e si scende da un\'altra grata con E).',
-      'Nella classica (opzioni del tavolo) ci sono anche gli altri pericoli della Sevastopol. I WORKING JOE, gli androidi della Seegson: lenti e gentili a parole, se ti vedono ti seguono e ti prendono per il collo; premi E più volte per divincolarti (o un compagno lo brucia), il fuoco li blocca per qualche secondo. Camminando li distanzi, accucciato no. I FACEHUGGER escono dalle uova nel Nido e in Manutenzione quando ci passi vicino (accucciato ci passi accanto), corrono e ti saltano in faccia; il fuoco li brucia. Con gli OBIETTIVI il generatore dell\'Ingegneria vuole il fusibile dei laboratori Lorenz e quello delle Comunicazioni la tessera d\'accesso della Sicurezza (i nuovi settori in basso): basta che uno di voi li prenda.',
-      'MODALITÀ SURVIVAL: uno, due o tre xenomorfi (persone del tavolo o il computer) contro gli altri. I sopravvissuti completano insieme 20 o più TASK: E davanti a un terminale o a un generatore apre un minigioco (fili da collegare, codice, sequenza, taratura; più o meno difficile). Ogni task finita fa rumore. Finite tutte parte la FUGA: il Torrens è attraccato, correte all\'attracco. Gli xenomorfi vincono se non scappa nessuno prima della fine del tempo.',
-      'Nella survival chi sta FERMO è invisibile agli xenomorfi (girare la visuale non conta), a meno che non gli stia attaccato. Gli xenomorfi sentono i rumori come nuvolette di gas rosso sulla mappa, uccidono con un colpo (clic, solo davanti a sé, senza ricarica) e il lanciafiamme li stordisce per qualche secondo. Ci si nasconde negli armadietti, nelle casse grandi e nei passaggi di servizio (E sulla botola a terra: si striscia fino alla botola gemella). I morti guardano gli altri.',
-      'Il gioco è in tempo reale e si ferma per tutti quando qualcuno apre le dispense. I posti vuoti sono compagni del computer che vanno ai generatori e si nascondono quando arriva lo xenomorfo.',
+      'Nascondersi: E davanti a un armadietto per entrarci (E per uscire), oppure accucciati sotto scrivanie e letti. Se il mostro annusa l\'armadietto, trattieni il respiro (spazio) ma non troppo a lungo. Il lanciafiamme lo fa scappare nei condotti; i razzi lo attirano lontano (fanno rumore finché bruciano). Batterie, carburante e razzi si raccolgono passandoci sopra: cambiano posto a ogni partita, ce ne sono di più se siete in tanti e ricompaiono dopo un po\'.',
+      'Il mostro ha due intelligenze: la direttrice decide quando mandarlo verso di voi (non sa mai esattamente dove siete) e quando concedervi una tregua; la mente impara le vostre abitudini: più usate lo stesso trucco (armadietti, fuoco, razzi, correre) meno funziona.',
+      'Il mostro può farlo anche un giocatore (opzione del tavolo): vede al buio, sente i rumori (puntini sullo schermo), corre col fiato, attacca col clic, apre gli armadietti con E e con E su una grata entra nei condotti (si vede la pianta e si scende da un\'altra grata con E).',
+      'Nella classica (opzioni del tavolo) ci sono anche gli altri pericoli della stazione Abisso. I ROBOT, gli androidi della Compagnia: lenti e gentili a parole, se ti vedono ti seguono e ti prendono per il collo; premi E più volte per divincolarti (o un compagno lo brucia), il fuoco li blocca per qualche secondo. Camminando li distanzi, accucciato no. I RAGNI PARASSITI escono dalle uova nel Nido e in Manutenzione quando ci passi vicino (accucciato ci passi accanto), corrono e ti saltano in faccia; il fuoco li brucia. Con gli OBIETTIVI il generatore dell\'Ingegneria vuole il fusibile dei laboratori Ferri e quello delle Comunicazioni la tessera d\'accesso della Sicurezza (i nuovi settori in basso): basta che uno di voi li prenda.',
+      'MODALITÀ SURVIVAL: uno, due o tre mostri (persone del tavolo o il computer) contro gli altri. I sopravvissuti completano insieme 20 o più TASK: E davanti a un terminale o a un generatore apre un minigioco (fili da collegare, codice, sequenza, taratura; più o meno difficile). Ogni task finita fa rumore. Finite tutte parte la FUGA: il Speranza è attraccato, correte all\'attracco. I mostri vincono se non scappa nessuno prima della fine del tempo.',
+      'Nella survival chi sta FERMO è invisibile ai mostri (girare la visuale non conta), a meno che non gli stia attaccato. I mostri sentono i rumori come nuvolette di gas rosso sulla mappa, uccidono con un colpo (clic, solo davanti a sé, senza ricarica) e il lanciafiamme li stordisce per qualche secondo. Ci si nasconde negli armadietti, nelle casse grandi e nei passaggi di servizio (E sulla botola a terra: si striscia fino alla botola gemella). I morti guardano gli altri.',
+      'Il gioco è in tempo reale e si ferma per tutti quando qualcuno apre le dispense. I posti vuoti sono compagni del computer che vanno ai generatori e si nascondono quando arriva il mostro.',
     ],
   },
   crea: (o) => new Isolation(o),

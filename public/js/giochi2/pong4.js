@@ -1,4 +1,4 @@
-// PONG A QUATTRO: campo quadrato in stile sala giochi (fondo blu notte, righe al neon), girato in modo che la propria
+// RACCHETTE A QUATTRO: campo quadrato in stile sala giochi (fondo blu notte, righe al neon), girato in modo che la propria
 // racchetta sia sempre in basso. Racchette del colore del giocatore con le vite accanto, lati chiusi a righe, blocchi
 // negli angoli, pallina luminosa con la scia, lampi quando batte e quando passa.
 (() => {

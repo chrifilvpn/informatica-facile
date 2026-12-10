@@ -26,7 +26,7 @@
     const c = document.createElement('canvas'); c.width = W * 1.5; c.height = H * 1.5;
     const g = c.getContext('2d'); g.scale(1.5, 1.5);
     const B = ex.bordo || 40;
-    // le pareti rosa con le scale pastello (come nel labirinto di scale della serie)
+    // le pareti rosa con le scale pastello
     g.fillStyle = '#f2a7c3'; g.fillRect(0, 0, W, H);
     const scale = ['#9fd8d0', '#f7e08a', '#b9a6e8'];
     for (let k = 0; k < 26; k++) {

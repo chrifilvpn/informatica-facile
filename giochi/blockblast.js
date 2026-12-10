@@ -1,4 +1,4 @@
-// BLOCK BLAST: griglia 8×8, tre pezzi alla volta da incastrare. Le righe e le colonne piene si cancellano.
+// INCASTRA I BLOCCHI: griglia 8×8, tre pezzi alla volta da incastrare. Le righe e le colonne piene si cancellano.
 // Da soli, in collaborazione (una griglia, si mette un pezzo a testa a turno) o in sfida (una griglia a testa,
 // stessi pezzi nello stesso ordine per tutti; vince chi fa più punti o chi resiste di più).
 const L = 8;
@@ -302,7 +302,7 @@ function bot(g, posto, livello) {
 module.exports = {
   meta: {
     id: 'blockblast',
-    nome: 'Block Blast',
+    nome: 'Incastra i blocchi',
     tipo: 'tabellone',
     giocatori: [1, 2, 3, 4, 5, 6],
     descrizione: 'Incastra i pezzi nella griglia 8×8 e cancella righe e colonne. Da soli, insieme o in sfida.',

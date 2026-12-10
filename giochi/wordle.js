@@ -1,4 +1,4 @@
-// WORDLE in italiano: indovina la parola segreta in 6 tentativi. Lunghezza da 4 a 8 lettere (o a caso).
+// PAROLA IN SEI in italiano: indovina la parola segreta in 6 tentativi. Lunghezza da 4 a 8 lettere (o a caso).
 // Da soli, oppure in scontro: tutti cercano la STESSA parola, ognuno sul suo schermo, senza vedere i tentativi degli altri.
 const { ora } = require('./orologio'); // orologio vero (nel sito) o finto (nei test)
 const ELENCO = `casa cane mare sole luna vino pane nave rosa vita anno mano naso orto ramo lago dito lupo topo gufo pera mela uovo sale riso foca orso seta
@@ -211,7 +211,7 @@ function bot(g, posto, livello) {
 module.exports = {
   meta: {
     id: 'wordle',
-    nome: 'Wordle',
+    nome: 'Parola in sei',
     tipo: 'tabellone',
     saltaAssenti: true, // nello scontro chi è via troppo a lungo si ritira (il computer non gioca al suo posto)
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
@@ -225,7 +225,7 @@ module.exports = {
       'Devi indovinare una parola italiana segreta in 6 tentativi. La lunghezza (da 4 a 8 lettere, oppure a caso) si sceglie prima di iniziare ed è mostrata dalle caselle.',
       'Scrivi una parola della lunghezza giusta (con la tastiera del computer o quella sullo schermo) e premi Invio. Gli accenti non contano.',
       'Ogni lettera si colora: verde se è nella parola e al posto giusto, ocra se è nella parola ma in un altro posto, grigia se non c\'è. Le lettere doppie contano: se la parola segreta ha una sola A, solo una A del tuo tentativo si colora.',
-      'Con l\'opzione "Solo parole del dizionario" i tentativi devono essere parole del dizionario italiano del sito (lo stesso del Paroliere, con plurali e voci dei verbi). Con "Parole vere" puoi scrivere qualsiasi parola italiana: fantasIA, l\'intelligenza artificiale del sito, controlla che esista davvero (parole inventate o lettere a caso non sono accettate e il tentativo non si perde).',
+      'Con l\'opzione "Solo parole del dizionario" i tentativi devono essere parole del dizionario italiano del sito (lo stesso della Caccia alle parole, con plurali e voci dei verbi). Con "Parole vere" puoi scrivere qualsiasi parola italiana: fantasIA, l\'intelligenza artificiale del sito, controlla che esista davvero (parole inventate o lettere a caso non sono accettate e il tentativo non si perde).',
       'Modalità difficile: gli indizi vanno sempre usati. Una lettera verde deve restare al suo posto nei tentativi successivi e una lettera ocra deve comparire di nuovo (da qualche parte). Un tentativo che non li rispetta viene rifiutato senza perderlo.',
       'Da soli: provi a trovarla nel minor numero di tentativi. C\'è anche la Sfida del giorno: la stessa parola per tutti, con la classifica di oggi (dalla home).',
       'Scontro (da 2 giocatori in su): tutti cercano la stessa parola, ognuno per conto suo e nello stesso momento. Non vedi le lettere degli altri, solo quanti tentativi hanno fatto e, quando hai finito anche tu, i loro colori. Vince chi la indovina con meno tentativi; a parità vince chi ci è arrivato prima. Punti: 7 meno i tentativi usati.',

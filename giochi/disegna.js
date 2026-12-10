@@ -248,7 +248,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Uno disegna, gli altri indovinano scrivendo in chat. Più sei veloce, più punti fai.',
-    alias: ['disegna', 'pictionary', 'skribbl', 'indovina il disegno', 'disegno', 'gartic'],
+    alias: ['disegna', 'indovina il disegno', 'disegno'],
     opzioni: [
       { id: 'tempo', nome: 'Tempo per disegnare', valori: DURATE, etichette: ['80 secondi', '60 secondi', '120 secondi'], predefinito: 80 },
       { id: 'giri', nome: 'Giri', valori: GIRI, etichette: ['2 giri', '1 giro', '3 giri'], predefinito: 2 },

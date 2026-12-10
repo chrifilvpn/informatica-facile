@@ -301,7 +301,7 @@ module.exports = {
     tipo: 'tabellone',
     giocatori: [1, 2, 3, 4, 5, 6],
     descrizione: 'Cinque dadi, tre tiri a turno e 13 caselle da riempire: tris, full, scale e cinque dadi uguali. Anche da soli.',
-    alias: ['cinque dadi', 'yatzy', 'poker di dadi', 'dadi', 'generala', 'kniffel', 'scala di dadi'],
+    alias: ['cinque dadi', 'poker di dadi', 'dadi', 'generala', 'scala di dadi'],
     opzioni: [],
     regole: [
       'Si gioca con 5 dadi, da soli o fino a 6 giocatori. Ognuno ha la sua scheda con 13 caselle; la partita dura 13 giri, in ogni giro ognuno riempie una casella.',

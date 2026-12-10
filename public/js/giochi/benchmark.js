@@ -1,4 +1,4 @@
-// HUMAN BENCHMARK 1v1: ogni prova gira tutta nel browser (i tempi li misura performance.now()), con i dati uguali per
+// SFIDA DEI RIFLESSI 1v1: ogni prova gira tutta nel browser (i tempi li misura performance.now()), con i dati uguali per
 // tutti mandati dal server; le risposte vanno al server, che le controlla. L'area della prova è un elemento che resta
 // vivo tra un ridisegno e l'altro del tavolo (arrivano stati anche quando l'avversario avanza).
 (() => {

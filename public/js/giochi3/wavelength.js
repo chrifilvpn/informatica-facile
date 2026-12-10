@@ -1,4 +1,4 @@
-// WAVELENGTH: il tavolo nel browser. In alto i punti e una fascia con la fase del turno; al centro la manopola a
+// SINTONIA: il tavolo nel browser. In alto i punti e una fascia con la fase del turno; al centro la manopola a
 // mezzaluna con i due estremi dello spettro ai lati e l'indizio sopra (lo Psichico vede il bersaglio colorato); sotto
 // i comandi (spettro e indizio per lo Psichico, manopola e «Blocca» per la squadra, sinistra/destra per gli avversari)
 // e a fianco il registro dei turni.

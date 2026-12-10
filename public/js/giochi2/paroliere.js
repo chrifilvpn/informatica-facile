@@ -1,4 +1,4 @@
-// PAROLIERE: il tavolo nel browser. A sinistra la griglia dei dadi (si trascina il mouse o il dito sulle lettere,
+// CACCIA ALLE PAROLE: il tavolo nel browser. A sinistra la griglia dei dadi (si trascina il mouse o il dito sulle lettere,
 // oppure si scrive con la tastiera senza cliccare da nessuna parte: le lettere della parola si accendono sulla
 // griglia), a destra le parole trovate. A fine round le parole di tutti, quelle doppie cancellate e le migliori
 // che nessuno ha visto (passandoci sopra si accendono sulla griglia).
@@ -71,7 +71,7 @@
     const nuova = ui.ultimaNuova;
     return `<div class="prl" style="--lato:${p.lato}">
       <div class="prl-sx">
-        <div class="prl-testa"><span class="prl-round">${p.nRound > 1 ? `Round ${p.round} di ${p.nRound}` : 'Paroliere'}</span>${orologio(p)}</div>
+        <div class="prl-testa"><span class="prl-round">${p.nRound > 1 ? `Round ${p.round} di ${p.nRound}` : 'Caccia alle parole'}</span>${orologio(p)}</div>
         ${griglia(ctx, via || [])}
         <div class="prl-scritta ${stato}" aria-live="polite">${w ? esc(w.toUpperCase()) : `<small>${p.mioFinito ? 'Hai finito: aspetta gli altri' : 'Scrivi o trascina sulle lettere'}</small>`}${w && via === null ? '<em>non è sulla griglia</em>' : giaTrovata ? '<em>già trovata</em>' : w && w.length >= p.minimo ? `<em>+${puntiDi(w)}</em>` : ''}</div>
         <div class="prl-comandi">

@@ -1,4 +1,4 @@
-// SFIDA DEL GIORNO: ogni giorno un Sudoku, un Wordle, un puzzle di Sblocca, un quiz di Bandiere, un Kakuro, un livello
+// SFIDA DEL GIORNO: ogni giorno un Sudoku, un Parola in sei, un puzzle di Sblocca, un quiz di Bandiere, un Kakuro, un livello
 // di Spingi le casse e un Mahjong uguali per tutti.
 // La partita si crea con un generatore di numeri "a caso" che parte da un seme fisso (la data + il gioco), così a
 // tutti esce lo stesso schema. Conta per la classifica del giorno solo il primo tentativo di ognuno; le classifiche

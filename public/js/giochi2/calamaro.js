@@ -1,4 +1,4 @@
-// IL GIOCO DEL CALAMARO: di notte, sotto la pioggia, sul terreno bagnato è disegnato il calamaro con il gesso
+// LA CONQUISTA DEL CORTILE: di notte, sotto la pioggia, sul terreno bagnato è disegnato il calamaro con il gesso
 // (quadrato, vita, triangolo, testa con la casa). Le due linee lunghe della vita, da cui entrano gli attaccanti,
 // sono tratteggiate in giallo. Le guardie in rosa stanno ai bordi. Chi salta a zoppo saltella; chi viene spinto
 // a terra ha le stelline; la spinta è un'onda del colore della squadra.

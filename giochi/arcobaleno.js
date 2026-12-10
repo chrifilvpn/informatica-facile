@@ -330,7 +330,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Esce un colore: corri su una casella di quel colore prima che le altre spariscano. Pavimento di forma diversa a ogni round, pugni e potenziamenti!',
-    alias: ['caselle', 'colori', 'pavimento', 'arcobaleno', 'pugni', 'mario party', 'potenziamenti'],
+    alias: ['caselle', 'colori', 'pavimento', 'arcobaleno', 'pugni', 'potenziamenti'],
     opzioni: [{ id: 'round', nome: 'Round', valori: [3, 1, 5], etichette: ['3 round', '1 round', '5 round'], predefinito: 3 }],
     regole: [
       'Il pavimento è fatto di caselle di otto colori (rosso, blu, verde, giallo, viola, arancione, rosa, azzurro) e ha una forma diversa a ogni round: cerchio, rombo, croce, anello, cuore, isole unite da ponti o una macchia a caso. Intorno c\'è il vuoto.',

@@ -1,4 +1,4 @@
-// SPINGI LE CASSE (il gioco conosciuto come Sokoban): il magazziniere spinge le casse sulle caselle segnate. Si spinge
+// SPINGI LE CASSE: il magazziniere spinge le casse sulle caselle segnate. Si spinge
 // una cassa alla volta (mai tirare, mai due casse in fila). I livelli (sokoban-dati.js) sono stati creati al computer
 // "tirando indietro" le casse dalle loro mete e poi controllati uno per uno con il risolutore qui sotto, che trova il
 // numero minimo di spinte: ognuno ha una soluzione. Da soli si fanno i livelli in ordine; in sfida (2-8) tutti hanno lo
@@ -356,7 +356,7 @@ module.exports = {
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     saltaAssenti: true,
     descrizione: 'Il magazziniere deve spingere tutte le casse sulle caselle segnate, senza incastrarle. Livelli dal facile al difficilissimo.',
-    alias: ['sokoban', 'casse', 'spingi le casse', 'magazziniere', 'magazzino', 'spingere'],
+    alias: ['casse', 'spingi le casse', 'magazziniere', 'magazzino', 'spingere'],
     opzioni: [
       { id: 'livelli', nome: 'Livelli', valori: ['facile', 'medio', 'difficile', 'esperto', 'tutti'], etichette: ['Facili', 'Medi', 'Difficili', 'Esperti (40-55 spinte)', 'Tutti'], predefinito: 'facile' },
       { id: 'livello', nome: 'Da soli: livello', valori: ['caso', ...dati().map((_, i) => i + 1)], etichette: ['Uno a caso del gruppo', ...dati().map((x, i) => `Livello ${i + 1} (${x.gruppo})`)], predefinito: 'caso' },

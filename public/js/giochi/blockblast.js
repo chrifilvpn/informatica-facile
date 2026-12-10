@@ -1,4 +1,4 @@
-// BLOCK BLAST: il tavolo nel browser. I pezzi si trascinano (mouse o dito) oppure si toccano e poi si tocca la casella.
+// INCASTRA I BLOCCHI: il tavolo nel browser. I pezzi si trascinano (mouse o dito) oppure si toccano e poi si tocca la casella.
 (() => {
   const { esc, ritardo, trascorso, strato, primaVolta, suono } = window.Nuovi;
   const L = 8;

@@ -1,4 +1,4 @@
-// GABBIE ARITMETICHE (il gioco conosciuto come KenKen): griglia N×N (da 4 a 7) da riempire con le cifre da 1 a N,
+// GABBIE ARITMETICHE: griglia N×N (da 4 a 7) da riempire con le cifre da 1 a N,
 // senza ripetizioni in ogni riga e in ogni colonna. La griglia è divisa in gabbie: ogni gabbia mostra un risultato e
 // un'operazione (+ − × ÷) e le sue cifre, combinate con quell'operazione, devono dare quel risultato.
 // Ogni schema è generato ogni volta e un risolutore controlla che abbia UNA sola soluzione, trovabile con la logica
@@ -424,7 +424,7 @@ module.exports = {
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     saltaAssenti: true,
     descrizione: 'Riempi la griglia con le cifre senza ripetizioni: ogni gabbia deve dare il suo risultato con + − × ÷. Da soli o in sfida.',
-    alias: ['kenken', 'ken ken', 'kendoku', 'calcudoku', 'mathdoku', 'gabbie', 'sudoku matematico', 'operazioni', 'aritmetica'],
+    alias: ['gabbie', 'sudoku matematico', 'operazioni', 'aritmetica'],
     opzioni: [
       { id: 'lato', nome: 'Griglia', valori: [5, 4, 6, 7], etichette: ['5×5', '4×4 (per iniziare)', '6×6', '7×7 (grande)'], predefinito: 5 },
       { id: 'difficolta', nome: 'Difficoltà', valori: LIVELLI, etichette: ['Facile', 'Media', 'Difficile'], predefinito: 'facile' },

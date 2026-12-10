@@ -1,4 +1,4 @@
-// Test di LUPUS IN FABULA: i ruoli in base ai giocatori, chi vede che cosa (lupi tra loro, Veggente, fantasmi), la
+// Test di LUPI NEL VILLAGGIO: i ruoli in base ai giocatori, chi vede che cosa (lupi tra loro, Veggente, fantasmi), la
 // notte (branco, Veggente, Guardia che salva, notte minima), il giorno (pronti al voto, voto palese, ballottaggio,
 // nessun condannato), il Cacciatore, il Medium, la chat (di notte solo i lupi, i fantasmi tra loro) e tante partite
 // complete tra computer con l'orologio finto.
@@ -7,7 +7,7 @@ const { GIOCHI } = require('../../giochi');
 
 const M = GIOCHI.lupus;
 const { componi, quantiLupi, NOTTE_MIN_MS, MAX_NOTTI } = M._test;
-assert.ok(M && M.bot, 'Lupus in fabula registrato, con il computer');
+assert.ok(M && M.bot, 'Lupi nel villaggio registrato, con il computer');
 assert.strictEqual(M.meta.categoria, 'parole', 'nella categoria Parole e party');
 
 const veroNow = Date.now;

@@ -634,7 +634,7 @@ module.exports = {
     tipo: 'tabellone',
     giocatori: [2, 3, 4, 5, 6],
     descrizione: 'Compra le città d\'Italia, costruisci case e alberghi e fai pagare l\'affitto agli altri. Con aste, ipoteche, scambi e prigione.',
-    alias: ['monopoli', 'monopoly', 'affari', 'compravendita', 'case e alberghi', 'tabellone', 'immobiliare'],
+    alias: ['affari', 'compravendita', 'case e alberghi', 'tabellone', 'immobiliare'],
     opzioni: [
       { id: 'giri', nome: 'Durata', valori: [40, 25, 0], etichette: ['40 giri (vince il più ricco)', '25 giri (più veloce)', 'Fino all\'ultimo rimasto'], predefinito: 40 },
       { id: 'parcheggio', nome: 'Soldi sul parcheggio', valori: [false, true], etichette: ['No (regola classica)', 'Sì: tasse e multe al parcheggio'], predefinito: false },

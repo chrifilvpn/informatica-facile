@@ -1,4 +1,4 @@
-// PICROSS A COLORI: logica comune (indizi con i colori, risolutore riga per riga). Non è un gioco: giochi/index.js lo
+// NONOGRAM A COLORI: logica comune (indizi con i colori, risolutore riga per riga). Non è un gioco: giochi/index.js lo
 // ignora. Regola dei colori: due blocchi dello STESSO colore sono separati da almeno una casella vuota; due blocchi
 // di colori diversi possono toccarsi.
 // Le caselle: 0 = vuota, 1..k = colori. Nel risolutore ogni casella è un insieme di possibilità (bit: 1 << colore).

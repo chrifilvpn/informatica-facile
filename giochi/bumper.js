@@ -1,4 +1,4 @@
-// BUMPER BALLS: ognuno è una palla su un'arena rotonda che si restringe col tempo. Ci si spinge con le collisioni:
+// PALLE A SPINTONI: ognuno è una palla su un'arena rotonda che si restringe col tempo. Ci si spinge con le collisioni:
 // chi finisce fuori dal bordo cade. L'ultimo che resta sopra vince il round.
 const { Arena, casuale } = require('./arena');
 const T = require('./trucco');
@@ -121,13 +121,13 @@ class Bumper extends Arena {
 module.exports = {
   meta: {
     id: 'bumper',
-    nome: 'Bumper Balls',
+    nome: 'Palle a spintoni',
     tipo: 'tabellone',
     tempoReale: true,
     pausaBoss: true,
     giocatori: [2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Palle che si scontrano su un\'arena rotonda che si restringe: spingi gli altri giù dal bordo. L\'ultimo sopra vince.',
-    alias: ['bumper', 'palle', 'spintoni', 'sumo', 'arena', 'mario party'],
+    alias: ['bumper', 'palle', 'spintoni', 'sumo', 'arena'],
     opzioni: [{ id: 'round', nome: 'Round', valori: [3, 1, 5], etichette: ['3 round', '1 round', '5 round'], predefinito: 3 }],
     regole: [
       'Ognuno è una palla su un\'arena rotonda. Ti muovi con WASD o le frecce (sul telefono col joystick): la palla accelera piano e scivola, come sul ghiaccio.',

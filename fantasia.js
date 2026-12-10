@@ -57,7 +57,7 @@ function pulisciRisposta(testo, max = MAX_RISPOSTA) {
   return t;
 }
 
-// PAROLE VERE (Wordle, Impiccato): parole palesemente inventate, riconosciute senza chiedere a Gemini: senza vocali,
+// PAROLE VERE (Parola in sei, Impiccato): parole palesemente inventate, riconosciute senza chiedere a Gemini: senza vocali,
 // solo vocali, 3 lettere uguali di fila, 5 consonanti di fila (in italiano non succede quasi mai)
 const normalizzaParola = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
 function sembraInventata(parola) {

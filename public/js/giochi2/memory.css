@@ -1,4 +1,4 @@
-/* MEMORY */
+/* TROVA LE COPPIE */
 .mm { display: grid; justify-items: center; gap: .55rem; width: 100%; padding: .2rem 0 .6rem; }
 .mm-barra { display: flex; flex-wrap: wrap; gap: .4rem .9rem; justify-content: center; font-size: .95rem; color: var(--tenue); }
 .mm-barra b { color: var(--testo); font-variant-numeric: tabular-nums; }

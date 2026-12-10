@@ -1,4 +1,4 @@
-// TETRIS BATTLE: il tavolo nel browser. I canvas restano gli stessi per tutta la partita.
+// PIOGGIA DI BLOCCHI: il tavolo nel browser. I canvas restano gli stessi per tutta la partita.
 (() => {
   const { esc } = window.Nuovi;
   const COLORI = [null, '#4dd6e8', '#f5d547', '#b57bf2', '#6fd672', '#f06b6b', '#5b8def', '#f5a04a']; // I O T S Z J L

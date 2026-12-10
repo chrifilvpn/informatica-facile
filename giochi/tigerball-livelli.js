@@ -1,4 +1,4 @@
-// TIGERBALL: i livelli e la fisica (usati dal server e dal browser). Campo 1000 × 620 visto di lato, con la gravità.
+// CANESTRO TIGRATO: i livelli e la fisica (usati dal server e dal browser). Campo 1000 × 620 visto di lato, con la gravità.
 // Ogni livello: muri e piattaforme (segmenti), respingenti e pioli (cerchi con un loro rimbalzo), pale che girano,
 // blocchi che si spostano avanti e indietro, il cesto (aperto in alto) e il punto di lancio. Le parti che si muovono
 // dipendono solo dal tempo: il browser le disegna nello stesso punto in cui il server le usa.

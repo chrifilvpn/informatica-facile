@@ -571,7 +571,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [2, 3, 4],
     descrizione: 'Labirinto con mattoni da far saltare: piazza le bombe, raccogli i potenziamenti e resta l\'ultimo in piedi.',
-    alias: ['bombe', 'bomba', 'bomber', 'mattoni', 'esplosioni', 'labirinto', 'dynablaster'],
+    alias: ['bombe', 'bomba', 'bomber', 'mattoni', 'esplosioni', 'labirinto'],
     opzioni: [
       { id: 'round', nome: 'Round', valori: [3, 5], etichette: ['3 round', '5 round'], predefinito: 3 },
       { id: 'squadre', nome: 'Squadre', valori: ['no', 'si'], etichette: ['Tutti contro tutti', 'Due contro due (in 4)'], predefinito: 'no' },

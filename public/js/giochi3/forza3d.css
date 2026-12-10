@@ -1,4 +1,4 @@
-/* FORZA 4 IN 3D: base di legno in prospettiva, pioli d'acciaio, palline rosse e gialle lucide */
+/* QUATTRO IN FILA 3D: base di legno in prospettiva, pioli d'acciaio, palline rosse e gialle lucide */
 .f3 { display: grid; justify-items: center; gap: .6rem; width: 100%; padding: .3rem 0 .6rem; }
 .f3-svg { width: min(94vw, 30rem, calc((100vh - 22rem) * 1.25)); min-width: 15rem; height: auto; }
 .f3-base { fill: #b98250; stroke: #7a5230; stroke-width: 1.5; }

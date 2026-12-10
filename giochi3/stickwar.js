@@ -1,10 +1,10 @@
-// STICK WAR (come Stick War: Legacy, con i nomi originali): due statue ai capi di un lungo campo di battaglia. I minatori
+// GUERRA DEI BASTONCINI (come i classici giochi di strategia con gli omini stilizzati, con nomi nostri): due statue ai capi di un lungo campo di battaglia. I minatori
 // scavano l'oro e lo portano alla statua; con l'oro si addestrano spadaccini, arcieri, lancieri, maghi e giganti.
 // L'esercito obbedisce a tre ordini (difesa, tieni la linea, attacco) e si può prendere il comando di un soldato e
 // muoverlo a mano (più forte del solito). Vince chi distrugge la statua nemica.
 // Modalità: "campagna" (8 livelli contro nazioni diverse, ognuna con le sue unità e il suo paesaggio; si gioca da soli
-// o in squadra con l'esercito in comune), "torneo" (Crown of Inamorta: 5 battaglie di fila, chi perde è fuori),
-// "sfida" (uno contro uno, ognuno il suo esercito) e "Endless Deads" (notti di ondate di non morti contro la statua).
+// o in squadra con l'esercito in comune), "torneo" (Corona del Torneo: 5 battaglie di fila, chi perde è fuori),
+// "sfida" (uno contro uno, ognuno il suo esercito) e "Morti senza fine" (notti di ondate di non morti contro la statua).
 const { Arena } = require('../giochi/arena');
 const T = require('../giochi/trucco');
 
@@ -12,17 +12,17 @@ const W = 960, H = 540, L = 3000, STATUA = 140, VITA_STATUA = 3000, POP = 40, CO
 // le unità: costo, secondi per addestrarla, vita, danno, gittata, secondi tra un colpo e l'altro, velocità,
 // posti nell'esercito (pop), armatura (parte di danno tolta), area del colpo, chi è a distanza
 const UNITA = {
-  minatore: { nome: 'Miner', costo: 150, tempo: 4, vita: 100, danno: 5, gitt: 26, ogni: 1.2, v: 72, pop: 1 },
-  spada: { nome: 'Swordwrath', costo: 125, tempo: 3, vita: 120, danno: 14, gitt: 32, ogni: 0.85, v: 108, pop: 1 },
-  arciere: { nome: 'Archidon', costo: 300, tempo: 4.5, vita: 90, danno: 17, gitt: 390, ogni: 1.6, v: 86, pop: 1, lontano: true },
-  lanciere: { nome: 'Spearton', costo: 500, tempo: 6, vita: 560, danno: 24, gitt: 46, ogni: 1.3, v: 76, pop: 2, arm: 0.3 },
-  mago: { nome: 'Magikill', costo: 900, tempo: 8, vita: 170, danno: 46, gitt: 300, ogni: 3.4, v: 70, pop: 3, area: 75, lontano: true },
-  gigante: { nome: 'Giant', costo: 1500, tempo: 12, vita: 2300, danno: 95, gitt: 60, ogni: 2.4, v: 46, pop: 4, area: 48 },
-  // il Chaos (nazione nemica) e i non morti di Endless Deads
-  zombi: { nome: 'Dead', costo: 90, tempo: 2, vita: 110, danno: 11, gitt: 28, ogni: 1.1, v: 56, pop: 1 },
-  strisciante: { nome: 'Crawler', costo: 100, tempo: 2, vita: 75, danno: 9, gitt: 26, ogni: 0.7, v: 150, pop: 1 },
-  morto: { nome: 'Dead velenoso', costo: 250, tempo: 4, vita: 140, danno: 14, gitt: 220, ogni: 1.6, v: 74, pop: 1, lontano: true },
-  cavaliere: { nome: 'Juggerknight', costo: 600, tempo: 7, vita: 950, danno: 32, gitt: 48, ogni: 1.4, v: 70, pop: 3, arm: 0.3 },
+  minatore: { nome: 'Minatore', costo: 150, tempo: 4, vita: 100, danno: 5, gitt: 26, ogni: 1.2, v: 72, pop: 1 },
+  spada: { nome: 'Spadaccino', costo: 125, tempo: 3, vita: 120, danno: 14, gitt: 32, ogni: 0.85, v: 108, pop: 1 },
+  arciere: { nome: 'Arciere', costo: 300, tempo: 4.5, vita: 90, danno: 17, gitt: 390, ogni: 1.6, v: 86, pop: 1, lontano: true },
+  lanciere: { nome: 'Lanciere', costo: 500, tempo: 6, vita: 560, danno: 24, gitt: 46, ogni: 1.3, v: 76, pop: 2, arm: 0.3 },
+  mago: { nome: 'Mago', costo: 900, tempo: 8, vita: 170, danno: 46, gitt: 300, ogni: 3.4, v: 70, pop: 3, area: 75, lontano: true },
+  gigante: { nome: 'Gigante', costo: 1500, tempo: 12, vita: 2300, danno: 95, gitt: 60, ogni: 2.4, v: 46, pop: 4, area: 48 },
+  // il Caos (nazione nemica) e i non morti di Morti senza fine
+  zombi: { nome: 'Non morto', costo: 90, tempo: 2, vita: 110, danno: 11, gitt: 28, ogni: 1.1, v: 56, pop: 1 },
+  strisciante: { nome: 'Strisciante', costo: 100, tempo: 2, vita: 75, danno: 9, gitt: 26, ogni: 0.7, v: 150, pop: 1 },
+  morto: { nome: 'Non morto velenoso', costo: 250, tempo: 4, vita: 140, danno: 14, gitt: 220, ogni: 1.6, v: 74, pop: 1, lontano: true },
+  cavaliere: { nome: 'Bestione', costo: 600, tempo: 7, vita: 950, danno: 32, gitt: 48, ogni: 1.4, v: 70, pop: 3, arm: 0.3 },
   medusa: { nome: 'Medusa', costo: 2500, tempo: 15, vita: 3200, danno: 120, gitt: 270, ogni: 4, v: 40, pop: 6, area: 120, lontano: true },
 };
 const ORDINE = ['minatore', 'spada', 'arciere', 'lanciere', 'mago', 'gigante'];
@@ -39,17 +39,17 @@ const POTENZIAMENTI = {
 };
 // la campagna: la tribù nemica, le sue unità (quante di ognuna, in proporzione) e le unità che hai tu
 const LIVELLI = [
-  { nome: 'La nazione degli Swordwrath', vinta: 'sconfitta', scena: 'prato', mix: { spada: 1 }, mie: 2, oro: 0.8 },
-  { nome: 'Gli Archidonis del bosco', vinta: 'sconfitti', scena: 'bosco', mix: { arciere: 2, spada: 2 }, mie: 3, oro: 0.85 },
-  { nome: 'Gli Speartos delle colline', vinta: 'sconfitti', scena: 'colline', mix: { lanciere: 2, arciere: 1, spada: 2 }, mie: 4, oro: 0.9 },
-  { nome: 'I Magikill del deserto', vinta: 'sconfitti', scena: 'deserto', mix: { mago: 1, lanciere: 1, arciere: 2, spada: 1 }, mie: 5, oro: 0.95 },
-  { nome: 'I Giant delle nevi', vinta: 'sconfitti', scena: 'neve', mix: { gigante: 1, spada: 3, arciere: 2 }, mie: 6, oro: 1 },
-  { nome: 'L\'orda del Chaos', vinta: 'sconfitta', scena: 'palude', mix: { strisciante: 4, morto: 2, cavaliere: 1 }, mie: 6, oro: 0.8, caos: true },
-  { nome: 'L\'Order ribelle', vinta: 'sconfitto', scena: 'tramonto', mix: { spada: 2, arciere: 2, lanciere: 2, mago: 1, gigante: 1 }, mie: 6, oro: 0.8 },
-  { nome: 'Medusa, regina del Chaos', vinta: 'sconfitta', scena: 'notte', mix: { strisciante: 3, morto: 2, cavaliere: 2, medusa: 1 }, mie: 6, oro: 0.75, caos: true, guardia: 'medusa' },
+  { nome: 'La nazione degli Spadaccini', vinta: 'sconfitta', scena: 'prato', mix: { spada: 1 }, mie: 2, oro: 0.8 },
+  { nome: 'Gli Arcieri del bosco', vinta: 'sconfitti', scena: 'bosco', mix: { arciere: 2, spada: 2 }, mie: 3, oro: 0.85 },
+  { nome: 'I Lancieri delle colline', vinta: 'sconfitti', scena: 'colline', mix: { lanciere: 2, arciere: 1, spada: 2 }, mie: 4, oro: 0.9 },
+  { nome: 'I Maghi del deserto', vinta: 'sconfitti', scena: 'deserto', mix: { mago: 1, lanciere: 1, arciere: 2, spada: 1 }, mie: 5, oro: 0.95 },
+  { nome: 'I Giganti delle nevi', vinta: 'sconfitti', scena: 'neve', mix: { gigante: 1, spada: 3, arciere: 2 }, mie: 6, oro: 1 },
+  { nome: 'L\'orda del Caos', vinta: 'sconfitta', scena: 'palude', mix: { strisciante: 4, morto: 2, cavaliere: 1 }, mie: 6, oro: 0.8, caos: true },
+  { nome: 'L\'Ordine ribelle', vinta: 'sconfitto', scena: 'tramonto', mix: { spada: 2, arciere: 2, lanciere: 2, mago: 1, gigante: 1 }, mie: 6, oro: 0.8 },
+  { nome: 'Medusa, regina del Caos', vinta: 'sconfitta', scena: 'notte', mix: { strisciante: 3, morto: 2, cavaliere: 2, medusa: 1 }, mie: 6, oro: 0.75, caos: true, guardia: 'medusa' },
 ];
 const NOTTI = [5, 10, 20];
-const TORNEO = [3, 4, 5, 7, 8]; // Crown of Inamorta: le cinque nazioni da battere, una per round
+const TORNEO = [3, 4, 5, 7, 8]; // Corona del Torneo: le cinque nazioni da battere, una per round
 const DIFF = { facile: { oro: 0.75, miniere: 3, attacco: 1.5, pausa: 1.6 }, medio: { oro: 1, miniere: 5, attacco: 1.25, pausa: 0.9 }, difficile: { oro: 1.3, miniere: 7, attacco: 1.1, pausa: 0.5 } };
 const MORTE_IMPROVVISA = 12 * 60; // dopo 12 minuti le statue si sgretolano piano: la partita finisce sempre
 
@@ -387,8 +387,8 @@ class StickWar extends Arena {
     const r = this.risultato, tutti = Array.from({ length: this.n }, (_, i) => i);
     const vinti = tutti.filter((p) => this.lati[p] === this.vinto);
     r.vincitori = vinti; r.pareggio = false;
-    if (this.modo === 'torneo') r.titolo = this.vinte === TORNEO.length ? 'Hai conquistato la Crown of Inamorta! 👑' : `Torneo: eliminato alla battaglia ${this.round} di ${TORNEO.length} (${LIVELLI[this.livello - 1].nome})`;
-    else if (this.modo === 'sfida') r.titolo = this.vinto === null ? 'Partita finita' : `La statua ${this.vinto ? 'di sinistra' : 'di destra'} è caduta: vince ${this.vinto ? 'l\'esercito di destra' : 'l\'Order'}!`;
+    if (this.modo === 'torneo') r.titolo = this.vinte === TORNEO.length ? 'Hai conquistato la Corona del Torneo! 👑' : `Torneo: eliminato alla battaglia ${this.round} di ${TORNEO.length} (${LIVELLI[this.livello - 1].nome})`;
+    else if (this.modo === 'sfida') r.titolo = this.vinto === null ? 'Partita finita' : `La statua ${this.vinto ? 'di sinistra' : 'di destra'} è caduta: vince ${this.vinto ? 'l\'esercito di destra' : 'l\'Ordine'}!`;
     else if (this.modo === 'nonmorti') r.titolo = this.vinto === 0 ? `Statua salva: ${this.notti} notti superate! 🌅` : `La statua è caduta alla notte ${this.notte} di ${this.notti} 🧟`;
     else {
       const lv = LIVELLI[this.livello - 1];
@@ -476,26 +476,26 @@ class StickWar extends Arena {
 module.exports = {
   meta: {
     id: 'stickwar',
-    nome: 'Stick War',
+    nome: 'Guerra dei bastoncini',
     tipo: 'tabellone',
     tempoReale: true,
     pausaBoss: true,
     giocatori: [1, 2, 3, 4],
-    descrizione: 'Come Stick War: Legacy. Miner, Swordwrath, Archidon, Spearton, Magikill e Giant: raccogli l\'oro, addestra l\'esercito dell\'Order, dai gli ordini o comanda un soldato a mano e distruggi la statua nemica. Campagna, torneo Crown of Inamorta, sfida ed Endless Deads.',
-    alias: ['guerra degli stecchini', 'stick war', 'stickwar', 'stick war legacy', 'stecchini', 'stickman'],
+    descrizione: 'Come i classici giochi di strategia con gli omini stilizzati. Minatori, Spadaccini, Arcieri, Lancieri, Maghi e Giganti: raccogli l\'oro, addestra l\'esercito dell\'Ordine, dai gli ordini o comanda un soldato a mano e distruggi la statua nemica. Campagna, Torneo della Corona, sfida e Morti senza fine.',
+    alias: ['guerra degli stecchini', 'stecchini', 'stickman'],
     opzioni: [
-      { id: 'modo', nome: 'Modalità', valori: ['campagna', 'torneo', 'sfida', 'nonmorti'], etichette: ['Campagna classica', 'Torneo: Crown of Inamorta', 'Sfida (uno contro uno)', 'Endless Deads (non morti)'], predefinito: 'campagna' },
+      { id: 'modo', nome: 'Modalità', valori: ['campagna', 'torneo', 'sfida', 'nonmorti'], etichette: ['Campagna classica', 'Torneo della Corona', 'Sfida (uno contro uno)', 'Morti senza fine (non morti)'], predefinito: 'campagna' },
       { id: 'livello', nome: 'Livello della campagna', valori: LIVELLI.map((_, k) => k + 1), etichette: LIVELLI.map((l, k) => `${k + 1}. ${l.nome}`), predefinito: 1, se: { modo: ['campagna'] } },
-      { id: 'notti', nome: 'Notti di Endless Deads', valori: NOTTI, etichette: NOTTI.map((n) => `${n} notti`), predefinito: 5, se: { modo: ['nonmorti'] } },
+      { id: 'notti', nome: 'Notti di Morti senza fine', valori: NOTTI, etichette: NOTTI.map((n) => `${n} notti`), predefinito: 5, se: { modo: ['nonmorti'] } },
       { id: 'difficolta', nome: 'Difficoltà', valori: ['facile', 'medio', 'difficile'], etichette: ['Facile', 'Media', 'Difficile'], predefinito: 'medio' },
     ],
     regole: [
-      'Ogni esercito ha una statua: chi perde la statua perde la battaglia. I Miner scavano l\'oro nelle miniere vicino alla statua e lo riportano indietro; con l\'oro si addestrano i soldati (pulsanti in basso, fino a 5 in coda per tipo, al massimo 40 posti nell\'esercito).',
-      'Unità dell\'Order: Miner (150, raccoglie oro), Swordwrath (125, spadaccino veloce), Archidon (300, arciere che tira da lontano), Spearton (500, scudo e lancia, regge la prima linea), Magikill (900, magia che colpisce tutti i nemici vicini) e Giant (1500, lento ma fortissimo).',
-      'Tre ordini per tutto l\'esercito: 🛡️ Difesa (davanti alla statua), ✋ Tieni la linea (a metà del proprio campo) e ⚔️ Attacco (avanti fino alla statua nemica). In formazione gli Spearton stanno davanti e Archidon e Magikill dietro.',
+      'Ogni esercito ha una statua: chi perde la statua perde la battaglia. I Minatori scavano l\'oro nelle miniere vicino alla statua e lo riportano indietro; con l\'oro si addestrano i soldati (pulsanti in basso, fino a 5 in coda per tipo, al massimo 40 posti nell\'esercito).',
+      'Unità dell\'Ordine: Minatore (150, raccoglie oro), Spadaccino (125, spadaccino veloce), Arciere (300, arciere che tira da lontano), Lanciere (500, scudo e lancia, regge la prima linea), Mago (900, magia che colpisce tutti i nemici vicini) e Gigante (1500, lento ma fortissimo).',
+      'Tre ordini per tutto l\'esercito: 🛡️ Difesa (davanti alla statua), ✋ Tieni la linea (a metà del proprio campo) e ⚔️ Attacco (avanti fino alla statua nemica). In formazione i Lancieri stanno davanti e Arcieri e Maghi dietro.',
       'Clicca (o tocca) un tuo soldato per comandarlo a mano: si muove con A/D o le frecce e colpisce con lo spazio (sul telefono con i pulsanti). Comandato va più veloce e fa il 50% di danni in più. "Lascia" lo rimette con gli altri.',
       'Potenziamenti nell\'armeria (valgono per la partita): picconi d\'oro (+50% oro), armi affilate (+25% danni), armature (+25% vita) e statua di pietra (+1500 vita).',
-      'Campagna classica: 8 livelli contro nazioni diverse (Swordwrath, Archidonis, Speartos, Magikill, Giant, l\'orda del Chaos con Crawler, Dead e Juggerknight, l\'Order ribelle e Medusa), ognuna col suo paesaggio; a ogni livello hai un\'unità in più. Torneo Crown of Inamorta: 5 battaglie di fila con tutte le unità, alla prima sconfitta sei fuori. In più giocatori l\'esercito è in comune (anche coi computer del tavolo). Sfida: uno contro uno (posti pari a sinistra, dispari a destra). Endless Deads: di giorno ti prepari, di notte arrivano i non morti, sempre di più.',
+      'Campagna classica: 8 livelli contro nazioni diverse (Spadaccini, Arcieri, Lancieri, Maghi, Giganti, l\'orda del Caos con Striscianti, Non morti e Bestioni, l\'Ordine ribelle e Medusa), ognuna col suo paesaggio; a ogni livello hai un\'unità in più. Torneo della Corona: 5 battaglie di fila con tutte le unità, alla prima sconfitta sei fuori. In più giocatori l\'esercito è in comune (anche coi computer del tavolo). Sfida: uno contro uno (posti pari a sinistra, dispari a destra). Morti senza fine: di giorno ti prepari, di notte arrivano i non morti, sempre di più.',
       'Il computer facile ha meno oro e attacca tardi; il medio bilancia miniere ed esercito; il difficile ha più oro, compra i potenziamenti e risponde a quello che schieri tu.',
     ],
   },

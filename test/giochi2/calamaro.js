@@ -87,7 +87,7 @@ const metti = (e, x, y) => { e.x = x; e.y = y; e.kx = 0; e.ky = 0; };
   ora = parti(p); p.impostaPausa(true); const t0 = p.tempoRound; p.tick(ora + 4000);
   assert.strictEqual(p.tempoRound, t0, 'in pausa il round si ferma');
   assert.ok(PORTATA > 30);
-  console.log('✓ Il gioco del calamaro: disegno (corpo, vita, triangolo, testa), squadre fisse che si scambiano i ruoli, a zoppo lenti e si entra solo dalla vita, si corre dopo, non si esce camminando, spinta che elimina chi finisce fuori (+2), caduta a zoppo, casa (+5), difesa (+1, +2 se nessuno arriva), tempo, pausa');
+  console.log('✓ La conquista del cortile: disegno (corpo, vita, triangolo, testa), squadre fisse che si scambiano i ruoli, a zoppo lenti e si entra solo dalla vita, si corre dopo, non si esce camminando, spinta che elimina chi finisce fuori (+2), caduta a zoppo, casa (+5), difesa (+1, +2 se nessuno arriva), tempo, pausa');
 }
 
 // ---- partite complete tra computer ----
@@ -129,5 +129,5 @@ const metti = (e, x, y) => { e.x = x; e.y = y; e.kx = 0; e.ky = 0; };
   const K = VELOCE ? 6 : 80;
   const dm = sfida('difficile', 'medio', K), mf = sfida('medio', 'facile', K);
   if (!VELOCE) assert.ok(dm > K * 0.58 && mf > K * 0.55, `uno contro uno: difficile-medio ${dm}/${K}, medio-facile ${mf}/${K}`);
-  console.log(`✓ Il gioco del calamaro: ${partite} partite tra computer da 2 a 8 giocatori, tutte finite (case toccate ${case_}, eliminazioni ${elim}); vittorie f/m/d ${vitt.facile}/${vitt.medio}/${vitt.difficile}; uno contro uno difficile-medio ${dm}/${K}, medio-facile ${mf}/${K} (${Date.now() - t0} ms)`);
+  console.log(`✓ La conquista del cortile: ${partite} partite tra computer da 2 a 8 giocatori, tutte finite (case toccate ${case_}, eliminazioni ${elim}); vittorie f/m/d ${vitt.facile}/${vitt.medio}/${vitt.difficile}; uno contro uno difficile-medio ${dm}/${K}, medio-facile ${mf}/${K} (${Date.now() - t0} ms)`);
 }

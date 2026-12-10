@@ -1,4 +1,4 @@
-// LUPUS IN FABULA: il villaggio di Borgo Nebbioso e i lupi mannari nascosti tra gli abitanti. Ruoli segreti, notte e
+// LUPI NEL VILLAGGIO: il villaggio di Borgo Nebbioso e i lupi mannari nascosti tra gli abitanti. Ruoli segreti, notte e
 // giorno, discussione in chat, votazioni a voce alta e un narratore automatico che racconta tutto (anche a voce).
 // - Notte: i lupi scelgono insieme una vittima (si vedono tra loro e parlano in una chat solo loro), la Veggente
 //   scopre se qualcuno è un lupo, la Guardia protegge una persona (mai la stessa due notti di fila, mai sé stessa).
@@ -663,11 +663,11 @@ function bot(g, p, livello = 'medio') {
 module.exports = {
   meta: {
     id: 'lupus',
-    nome: 'Lupus in fabula',
+    nome: 'Lupi nel villaggio',
     tipo: 'tabellone',
     giocatori: [5, 6, 7, 8, 9, 10, 11, 12],
     descrizione: 'Lupi mannari nascosti nel villaggio: ruoli segreti, notte e giorno, discussione e voto, con un narratore che racconta tutto. Meglio con tanti amici, ognuno col suo telefono.',
-    alias: ['lupus', 'lupus in fabula', 'lupus in tabula', 'lupi', 'lupo', 'lupi mannari', 'licantropo', 'werewolf', 'mafia', 'villaggio', 'veggente'],
+    alias: ['lupi nel villaggio', 'lupi', 'lupo', 'lupi mannari', 'licantropo', 'mafia', 'villaggio', 'veggente'],
     opzioni: [
       { id: 'discussione', nome: '💬 Discussione di giorno', valori: [120, 180, 60, 300], etichette: ['2 minuti', '3 minuti', '1 minuto', '5 minuti'], predefinito: 120 },
       { id: 'lupi', nome: '🐺 Lupi', valori: ['auto', 1, 2, 3], etichette: ['In base ai giocatori', '1 lupo', '2 lupi', '3 lupi'], predefinito: 'auto' },

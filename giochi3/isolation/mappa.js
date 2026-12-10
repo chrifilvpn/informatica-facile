@@ -1,4 +1,4 @@
-// ALIEN: ISOLATION 3D — la stazione Sevastopol (un settore): stanze, corridoi, porte, armadietti, scrivanie, condotti,
+// STAZIONE ABISSO 3D — la stazione Abisso (un settore): stanze, corridoi, porte, armadietti, scrivanie, condotti,
 // generatori, oggetti e luci. Il file serve sia al server sia al browser (lo stesso movimento, gli stessi muri):
 // nel browser si carica da /js/isolation-mappa.js e si trova in window.IsolationMappa.
 // Unità: il decimetro (un quadretto è 25 dm = 2,5 m, il soffitto è a 32 dm). La griglia è COLS × RIGHE quadretti.
@@ -7,17 +7,17 @@
 
   // le stanze (interni, estremi compresi) con lo stile che decide arredi, luci e musica nel browser
   const STANZE = [
-    { id: 'atrio', nome: 'Atrio · Sevastopol Spaceflight', x0: 2, y0: 12, x1: 11, y1: 19, stile: 'atrio', luce: 0.55 },
-    { id: 'medicina', nome: 'San Cristobal · Medicina', x0: 2, y0: 2, x1: 12, y1: 8, stile: 'medico', luce: 0.35 },
+    { id: 'atrio', nome: 'Atrio · Porto spaziale', x0: 2, y0: 12, x1: 11, y1: 19, stile: 'atrio', luce: 0.55 },
+    { id: 'medicina', nome: 'Ospedale · Medicina', x0: 2, y0: 2, x1: 12, y1: 8, stile: 'medico', luce: 0.35 },
     { id: 'seegson', nome: 'Seegson Synthetics · Uffici', x0: 17, y0: 2, x1: 30, y1: 9, stile: 'uffici', luce: 0.45 },
-    { id: 'comunicazioni', nome: 'Torre Solomons · Comunicazioni', x0: 34, y0: 2, x1: 44, y1: 9, stile: 'comunicazioni', luce: 0.4 },
+    { id: 'comunicazioni', nome: 'Torre delle Comunicazioni', x0: 34, y0: 2, x1: 44, y1: 9, stile: 'comunicazioni', luce: 0.4 },
     { id: 'ingegneria', nome: 'Ingegneria · Reattore', x0: 2, y0: 23, x1: 13, y1: 31, stile: 'ingegneria', luce: 0.25 },
-    { id: 'alloggi', nome: 'Habitation · Mensa', x0: 17, y0: 21, x1: 29, y1: 30, stile: 'alloggi', luce: 0.35 },
+    { id: 'alloggi', nome: 'Alloggi · Mensa', x0: 17, y0: 21, x1: 29, y1: 30, stile: 'alloggi', luce: 0.35 },
     { id: 'manutenzione', nome: 'Manutenzione · Gemini', x0: 33, y0: 21, x1: 38, y1: 30, stile: 'manutenzione', luce: 0.12 },
-    { id: 'attracco', nome: 'Attracco del Torrens', x0: 41, y0: 11, x1: 46, y1: 20, stile: 'attracco', luce: 0.5 },
-    // i settori in basso: la sicurezza (la tessera d'accesso), i laboratori Lorenz (il fusibile) e il nido
-    { id: 'sicurezza', nome: 'Sicurezza · Ufficio del Marshal', x0: 2, y0: 34, x1: 13, y1: 40, stile: 'sicurezza', luce: 0.4 },
-    { id: 'lorenz', nome: 'Lorenz Systech · Laboratori', x0: 18, y0: 34, x1: 31, y1: 40, stile: 'laboratorio', luce: 0.42 },
+    { id: 'attracco', nome: 'Attracco del Speranza', x0: 41, y0: 11, x1: 46, y1: 20, stile: 'attracco', luce: 0.5 },
+    // i settori in basso: la sicurezza (la tessera d'accesso), i laboratori Ferri (il fusibile) e il nido
+    { id: 'sicurezza', nome: 'Sicurezza · Ufficio del commissario', x0: 2, y0: 34, x1: 13, y1: 40, stile: 'sicurezza', luce: 0.4 },
+    { id: 'lorenz', nome: 'Laboratori Ferri', x0: 18, y0: 34, x1: 31, y1: 40, stile: 'laboratorio', luce: 0.42 },
     { id: 'nido', nome: 'Il Nido · Reattore primario', x0: 35, y0: 33, x1: 45, y1: 40, stile: 'nido', luce: 0.06 },
   ];
   // i corridoi (rettangoli scavati); dove toccano una stanza c'è una porta
@@ -27,12 +27,12 @@
     [13, 5, 16, 5], [31, 6, 33, 6], [14, 28, 16, 28], [30, 24, 32, 24],
     [7, 32, 7, 33], [24, 31, 24, 33], [36, 31, 36, 32], [14, 37, 17, 37], [32, 37, 34, 37],
   ];
-  // porte bloccate finché non tornano tutti e tre i generatori (l'uscita verso il Torrens)
+  // porte bloccate finché non tornano tutti e tre i generatori (l'uscita verso il Speranza)
   const BLOCCATE = ['40,15', '40,16'];
   // gli oggetti: L armadietto, T scrivania o letto (ci si passa sotto solo accucciati), m terminale, c cassa,
   // G generatore, V grata del condotto, b batteria, f carburante, r razzo di segnalazione, S partenza, E uscita,
   // P botole dei passaggi di servizio per le persone (a coppie: si entra in una e si esce dall'altra),
-  // J dove partono i Working Joe, U le uova dei facehugger, k la tessera d'accesso, z il fusibile
+  // J dove partono i robot, U le uova dei ragni parassiti, k la tessera d'accesso, z il fusibile
   const OGGETTI = {
     L: [[2, 13], [2, 18], [11, 13], [4, 12], [9, 19], [2, 2], [2, 8], [12, 2], [9, 8], [17, 2], [30, 2], [17, 9], [30, 9], [34, 9], [44, 2], [44, 9],
       [2, 31], [13, 31], [13, 23], [17, 21], [29, 30], [17, 30], [29, 21], [33, 30], [38, 30], [41, 11], [46, 20],

@@ -1,4 +1,4 @@
-// NOMI IN CODICE: due squadre (rossi e blu) e una griglia 5×5 di parole. In ogni squadra un capitano conosce la mappa
+// SPIE E PAROLE: due squadre (rossi e blu) e una griglia 5×5 di parole. In ogni squadra un capitano conosce la mappa
 // segreta (9 parole della squadra che inizia, 8 dell'altra, 7 neutrali, 1 assassino) e dà un indizio: UNA parola e un
 // numero. Gli agenti della sua squadra scoprono le parole che pensano siano loro (fino a numero + 1), e possono
 // fermarsi quando vogliono. Una parola dell'altra squadra o neutrale chiude il turno, l'assassino fa perdere subito.
@@ -452,12 +452,12 @@ module.exports = {
   meta: {
     id: 'codenames',
     squadreSala: { nomi: ['🟥 Rossi', '🟦 Blu'], min: 4 }, // la sala mostra la squadra di ogni posto
-    nome: 'Nomi in codice',
+    nome: 'Spie e parole',
     tipo: 'tabellone',
     giocatori: [4, 5, 6, 7, 8],
     passaTelefono: true, // si può giocare tutti da un solo dispositivo (server.js: posti locali)
     descrizione: 'Due squadre, 25 parole e un capitano che dà indizi di una parola sola. Trovate le vostre, evitate l\'assassino!',
-    alias: ['codenames', 'nomi in codice', 'spie', 'agenti segreti', 'indizi', 'parole segrete'],
+    alias: ['spie e parole', 'spie', 'agenti segreti', 'indizi', 'parole segrete'],
     opzioni: [
       { id: 'telefono', nome: 'Dispositivi', valori: ['no', 'si'], etichette: ['Ognuno col suo dispositivo', 'Un solo dispositivo: ci si passa il telefono'], predefinito: 'no' },
       { id: 'tempo', nome: 'Tempo per turno', valori: ['no', 90, 150], etichette: ['Senza limite', '90 secondi', '150 secondi'], predefinito: 'no' },

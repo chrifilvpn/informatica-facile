@@ -136,7 +136,7 @@ module.exports = {
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     saltaAssenti: true,
     descrizione: 'Mira e tira: 3 bolle dello stesso colore scoppiano e cadono quelle rimaste appese. In sfida tutti hanno la stessa griglia: vince chi la svuota prima.',
-    alias: ['bolle colorate', 'bolle', 'bubble shooter', 'bubble', 'spara bolle', 'puzzle bobble', 'palline colorate'],
+    alias: ['bolle colorate', 'bolle', 'bubble shooter', 'bubble', 'spara bolle', 'palline colorate'],
     opzioni: [
       { id: 'difficolta', nome: 'Difficoltà', valori: LIVELLI, etichette: ['Facile (4 colori)', 'Media (5 colori)', 'Difficile (6 colori)'], predefinito: 'medio' },
     ],

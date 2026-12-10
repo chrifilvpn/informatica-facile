@@ -1,4 +1,4 @@
-// FORZA 4 IN 3D: una base con 16 pioli (4×4); in ogni piolo si infilano fino a 4 palline, che scendono in fondo. A
+// QUATTRO IN FILA 3D: una base con 16 pioli (4×4); in ogni piolo si infilano fino a 4 palline, che scendono in fondo. A
 // turno si mette una pallina in un piolo non pieno. Vince chi fa 4 palline in fila in qualsiasi direzione dello spazio:
 // in orizzontale su un piano, in verticale su un piolo, in diagonale su un piano, in verticale-diagonale, e sulle
 // quattro diagonali lunghe del cubo (76 linee in tutto). Con il cubo pieno senza file è pareggio.
@@ -174,11 +174,11 @@ module.exports = {
   meta: {
     id: 'forza3d',
     pensaLento: true, // il computer difficile pensa a lungo: lo fa in un thread a parte (giochi/pensatore.js)
-    nome: 'Forza 4 in 3D',
+    nome: 'Quattro in fila 3D',
     tipo: 'tabellone',
     giocatori: [2],
     descrizione: 'Sedici pioli e palline che scendono: fai quattro in fila in qualsiasi direzione dello spazio (76 file possibili).',
-    alias: ['forza 4 in 3d', 'forza 4 3d', 'forza quattro 3d', 'cubo', 'quattro in fila 3d', 'pioli', 'score four'],
+    alias: ['quattro in fila 3d', 'cubo', 'pioli'],
     opzioni: [],
     regole: [
       'Si gioca in due su una base con 16 pioli (4 file da 4). In ogni piolo si infilano fino a 4 palline, che scendono in fondo: si forma un cubo 4×4×4.',

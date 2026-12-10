@@ -335,7 +335,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Un\'arena enorme piena di cibo: cresci, accelera e fai sbattere gli altri serpenti contro il tuo corpo. Vince il più lungo.',
-    alias: ['slither', 'slither.io', 'serpenti', 'serpente', 'vermi', 'worm', 'snake io'],
+    alias: ['serpenti', 'serpente', 'vermi', 'worm'],
     opzioni: [
       { id: 'minuti', nome: 'Durata', valori: [3, 2, 5], etichette: ['3 minuti', '2 minuti', '5 minuti'], predefinito: 3 },
       { id: 'computer', nome: 'Serpenti del computer in più', valori: [6, 0, 3, 10, 15], etichette: ['6 serpenti del computer', 'Nessuno', '3 serpenti del computer', '10 serpenti del computer', '15 serpenti del computer'], predefinito: 6 },

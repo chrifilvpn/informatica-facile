@@ -18,7 +18,7 @@
     return `<div class="${cls}" aria-label="${s ? NOME_SEGNO[s] : etichetta}">${s ? SEGNO[s] : ''}</div>`;
   }
 
-  // "↶ Annulla mossa" contro il computer (tris, forza 4)
+  // "↶ Annulla mossa" contro il computer (tris, quattro in fila)
   const annullaMossa = (p) => (p.puoAnnullare ? `<button type="button" class="bottone piccolo-bt f4-annulla" data-az="annullaMossa">↶ Annulla mossa${p.annullate ? ` <small>(${p.annullate})</small>` : ''}</button>` : '');
   const tris = {
     libero: true,
@@ -92,7 +92,7 @@
     },
   };
 
-  // ======================= FORZA 4 =======================
+  // ======================= QUATTRO IN FILA =======================
   const forza4 = {
     libero: true,
     panno(ctx) {
@@ -701,8 +701,8 @@
 
   // ======================= SASSO CARTA FORBICE =======================
   const MANO = { sasso: '✊', carta: '✋', forbice: '✌️', lucertola: '🦎', spock: '🖖' };
-  const NOME_MANO = { sasso: 'Sasso', carta: 'Carta', forbice: 'Forbici', lucertola: 'Lucertola', spock: 'Spock' };
-  // MENO UNO (Squid Game): due mani a testa, poi ognuno ne ritira una
+  const NOME_MANO = { sasso: 'Sasso', carta: 'Carta', forbice: 'Forbici', lucertola: 'Lucertola', spock: 'Robot' };
+  // MENO UNO: due mani a testa, poi ognuno ne ritira una
   function pannoMeno1(ctx, p, ui, io, altro, pallini, riga) {
     const r = p.rivela;
     const manina = (m, cls = '', attr = '') => `<div class="m1-mano ${cls}" ${attr}><span>${MANO[m]}</span><small>${NOME_MANO[m]}</small></div>`;
@@ -721,7 +721,7 @@
       ui.visto = ui.visto || {}; if (!ui.visto.fine) ui.visto.fine = Date.now();
       centro = `<div class="m1-fine" style="--t:${-(Date.now() - ui.visto.fine)}ms"><div class="sq-macchia"></div>
         <p class="m1-elim"><b class="sq-grigio">${esc(perde === io ? 'Tu' : ctx.nome(perde))}</b> ${perde === io ? 'sei eliminato' : 'è eliminato'}</p>
-        <p class="piccolo">${esc(p.risultato.vincitori[0] === io ? 'Hai vinto la sfida del Reclutatore.' : `${ctx.nome(altro)} ha vinto la sfida.`)}</p></div>`;
+        <p class="piccolo">${esc(p.risultato.vincitori[0] === io ? 'Hai vinto la sfida.' : `${ctx.nome(altro)} ha vinto la sfida.`)}</p></div>`;
     } else if (p.fase === 'scegli') {
       const scelte = ui.m1 || [];
       if (p.miaCoppia) centro = `<div class="rps-scegli"><div class="m1-coppia">${p.miaCoppia.map((m) => manina(m)).join('')}</div><p class="piccolo">Hai scelto le tue due mani. Aspetto ${esc(ctx.nome(altro))}…</p></div>`;
@@ -1334,7 +1334,7 @@
     clic: clicPoker,
   };
 
-  // ======================= UNO =======================
+  // ======================= Ultima carta =======================
   const SIMBOLO_UNO = { salta: '⊘', inverti: '⇄', '+2': '+2', '+4': '+4', jolly: '' };
   const nomeColore = { rosso: 'Rosso', giallo: 'Giallo', verde: 'Verde', blu: 'Blu' };
   function cartaUno(c, extra = '', attr = '') {
@@ -1368,10 +1368,10 @@
       if (p.pescando != null) barra = `<div class="cs-pannello"><p>${p.pescando === ctx.mio ? 'Stai pescando' : `${esc(ctx.nome(p.pescando))} sta pescando`}… una carta alla volta</p></div>`;
       const colori = ui.sceltaColore ? `<div class="uno-scegli"><p>Scegli il colore</p><div>${['rosso', 'giallo', 'verde', 'blu'].map((c) => `<button type="button" class="uno-col-bt ${c}" data-az="colore" data-c="${c}">${nomeColore[c]}</button>`).join('')}</div>
         <button type="button" class="bottone mini-bt" data-az="annullaColore">Annulla</button></div>` : '';
-      // il pulsante UNO! c'è sempre, in basso a destra; si illumina appena appena solo quando serve
+      // il pulsante ULTIMA! c'è sempre, in basso a destra; si illumina appena appena solo quando serve
       const restano = p.mano.length - (ui.sel && ui.sel.length ? ui.sel.length : 1);
       const serve = mio && p.mano.length >= 2 && restano === 1;
-      const bottoneUno = p.finita ? '' : `<button type="button" class="uno-bt fisso ${serve ? 'serve' : ''} ${ui.uno ? 'detto' : ''}" data-az="uno" aria-pressed="${!!ui.uno}">${ui.uno ? 'UNO! ✓' : 'UNO!'}</button>`;
+      const bottoneUno = p.finita ? '' : `<button type="button" class="uno-bt fisso ${serve ? 'serve' : ''} ${ui.uno ? 'detto' : ''}" data-az="uno" aria-pressed="${!!ui.uno}">${ui.uno ? 'ULTIMA! ✓' : 'ULTIMA!'}</button>`;
       return `<div class="uno-tavolo"><div class="uno-centro">${mazzo}${cima}</div>${info}${barra}${bottoneUno}${colori}</div>`;
     },
     mano(ctx) {
@@ -1400,7 +1400,7 @@
     },
     infoPosto(ctx, posto) {
       const n = ctx.partita.carteInMano[posto];
-      return `<span class="uno-conta">${n} ${n === 1 ? 'carta' : 'carte'}</span>${n === 1 ? ' <span class="cs-badge rosso">UNO!</span>' : ''}`;
+      return `<span class="uno-conta">${n} ${n === 1 ? 'carta' : 'carte'}</span>${n === 1 ? ' <span class="cs-badge rosso">ULTIMA!</span>' : ''}`;
     },
     clic(ctx, el) {
       const ui = ctx.ui, p = ctx.partita, az = el.dataset.az;

@@ -102,7 +102,7 @@ fissa('COCCODRILLO');
   console.log('✓ Coccodrillo: dente premuto, morso ed eliminazione, nuova bocca, vincitore, passo');
 }
 
-// ======================= BLOCK BLAST =======================
+// ======================= INCASTRA I BLOCCHI =======================
 fissa('BLOCK BLAST');
 {
   const M = GIOCHI.blockblast;
@@ -147,7 +147,7 @@ fissa('BLOCK BLAST');
   for (const p of [0, 1]) { s.plance[p].griglia = scacchiera.slice(); s.plance[p].vassoio = ['p1', 'q3', null]; s.azione(p, { tipo: 'metti', pezzo: 0, r: 0, c: 0 }); }
   assert.ok(s.finita && s.risultato.vincitori.join() === '2', 'resiste di più: vince l\'ultimo');
   assert.strictEqual(M.crea({ n: 2, opzioni: { modo: 'coop' } }).pausaBoss, true, 'collaborazione: pausa con le dispense');
-  console.log('✓ Block Blast: righe e colonne, punteggio e combo, nuovi pezzi, fine partita, sfida con gli stessi pezzi, resistenza');
+  console.log('✓ Incastra i blocchi: righe e colonne, punteggio e combo, nuovi pezzi, fine partita, sfida con gli stessi pezzi, resistenza');
 }
 
 // ======================= LA PEPPA TENCIA =======================
@@ -379,7 +379,7 @@ fissa('FAST WEST');
   console.log('✓ Fast West: colpi, duelli, Schivata, Rimbalzo a catena, Dinamite ed Errore di calcolo, eventi, tifo, Baro, Ninja, Vedova, Dottoressa, vince il west, 300 partite a caso');
 }
 
-// ======================= WORDLE =======================
+// ======================= PAROLA IN SEI =======================
 fissa('WORDLE');
 {
   const M = GIOCHI.wordle;
@@ -401,7 +401,7 @@ fissa('WORDLE');
   const d = M.crea({ n: 1, opzioni: { lunghezza: 6, controllo: 'dizionario' } });
   assert.ok(d.azione(0, { tipo: 'prova', parola: 'zzzzzz' }).errore, 'solo parole del dizionario');
   assert.strictEqual(d.pausaBoss, true);
-  console.log('✓ Wordle: colori con le doppie, accenti, scontro segreto, vincitore, dizionario');
+  console.log('✓ Parola in sei: colori con le doppie, accenti, scontro segreto, vincitore, dizionario');
 }
 
 // ======================= GUESS THE ANGLE =======================
@@ -487,7 +487,7 @@ fissa('SNAKE (tempo reale)');
   console.log(`✓ Snake: 30 partite tra computer (vittorie facile/medio/difficile ${vittorie.facile}/${vittorie.medio}/${vittorie.difficile}), muro, testa contro testa, mele, pausa`);
 }
 
-// ======================= TETRIS BATTLE (tempo reale) =======================
+// ======================= PIOGGIA DI BLOCCHI (tempo reale) =======================
 fissa('TETRIS BATTLE (tempo reale)');
 {
   const M = GIOCHI.tetris;
@@ -516,7 +516,7 @@ fissa('TETRIS BATTLE (tempo reale)');
   h.esegui(0, 'hold'); assert.strictEqual(h.tab[0].hold, primo, 'un solo hold per pezzo');
   h.impostaPausa(true); const y = h.tab[0].y; for (let k = 0; k < 40; k++) h.tick(ora += 50);
   assert.strictEqual(h.tab[0].y, y, 'in pausa non cade');
-  console.log(`✓ Tetris Battle: righe e punti, velocità, stessi pezzi, hold, pausa, partita tra computer (righe ${righe.join('/')})`);
+  console.log(`✓ Pioggia di blocchi: righe e punti, velocità, stessi pezzi, hold, pausa, partita tra computer (righe ${righe.join('/')})`);
 }
 
 // ======================= AIR HOCKEY (tempo reale) =======================
@@ -847,7 +847,7 @@ fissa('TIRO ALLA FUNE');
   console.log('✓ Tiro alla fune: chi preme più veloce trascina giù l\'altro, limite anti-autoclick, squadre pari a media, torneo uno contro uno a eliminazione');
 }
 
-// ======================= DALGONA =======================
+// ======================= BISCOTTO DI ZUCCHERO =======================
 fissa('DALGONA');
 {
   const M = GIOCHI.dalgona, { PUNTI, FORME, RARA } = M._test;
@@ -879,7 +879,7 @@ fissa('DALGONA');
   assert.ok(c.stato === 'fatto' && h.punti[0] >= 5 && c.danno <= 3, 'forma ritagliata: round passato');
   // solo il proprio biscotto in dettaglio
   const st = g.statoTick(1); assert.ok(st.b[1].f !== undefined && st.b[0].f === undefined, 'degli altri si vede solo il riassunto');
-  console.log('✓ Dalgona: forme normali e cinque impossibili (ingranaggio 1/10, fiocco di neve 1/15, mano 1/20, seppia 1/25, Torre Eiffel 1/30, solchi stretti), si taglia solo tenendo premuto, uscire dal solco crepa fino a rompere (eliminato), forma completa = passato');
+  console.log('✓ Biscotto di zucchero: forme normali e cinque impossibili (ingranaggio 1/10, fiocco di neve 1/15, mano 1/20, seppia 1/25, Torre Eiffel 1/30, solchi stretti), si taglia solo tenendo premuto, uscire dal solco crepa fino a rompere (eliminato), forma completa = passato');
 }
 
 // ======================= OCCHI NEL BUIO =======================
@@ -1012,7 +1012,7 @@ fissa('SHUT THE BOX');
   console.log(`✓ Shut the box: combinazioni, somma dei dadi, un dado solo, scatola chiusa = vittoria, punti rimasti, computer ottimale (vittorie f/m/d ${w.facile}/${w.medio}/${w.difficile})`);
 }
 
-// ======================= SBLOCCA IL BLOCCO (Unblock Me) =======================
+// ======================= SBLOCCA IL BLOCCO =======================
 fissa('SBLOCCA IL BLOCCO (Unblock Me)');
 {
   const M = GIOCHI.sblocca, { risolvi, posizioni, RACCOLTA, LIVELLI } = M._test;
@@ -1043,7 +1043,7 @@ fissa('SBLOCCA IL BLOCCO (Unblock Me)');
   console.log(`✓ Sblocca il blocco: raccolta di puzzle verificati (minimo di mosse giusto), stesso puzzle per tutti, mosse controllate dal server, stelle e punti, computer col suo ritmo (vittorie f/m/d ${w.facile}/${w.medio}/${w.difficile})`);
 }
 
-// ======================= WANTED! =======================
+// ======================= RICERCATO! =======================
 fissa('WANTED!');
 {
   const M = GIOCHI.wanted, { SCHEMI, TIPI } = M._test;
@@ -1097,7 +1097,7 @@ fissa('WANTED!');
     if (lv === 'impossibile') assert.ok(facce[0] >= 300 && tipi.size === 12, 'Impossibile: centinaia di facce e tutti i 12 personaggi');
     if (lv === 'facile') assert.ok(Math.max(...facce) <= 40, 'Facile: poche facce');
   }
-  console.log('✓ Wanted!: il ricercato c\'è una volta sola, sette schemi di folla (anche in movimento) dentro il campo, clic sbagliato = 2 s di blocco, il primo che lo trova prende il punto, 12 personaggi, 6 difficoltà da Facile (22-40 facce) a Impossibile (300-380 facce, 12 personaggi)');
+  console.log('✓ Ricercato!: il ricercato c\'è una volta sola, sette schemi di folla (anche in movimento) dentro il campo, clic sbagliato = 2 s di blocco, il primo che lo trova prende il punto, 12 personaggi, 6 difficoltà da Facile (22-40 facce) a Impossibile (300-380 facce, 12 personaggi)');
 }
 
 // ======================= DUELLO SULLE PIATTAFORME =======================
@@ -1215,13 +1215,13 @@ fissa('SASSO CARTA FORBICE: MENO UNO');
   console.log(`✓ Sasso carta forbice "Meno uno": due mani segrete, poi tutte in vista, si ritira una mano in segreto, confronto, computer (vittorie f/m/d ${vitt.facile}/${vitt.medio}/${vitt.difficile})`);
 }
 
-// ======================= DUBITO (Liar's Bar) =======================
+// ======================= DUBITO =======================
 fissa('DUBITO (Liar\'s Bar)');
 {
   const M = GIOCHI.dubito;
   const { mazzo } = M._test;
   const conta = (m) => m.reduce((o, c) => ({ ...o, [c.t]: (o[c.t] || 0) + 1 }), {});
-  assert.deepStrictEqual(conta(mazzo(4)), { A: 6, K: 6, Q: 6, J: 2 }, 'Liar\'s Deck: 6 assi, 6 re, 6 regine, 2 jolly');
+  assert.deepStrictEqual(conta(mazzo(4)), { A: 6, K: 6, Q: 6, J: 2 }, 'mazzo del bar: 6 assi, 6 re, 6 regine, 2 jolly');
   assert.strictEqual(mazzo(6).length, 40, 'da 5 giocatori in su due mazzi');
   for (const n of [2, 3, 4, 5, 8]) { const g = M.crea({ n }); assert.ok(g.mani.every((m) => m.length === 5), `5 carte a testa in ${n}`); assert.strictEqual(g.mani.flat().length + g.scarto, n > 4 ? 40 : 20); }
   const c = (id) => ({ id, t: id[0] });
@@ -1318,7 +1318,7 @@ fissa('DUBITO (Liar\'s Bar)');
     varianti[`${mz[0]}${ct}`] = `${v.difficile}/${partite}`;
   }
   console.log(`✓ Dubito: mazzo grande (8 tipi) e carte in mano 3/5/7/10 (difficile contro medio: ${JSON.stringify(varianti)})`);
-  console.log(`✓ Dubito (Liar's Bar): mazzo 6/6/6/2 (due mazzi da 5 giocatori), 5 carte a testa, da 1 a 3 carte, jolly sempre buono, dubita solo il successivo, Roulette Russa con 6 camere e probabilità che cresce, eliminazione, nuovo round, ultime carte, tempo scaduto, computer (vittorie f/m/d ${vitt.facile}/${vitt.medio}/${vitt.difficile})`);
+  console.log(`✓ Dubito: mazzo 6/6/6/2 (due mazzi da 5 giocatori), 5 carte a testa, da 1 a 3 carte, jolly sempre buono, dubita solo il successivo, Roulette Russa con 6 camere e probabilità che cresce, eliminazione, nuovo round, ultime carte, tempo scaduto, computer (vittorie f/m/d ${vitt.facile}/${vitt.medio}/${vitt.difficile})`);
 }
 
 // ======================= NASCONDINO =======================
@@ -1480,7 +1480,7 @@ fissa('ESECUZIONE PUBBLICA (67 in chat)');
   console.log('✓ Esecuzione pubblica: riconosce 67, sessantasette e sessanta sette (non 167, 670…)');
 }
 
-// ======================= THE MIND =======================
+// ======================= UNA MENTE SOLA =======================
 fissa('THE MIND');
 {
   const M = GIOCHI.mind;
@@ -1546,10 +1546,10 @@ fissa('THE MIND');
     assert.ok(m.vinto && m.risultato.vincitori.length === n, 'con i livelli da rifare si arriva sempre alla fine, e si vince tutti insieme');
   }
   const media = (a) => (a.reduce((s, x) => s + x, 0) / a.length).toFixed(1);
-  console.log(`✓ The Mind: livelli per numero di giocatori, carte segrete, concentrazione, niente vite né stelle, errore = livello rifatto da capo con carte nuove (anche più volte), pausa, 90 partite tra computer (livello medio raggiunto in 2/3/4: ${media(livelli[2])}/${media(livelli[3])}/${media(livelli[4])}, vinte ${vinte}, rifacendo i livelli quando servono)`);
+  console.log(`✓ Una mente sola: livelli per numero di giocatori, carte segrete, concentrazione, niente vite né stelle, errore = livello rifatto da capo con carte nuove (anche più volte), pausa, 90 partite tra computer (livello medio raggiunto in 2/3/4: ${media(livelli[2])}/${media(livelli[3])}/${media(livelli[4])}, vinte ${vinte}, rifacendo i livelli quando servono)`);
 }
 
-// ======================= FLIP 7 =======================
+// ======================= SETTE DIVERSI =======================
 fissa('FLIP 7');
 {
   const M = GIOCHI.flip7;
@@ -1583,8 +1583,8 @@ fissa('FLIP 7');
   assert.ok(g.fase === 'riepilogo' && g.inAttesa && g.totali.join() === '0,7', 'fine round: chi si è fermato incassa');
   // punti: x2 solo sui numeri, poi i +
   assert.strictEqual(puntiRound({ numeri: [N(3), N(5)], mod: [X2(), P(4)], stato: 'fermo' }), 20);
-  assert.strictEqual(puntiRound({ numeri: [0, 1, 2, 3, 4, 5, 6].map(N), mod: [], stato: 'flip7' }), 36, 'Flip 7: +15');
-  // Flip 7 chiude subito il round
+  assert.strictEqual(puntiRound({ numeri: [0, 1, 2, 3, 4, 5, 6].map(N), mod: [], stato: 'flip7' }), 36, 'Sette diversi: +15');
+  // Sette diversi chiude subito il round
   g = round(2, [N(1), N(9), N(2), N(3), N(4), N(5), N(6)]);
   for (let k = 0; k < 5; k++) { g.azione(0, { tipo: 'pesca' }); if (g.fase === 'gioco') g.azione(1, { tipo: 'pesca' }); }
   // il giocatore 1 ha pescato zeri (dal fondo del mazzo): sballa al secondo zero
@@ -1645,7 +1645,7 @@ fissa('FLIP 7');
   const dm = sfida('difficile', 'medio', 3200), mf = sfida('medio', 'facile', 1600); // tante partite: con 800 a volte si fallisce per caso
   for (let k = 0; k < 300; k++) { const l = [['facile', 'medio', 'difficile'], ['medio', 'difficile', 'facile'], ['difficile', 'facile', 'medio']][k % 3]; vitt[l[giocaTutta7(l, 3).risultato.vincitori[0]]]++; }
   assert.ok(dm > 1620 && mf > 800 && vitt.difficile > vitt.medio && vitt.medio > vitt.facile, `flip7: difficile più forte (${dm}/3200 col medio, ${mf}/1600 medio col facile, a tre ${JSON.stringify(vitt)})`);
-  console.log(`✓ Flip 7: mazzo da 94, distribuzione, doppione, Flip 7 +15, x2, Seconda possibilità, Congela, Pesca tre con azioni rinviate, regalo, carte mai perse, computer (difficile ${dm}/3200 col medio, medio ${mf}/1600 col facile, a tre f/m/d ${vitt.facile}/${vitt.medio}/${vitt.difficile})`);
+  console.log(`✓ Sette diversi: mazzo da 94, distribuzione, doppione, Sette diversi +15, x2, Seconda possibilità, Congela, Pesca tre con azioni rinviate, regalo, carte mai perse, computer (difficile ${dm}/3200 col medio, medio ${mf}/1600 col facile, a tre f/m/d ${vitt.facile}/${vitt.medio}/${vitt.difficile})`);
 }
 
 // ======================= CIRULLA =======================
@@ -1775,7 +1775,7 @@ fissa('SOLITARIO KLONDIKE');
   console.log('✓ Solitario Klondike: 7 colonne, pesca 1 con giri illimitati, colori alterni, re sulle vuote, pile, carta che si gira, basi, finisci, gara con stessa distribuzione, resa, limite di tempo, pausa da soli');
 }
 
-// ======================= ALLEGRO CHIRURGO =======================
+// ======================= MANO FERMA =======================
 fissa('ALLEGRO CHIRURGO');
 {
   const M = GIOCHI.chirurgo;
@@ -1841,10 +1841,10 @@ fissa('ALLEGRO CHIRURGO');
     if (c.risultato.vincitori.length) vitt[['facile', 'medio', 'difficile'][c.risultato.vincitori[0]]]++;
   }
   assert.ok(vitt.difficile > vitt.medio && vitt.medio >= vitt.facile && arrivati.difficile > arrivati.medio && arrivati.medio > arrivati.facile, `chirurgo: ${JSON.stringify(vitt)} ${JSON.stringify(arrivati)}`);
-  console.log(`✓ Allegro chirurgo: 6 difficoltà, percorsi dentro la tavola e con i giri separati, si parte dal VIA, bordo o salto = da capo, punti per ordine d'arrivo, pausa, computer (vittorie f/m/d ${vitt.facile}/${vitt.medio}/${vitt.difficile}, percorsi finiti ${arrivati.facile}/${arrivati.medio}/${arrivati.difficile} su 48)`);
+  console.log(`✓ Mano ferma: 6 difficoltà, percorsi dentro la tavola e con i giri separati, si parte dal VIA, bordo o salto = da capo, punti per ordine d'arrivo, pausa, computer (vittorie f/m/d ${vitt.facile}/${vitt.medio}/${vitt.difficile}, percorsi finiti ${arrivati.facile}/${arrivati.medio}/${arrivati.difficile} su 48)`);
 }
 
-// ======================= HUMAN BENCHMARK 1v1 =======================
+// ======================= SFIDA DEI RIFLESSI 1v1 =======================
 fissa('HUMAN BENCHMARK 1v1');
 {
   const M = GIOCHI.benchmark;
@@ -1904,7 +1904,7 @@ fissa('HUMAN BENCHMARK 1v1');
   const sfida = (a, b, k) => { let va = 0; for (let i = 0; i < k; i++) { const l = i % 2 ? [a, b] : [b, a]; const c = M.crea({ n: 2, opzioni: {}, bot: l }); let ora = Date.now(); while (!c.finita) { ora += 100; if (c.fase !== 'prova') c.fineFase = Math.min(c.fineFase, ora); c.tick(ora); } if (c.risultato.vincitori.length && l[c.risultato.vincitori[0]] === a) va++; } return va; };
   const dm = sfida('difficile', 'medio', 60), mf = sfida('medio', 'facile', 60);
   assert.ok(dm > 45 && mf > 45, `benchmark: ${dm} ${mf}`);
-  console.log(`✓ Human Benchmark 1v1: 5 prove con gli stessi dati, reazione (media), sequenza, numeri, bersagli, visiva con vite, risposte controllate dal server, al meglio di 5, pausa, computer (difficile ${dm}/60 col medio, medio ${mf}/60 col facile)`);
+  console.log(`✓ Sfida dei riflessi: 5 prove con gli stessi dati, reazione (media), sequenza, numeri, bersagli, visiva con vite, risposte controllate dal server, al meglio di 5, pausa, computer (difficile ${dm}/60 col medio, medio ${mf}/60 col facile)`);
 }
 
 // ======================= CENSURA IN CHAT =======================
@@ -1975,7 +1975,7 @@ fissa('DISEGNA E INDOVINA');
   console.log('✓ Disegna e indovina: 3 parole a scelta, 80 secondi, trattini e lettere di aiuto, tratti solo di chi disegna, risposta giusta nascosta, ci sei quasi, punti per velocità e a chi disegna, annulla e cancella, pausa, uscita, giri');
 }
 
-// ======================= MINIGOLF PARTY 3D (era Putt Party 2D) =======================
+// ======================= MINIGOLF PARTY 3D =======================
 fissa('PUTT PARTY 2D');
 {
   const M = GIOCHI.putt;
@@ -2435,7 +2435,7 @@ fissa('ATTRAVERSA LA STRADA');
   console.log(`✓ Attraversa la strada: mondo dal seme uguale per tutti, sempre un passaggio, alberi, auto, acqua, tronchi che trascinano, aquila, un passo per tasto senza passi persi, sfida, cooperazione con spirito e rianimazione (${tot} righe di squadra in 4 partite tra computer)`);
 }
 
-// ======================= MIGLIORIE: CASELLE COLORATE, DALGONA, WANTED!, SALTA E CORRI =======================
+// ======================= MIGLIORIE: CASELLE COLORATE, BISCOTTO DI ZUCCHERO, RICERCATO!, SALTA E CORRI =======================
 fissa('MIGLIORIE: CASELLE COLORATE, DALGONA, WANTED!, SALTA E CORRI');
 {
   const parti = (g, passo = 33) => { let ora = Date.now(); while (g.fase !== 'gioco') { ora += passo; g.fineFase = ora; g.tick(ora); } return ora; };
@@ -2472,7 +2472,7 @@ fissa('MIGLIORIE: CASELLE COLORATE, DALGONA, WANTED!, SALTA E CORRI');
   Object.assign(e2, { stordito: 0, stella: 0, x: 400, y: 300, vy: 0 }); Object.assign(e0, { stordito: 0, x: 400, y: 300 - 34 - 2, vy: 200 }); e0.aTerra = false;
   g.passo(0.01); assert.ok(e2.stordito > 0 && e0.vy < 0, 'salto in testa: l\'altro resta stordito, tu rimbalzi');
   e0.monete = 11; g.punti = [0, 0, 0]; g.fineRound(); assert.strictEqual(g.punti[0], 2, 'un punto ogni 5 monete');
-  console.log('✓ Migliorie: potenziamenti di Caselle colorate che restano durante la caduta, Dalgona più fragile, Wanted! con la folla grande e sempre in movimento, Salta e corri con monete, scatole a sorpresa, bucce, salti in testa e piattaforme che crollano');
+  console.log('✓ Migliorie: potenziamenti di Caselle colorate che restano durante la caduta, Biscotto di zucchero più fragile, Ricercato! con la folla grande e sempre in movimento, Salta e corri con monete, scatole a sorpresa, bucce, salti in testa e piattaforme che crollano');
 }
 
 // ======================= TIRO AL BERSAGLIO =======================
@@ -2536,7 +2536,7 @@ fissa('MANGIATUTTO');
   console.log('✓ Mangiatutto: labirinto senza vicoli ciechi con tunnel, semini e pillole, fantasmi blu da mangiare, fantasmi dei giocatori guidati con le frecce (+500 se acchiappano), casa chiusa, mangiatore che cambia a ogni round');
 }
 
-// ======================= TIGERBALL =======================
+// ======================= CANESTRO TIGRATO =======================
 fissa('TIGERBALL');
 {
   const M = GIOCHI.tigerball, { L } = M._test;
@@ -2573,7 +2573,7 @@ fissa('TIGERBALL');
     l.forEach((v, i) => { tiri[v] += x.tiriTot[i]; }); for (const v of x.risultato.vincitori) vitt[l[v]]++;
   }
   assert.ok(tiri.difficile < tiri.medio && tiri.medio < tiri.facile && vitt.difficile > vitt.facile && vitt.difficile >= vitt.medio, `tiri ${JSON.stringify(tiri)} vittorie ${JSON.stringify(vitt)}`);
-  console.log(`✓ Tigerball: 8 livelli, fionda, cesto, pallina che torna al lancio, palline che non si toccano, sfida a meno tiri (+3 a chi resta fuori), cooperazione con tiri sommati, computer (tiri f/m/d ${tiri.facile}/${tiri.medio}/${tiri.difficile}, vittorie ${vitt.facile}/${vitt.medio}/${vitt.difficile})`);
+  console.log(`✓ Canestro tigrato: 8 livelli, fionda, cesto, pallina che torna al lancio, palline che non si toccano, sfida a meno tiri (+3 a chi resta fuori), cooperazione con tiri sommati, computer (tiri f/m/d ${tiri.facile}/${tiri.medio}/${tiri.difficile}, vittorie ${vitt.facile}/${vitt.medio}/${vitt.difficile})`);
 }
 
 // ======================= ROULETTE MAGGIONI =======================
@@ -2923,12 +2923,12 @@ fissa('DIFESE: GUARDIA E BAN AUTOMATICO');
 
 
 
-// ---- parole vere: Wordle e Impiccato chiedono a fantasIA se la parola esiste (Gemini finto) ----
+// ---- parole vere: Parola in sei e Impiccato chiedono a fantasIA se la parola esiste (Gemini finto) ----
 (async () => {
   const { FantasIA, sembraInventata } = require('../fantasia');
   for (const w of ['bcdfg', 'gaaatto', 'aeiou', 'qwrtzp', '']) assert.ok(sembraInventata(w), `inventata: ${w}`);
   for (const w of ['gatto', 'struttura', 'perché', 'aia', 'sedie', 'mangiavo', 'instradare']) assert.ok(!sembraInventata(w), `vera: ${w}`);
-  // Wordle: si controllano solo le parole fuori dal dizionario del gioco, della lunghezza giusta
+  // Parola in sei: si controllano solo le parole fuori dal dizionario del gioco, della lunghezza giusta
   const W = GIOCHI.wordle.crea({ n: 1, opzioni: { lunghezza: 5 } });
   assert.strictEqual(W.parolaDaControllare(0, { tipo: 'prova', parola: 'gattx' }), 'gattx');
   assert.strictEqual(W.parolaDaControllare(0, { tipo: 'prova', parola: 'gatto' }), null, 'parola del dizionario: niente IA');
@@ -2955,7 +2955,7 @@ fissa('DIFESE: GUARDIA E BAN AUTOMATICO');
   assert.strictEqual(await new FantasIA({}).parolaEsiste('gatto'), null);
   const rotto = new FantasIA({ chiave: 'finta', fetch: async () => { throw new Error('rete'); }, log: { warn() {} } });
   assert.strictEqual(await rotto.parolaEsiste('gatto'), null);
-  console.log('✓ Parole vere: Wordle e Impiccato chiedono a fantasIA se la parola esiste (solo quelle fuori dal dizionario), risposte ricordate, parole inventate rifiutate subito, senza IA si accetta');
+  console.log('✓ Parole vere: Parola in sei e Impiccato chiedono a fantasIA se la parola esiste (solo quelle fuori dal dizionario), risposte ricordate, parole inventate rifiutate subito, senza IA si accetta');
 })();
 
 // ---- Indovina la bandiera ----
@@ -3101,7 +3101,7 @@ fissa('MIGLIORIE AI GIOCHI (ottobre)');
   G.b[0].forma = 'cerchio'; G.b[0].fatto = new Uint8Array(GIOCHI.dalgona._test.PUNTI.cerchio.length);
   Object.assign(G.inp[0], { a: true, mx: 500, my: 330 }); for (let k = 0; k < 30; k++) G.passo(0.033);
   assert.ok(G.b[0].stato === 'gioco' && G.b[0].danno < 60, `un secondo fermo fuori dal solco non rompe il biscotto (${Math.round(G.b[0].danno)}%)`);
-  console.log('✓ Migliorie: Sblocca con annulla e aiuto, ripasso delle bandiere sbagliate, differenza cerchiata nella soluzione, Dalgona più giusta con l\'ago fermo');
+  console.log('✓ Migliorie: Sblocca con annulla e aiuto, ripasso delle bandiere sbagliate, differenza cerchiata nella soluzione, Biscotto di zucchero più giusta con l\'ago fermo');
 }
 {
   // blackjack: il consiglio della strategia di base arriva solo a chi deve giocare
@@ -3134,7 +3134,7 @@ fissa('MIGLIORIE AI GIOCHI (ottobre)');
   console.log('✓ Aiuti: consiglio del blackjack, annulla e suggerimento nel solitario, aiuto nel sudoku');
 }
 {
-  // annulla mossa contro il computer: tris, forza 4, dama, scacchi; tra persone no
+  // annulla mossa contro il computer: tris, quattro in fila, dama, scacchi; tra persone no
   const prova = (id, mossa) => {
     const M = GIOCHI[id], g = M.crea({ n: 2, primo: 0, opzioni: {}, bot: [null, 'medio'] });
     const prima = JSON.stringify({ ...g.vista(0), evento: null, annullate: 0, puoAnnullare: 0, orologio: null });
@@ -3150,5 +3150,5 @@ fissa('MIGLIORIE AI GIOCHI (ottobre)');
   prova('scacchi', (g) => ({ tipo: 'muovi', da: g.legaliOra[0].da, a: g.legaliOra[0].a }));
   const s = GIOCHI.scacchi.crea({ n: 2, primo: 0, opzioni: { tempo: '5+0' }, bot: [null, 'medio'] }); s.azione(0, { tipo: 'muovi', da: s.legaliOra[0].da, a: s.legaliOra[0].a });
   assert.ok(s.azione(0, { tipo: 'annulla' }).errore, 'scacchi: con l\'orologio non si annulla');
-  console.log('✓ Annulla mossa contro il computer: tris (tutte le varianti), forza 4, dama e scacchi (senza orologio); tra persone no');
+  console.log('✓ Annulla mossa contro il computer: tris (tutte le varianti), quattro in fila, dama e scacchi (senza orologio); tra persone no');
 }

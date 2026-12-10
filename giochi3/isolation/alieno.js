@@ -1,4 +1,4 @@
-// ALIEN: ISOLATION 3D — le due intelligenze dello xenomorfo, come nel gioco:
+// STAZIONE ABISSO 3D — le due intelligenze del mostro:
 // - la DIRETTRICE non muove la creatura: misura la tensione (quanto è vicina, se vi insegue) e il tempo senza incontri.
 //   Con la tensione alta troppo a lungo la richiama nei condotti per una tregua breve (il gioco deve restare frenetico);
 //   quando è tutto troppo calmo le dà un INDIZIO: la zona dove siete, sbagliata di qualche metro (sempre meno)

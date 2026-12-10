@@ -1,4 +1,4 @@
-// FREECELL: 52 carte scoperte in 8 colonne, 4 celle libere (ognuna tiene una carta) e 4 basi (dall'asso al re per
+// CELLE LIBERE: 52 carte scoperte in 8 colonne, 4 celle libere (ognuna tiene una carta) e 4 basi (dall'asso al re per
 // seme). In colonna si mette una carta sopra una di colore diverso e di un numero in più. Si sposta una carta alla
 // volta, ma con celle e colonne vuote si possono spostare anche pile ordinate (tante quante si potrebbero spostare
 // una per una). Le carte che servono solo sulle basi ci vanno da sole. Ogni distribuzione è controllata da un
@@ -277,12 +277,12 @@ class FreeCell extends SfidaRompicapo {
 module.exports = {
   meta: {
     id: 'freecell',
-    nome: 'FreeCell',
+    nome: 'Celle libere',
     tipo: 'tabellone',
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     saltaAssenti: true,
     descrizione: 'Il solitario a carte scoperte: 8 colonne, 4 celle libere e 4 basi. Ogni distribuzione si può vincere. Da soli o in gara.',
-    alias: ['freecell', 'free cell', 'celle libere', 'solitario freecell'],
+    alias: ['celle libere'],
     opzioni: [],
     regole: [
       'Tutte le 52 carte sono scoperte in 8 colonne. In alto a sinistra ci sono 4 CELLE libere (ognuna tiene una carta qualsiasi), a destra le 4 BASI, una per seme.',

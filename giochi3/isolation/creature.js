@@ -1,9 +1,9 @@
-// ALIEN: ISOLATION 3D — gli altri pericoli della Sevastopol, come nel gioco (solo nella modalità classica):
-// - i WORKING JOE, gli androidi della Seegson: lenti, gentili a parole, ostinati. Girano per il settore, se vedono
+// STAZIONE ABISSO 3D — gli altri pericoli della stazione Abisso (solo nella modalità classica):
+// - i ROBOT, gli androidi della Compagnia: lenti, gentili a parole, ostinati. Girano per il settore, se vedono
 //   qualcuno lo seguono camminando (chi cammina li distanzia, chi va accucciato no) e lo afferrano per il collo.
 //   Chi è preso si divincola premendo E più volte (o un compagno lo libera col fuoco); se no, dopo qualche secondo è
 //   finita. Il fuoco non li ferma per sempre: li blocca qualche secondo. Non guardano negli armadietti
-// - i FACEHUGGER: escono dalle uova nel Nido e nei settori bui quando qualcuno passa vicino (accucciati ci si può
+// - i RAGNI PARASSITI: escono dalle uova nel Nido e nei settori bui quando qualcuno passa vicino (accucciati ci si può
 //   passare accanto). Corrono veloci e saltano in faccia a chi è allo scoperto; il fuoco li brucia
 // Le funzioni ricevono il gioco (g); non dipendono dal browser.
 const M = require('./mappa');
@@ -25,7 +25,7 @@ const FRASI = [
 const caso = (a, b) => a + Math.random() * (b - a);
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const angolo = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
-// i punti di giro dei Working Joe: il centro di ogni stanza (non l'attracco)
+// i punti di giro dei robot: il centro di ogni stanza (non l'attracco)
 const GIRO = M.STANZE.filter((s) => s.id !== 'attracco').map((s) => M.centro([Math.floor((s.x0 + s.x1) / 2), Math.floor((s.y0 + s.y1) / 2)]));
 
 function nuoviJoe(n) {
@@ -53,7 +53,7 @@ function segui(g, e, vel, dt) {
 }
 function vai(g, e, meta) { e.meta = { x: meta.x, y: meta.y }; e.percorso = M.strada(M.quadretto(e), M.quadretto(meta), g.sbloccato) || null; return !!e.percorso; }
 
-// ---------- i Working Joe ----------
+// ---------- i robot ----------
 function vedeJoe(g, J, u) {
   if (!u.vivo || u.fuggito || u.nascosto || u.botola || g.invisibile(u.k)) return false;
   const d = dist(J, u);
@@ -106,7 +106,7 @@ function passoJoe(g, J, dt) {
   segui(g, J, VEL.joeGiro, dt);
 }
 
-// ---------- uova e facehugger ----------
+// ---------- uova e ragni parassiti ----------
 function passoUova(g, dt) {
   for (const U of g.uova) {
     if (U.stato === 2) continue;
@@ -146,7 +146,7 @@ function passoFacehugger(g, F, dt) {
   if (F.ricalcolo <= 0 || !F.percorso) { F.ricalcolo = 0.4; vai(g, F, u); }
   segui(g, F, VEL.fh, dt);
 }
-// il fuoco: i Working Joe si bloccano, i facehugger bruciano
+// il fuoco: i robot si bloccano, i ragni parassiti bruciano
 function brucia(g, u) {
   let colpiti = 0;
   const preso = (e, r) => { const d = dist(e, u), a = Math.abs(angolo(Math.atan2(e.y - u.y, e.x - u.x) - u.yaw)); return d < r && (a < 0.6 || d < 14) && M.vede(u, e, g.aperte); };

@@ -1,4 +1,4 @@
-// WAVELENGTH: sulla manopola c'è uno spettro tra due concetti opposti (Freddo ↔ Caldo) e un
+// SINTONIA: sulla manopola c'è uno spettro tra due concetti opposti (Freddo ↔ Caldo) e un
 // bersaglio nascosto che vede solo lo Psichico. Lo Psichico sceglie uno spettro tra due e dà un indizio (un esempio,
 // niente numeri); la sua squadra discute in chat e gira la manopola dove pensa che sia il bersaglio. Centro pieno 4
 // punti, vicino 3, nella zona 2. A squadre: gli avversari scommettono se il centro è a sinistra o a destra della
@@ -388,12 +388,12 @@ module.exports = {
   meta: {
     id: 'wavelength',
     squadreSala: { nomi: ['🟣 Viola', '🟢 Verdi'], min: 4, se: { modo: ['squadre'] } },
-    nome: 'Wavelength',
+    nome: 'Sintonia',
     tipo: 'tabellone',
     giocatori: [2, 3, 4, 5, 6, 7, 8, 9, 10],
     passaTelefono: true, // si può giocare tutti da un solo dispositivo (server.js: posti locali)
     descrizione: 'Lo Psichico vede il bersaglio su uno spettro (Freddo ↔ Caldo) e dà un indizio: la squadra gira la manopola dove pensa che sia. A squadre o tutti insieme.',
-    alias: ['wavelength', 'sintonia', 'lunghezza d\'onda', 'onda', 'psichico', 'spettro', 'manopola'],
+    alias: ['sintonia', 'lunghezza d\'onda', 'onda', 'psichico', 'spettro', 'manopola'],
     opzioni: [
       { id: 'telefono', nome: 'Dispositivi', valori: ['no', 'si'], etichette: ['Ognuno col suo dispositivo', 'Un solo dispositivo: ci si passa il telefono'], predefinito: 'no' },
       { id: 'modo', nome: 'Modalità', valori: ['squadre', 'cooperativa'], etichette: ['A squadre (da 4 giocatori)', 'Cooperativa (tutti insieme)'], predefinito: 'squadre' },

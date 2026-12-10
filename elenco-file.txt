@@ -241,6 +241,22 @@ guardia.js
 package-lock.json
 package.json
 public/boss.css
+public/fonti/LICENZE.txt
+public/fonti/cinzel-latin-ext.woff2
+public/fonti/cinzel-latin.woff2
+public/fonti/eb-garamond-corsivo-latin-ext.woff2
+public/fonti/eb-garamond-corsivo-latin.woff2
+public/fonti/eb-garamond-latin-ext.woff2
+public/fonti/eb-garamond-latin.woff2
+public/fonti/figtree-latin-ext.woff2
+public/fonti/figtree-latin.woff2
+public/fonti/fonti.css
+public/fonti/fredoka-latin-ext.woff2
+public/fonti/fredoka-latin.woff2
+public/fonti/rye-latin-ext.woff2
+public/fonti/rye-latin.woff2
+public/fonti/young-serif-latin-ext.woff2
+public/fonti/young-serif-latin.woff2
 public/fotocamera/gatto-arrabbiato.jpg
 public/fotocamera/gatto-dito.jpg
 public/fotocamera/gatto-giudice.jpg
@@ -507,6 +523,7 @@ public/js/isolation/creature.js
 public/js/isolation/motore.js
 public/js/isolation/texture.js
 public/js/isolation/xenomorfo.js
+public/js/privacy.js
 public/js/putt3d/scena.js
 public/js/tavoli-tabellone.js
 public/js/tavoli.js
@@ -514,6 +531,7 @@ public/modelli/mani.task
 public/modelli/viso.task
 public/modelli/xenomorfo.bin
 public/nuovi.css
+public/privacy.html
 public/style.css
 public/video/enrico-papi.mp4
 public/video/enrico-papi.webm
@@ -607,6 +625,7 @@ test/giochi3/navale.js
 test/giochi3/nurikabe.js
 test/giochi3/picross.js
 test/giochi3/piramide.js
+test/giochi3/privacy-nomi.js
 test/giochi3/revisione-party.js
 test/giochi3/sfere.js
 test/giochi3/sicurezza-audit.js

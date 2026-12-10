@@ -1,4 +1,4 @@
-// Controlli delle migliorie ai giochi (chiamato da test/simula.js): forza della mano nel poker, Wordle difficile,
+// Controlli delle migliorie ai giochi (chiamato da test/simula.js): forza della mano nel poker, Parola in sei difficile,
 // quiz di geografia (capitali, sagome, monumenti)
 const assert = require('assert');
 const { GIOCHI } = require('../giochi');
@@ -20,7 +20,7 @@ const { GIOCHI } = require('../giochi');
 }
 
 {
-  // Wordle difficile: le verdi restano al loro posto, le ocra vanno usate; i computer rispettano la regola
+  // Parola in sei difficile: le verdi restano al loro posto, le ocra vanno usate; i computer rispettano la regola
   const W = GIOCHI.wordle;
   const g = W.crea({ n: 1, opzioni: { lunghezza: 5, modo: 'difficile', controllo: 'dizionario' } });
   g.segreta = 'casco';
@@ -31,7 +31,7 @@ const { GIOCHI } = require('../giochi');
     const h = W.crea({ n: 2, opzioni: { lunghezza: 5, modo: 'difficile', controllo: 'dizionario' } });
     while (!h.finita) for (const p of h.attesi()) assert.ok(h.azione(p, W.bot(h, p, ['facile', 'difficile'][p])).ok, 'il computer rispetta la modalità difficile');
   }
-  console.log('✓ Wordle: modalità difficile (indizi obbligatori), anche per il computer');
+  console.log('✓ Parola in sei: modalità difficile (indizi obbligatori), anche per il computer');
 }
 
 {

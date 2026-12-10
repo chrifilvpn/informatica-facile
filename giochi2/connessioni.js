@@ -248,7 +248,7 @@ module.exports = {
     saltaAssenti: true, // nella sfida chi è via troppo a lungo si ritira (il computer non gioca al suo posto)
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: '16 parole, 4 gruppi nascosti: trova i legami prima di fare 4 errori. Da soli o in sfida sullo stesso puzzle.',
-    alias: ['connections', 'collegamenti', 'gruppi', 'legami', 'quattro gruppi', 'parole collegate'],
+    alias: ['collegamenti', 'gruppi', 'legami', 'quattro gruppi', 'parole collegate'],
     opzioni: [
       { id: 'errori', nome: 'Errori ammessi', valori: [4, 6], etichette: ['4 errori (classico)', '6 errori (più facile)'], predefinito: 4 },
     ],

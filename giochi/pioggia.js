@@ -125,7 +125,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Arena rotonda, monete ovunque e potenziamenti. Travolgi gli altri con lo scatto: perdono monete! Chi ne ha di più vince.',
-    alias: ['monete', 'coin', 'raccogli', 'scatto', 'mario party', 'coin collector'],
+    alias: ['monete', 'coin', 'raccogli', 'scatto', 'coin collector'],
     opzioni: [{ id: 'round', nome: 'Round', valori: [3, 1, 5], etichette: ['3 round', '1 round', '5 round'], predefinito: 3 }],
     regole: [
       'Nell\'arena rotonda piovono monete: passaci sopra per prenderle (quelle grandi valgono 5). Ti muovi con WASD o le frecce (sul telefono col joystick).',

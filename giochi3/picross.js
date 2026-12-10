@@ -1,4 +1,4 @@
-// PICROSS A COLORI: come il nonogram, ma i blocchi hanno un colore. I numeri accanto a righe e colonne dicono, in
+// NONOGRAM A COLORI: come il nonogram, ma i blocchi hanno un colore. I numeri accanto a righe e colonne dicono, in
 // ordine, quanto sono lunghi i blocchi e di che colore sono; due blocchi dello stesso colore hanno almeno una casella
 // vuota in mezzo, due blocchi di colori diversi possono toccarsi. Colorando le caselle giuste esce un disegno (fatto a
 // mano, vedi picross-dati.js). Ogni disegno si risolve con la sola logica delle file: dove non basterebbe, alcune
@@ -184,12 +184,12 @@ class Picross extends SfidaRompicapo {
 module.exports = {
   meta: {
     id: 'picross',
-    nome: 'Picross a colori',
+    nome: 'Nonogram a colori',
     tipo: 'tabellone',
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     saltaAssenti: true,
     descrizione: 'Il nonogram con i colori: i numeri colorati di righe e colonne dicono quali caselle dipingere. Alla fine esce un disegno. Da soli o in sfida.',
-    alias: ['picross', 'picross a colori', 'nonogram a colori', 'nonogramma', 'griddler', 'disegno nascosto', 'pixel art'],
+    alias: ['nonogram a colori', 'nonogramma', 'griddler', 'disegno nascosto', 'pixel art'],
     opzioni: [
       { id: 'disegni', nome: 'Disegni', valori: Object.keys(GRUPPI), etichette: Object.values(GRUPPI), predefinito: 'piccola' },
       { id: 'disegno', nome: 'Da soli: disegno', valori: ['caso', ...DISEGNI.map((_, k) => k + 1)], etichette: ['Uno a caso', ...DISEGNI.map((d, k) => `Disegno ${k + 1} (${d.grandezza === 'piccola' ? '10×10' : '15×15'})`)], predefinito: 'caso' },

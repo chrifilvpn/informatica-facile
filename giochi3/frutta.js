@@ -240,7 +240,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [1, 2, 3, 4],
     descrizione: 'Tieni premuto e trascina per tagliare i frutti lanciati in aria: combo con tre o più in un colpo, ma attento alle bombe! Da soli o in sfida in tempo reale.',
-    alias: ['affetta la frutta', 'frutta', 'fruit ninja', 'taglia la frutta', 'ninja', 'frutti', 'affetta'],
+    alias: ['affetta la frutta', 'frutta', 'taglia la frutta', 'frutti', 'affetta'],
     opzioni: [
       { id: 'durata', nome: 'Durata', valori: DURATE, etichette: ['1 minuto', '1 minuto e mezzo', '2 minuti'], predefinito: 60 },
       { id: 'bombe', nome: 'Bombe', valori: BOMBE, etichette: ['Normali', 'Tante', 'Nessuna'], predefinito: 'normali' },

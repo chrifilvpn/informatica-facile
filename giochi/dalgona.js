@@ -1,4 +1,4 @@
-// DALGONA (Squid Game): ognuno ha il suo biscotto di caramello con una forma impressa (cerchio, triangolo, stella,
+// BISCOTTO DI ZUCCHERO: ognuno ha il suo biscotto di caramello con una forma impressa (cerchio, triangolo, stella,
 // ombrello; rarissima e quasi impossibile la Torre Eiffel). Si ritaglia tenendo premuto il tasto sinistro del mouse
 // (o il dito) e seguendo il solco della forma; rilasciando ci si ferma e si riprende ripremendo. Se l'ago esce dal solco
 // il biscotto si incrina, sempre di più quanto più si esce e quanto più si corre; a 100% di crepe si rompe: eliminato
@@ -235,13 +235,13 @@ class Dalgona extends Arena {
 module.exports = {
   meta: {
     id: 'dalgona',
-    nome: 'Dalgona',
+    nome: 'Biscotto di zucchero',
     tipo: 'tabellone',
     tempoReale: true,
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
-    descrizione: 'Squid Game: ritaglia la forma dal biscotto di caramello senza romperlo. Cerchio, triangolo, stella, ombrello… e ogni tanto una forma impossibile.',
-    alias: ['dalgona', 'caramello', 'biscotto', 'squid game', 'ombrello', 'ppopgi'],
+    descrizione: 'ritaglia la forma dal biscotto di caramello senza romperlo. Cerchio, triangolo, stella, ombrello… e ogni tanto una forma impossibile.',
+    alias: ['caramello', 'biscotto', 'ombrello'],
     opzioni: [{ id: 'round', nome: 'Round', valori: [3, 1, 5], etichette: ['3 round', '1 round', '5 round'], predefinito: 3 }],
     regole: [
       'Ognuno riceve il suo biscotto di caramello con una forma impressa, estratta a caso: cerchio, triangolo, stella o ombrello. Ogni tanto escono le forme impossibili, con solchi strettissimi e un biscotto più fragile: Ingranaggio (circa 1 volta su 10, 18 denti), Fiocco di neve (1 su 15, sei bracci con i rametti), Mano (1 su 20, dita separate da fessure sottilissime), Seppia (1 su 25, otto tentacoli) e Torre Eiffel (1 su 30). Chi ne ritaglia una prende molti punti in più.',

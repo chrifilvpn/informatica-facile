@@ -265,8 +265,8 @@ module.exports = {
     nome: 'Sblocca il blocco',
     tipo: 'tabellone',
     giocatori: [1, 2, 3, 4, 5, 6],
-    descrizione: 'Il classico Unblock Me: fai scorrere i blocchi di legno e libera quello rosso. Tutti con lo stesso puzzle: chi lo risolve prima?',
-    alias: ['unblock me', 'unblock', 'rush hour', 'blocchi', 'sblocca', 'puzzle', 'blocco rosso'],
+    descrizione: 'Il classico gioco dei blocchi scorrevoli: fai scorrere i blocchi di legno e libera quello rosso. Tutti con lo stesso puzzle: chi lo risolve prima?',
+    alias: ['blocchi', 'sblocca', 'puzzle', 'blocco rosso'],
     velocitaBot: 1,
     opzioni: [
       { id: 'livello', nome: 'Difficoltà', valori: ['medio', 'facile', 'difficile'], etichette: ['Media (9-14 mosse)', 'Facile (4-8 mosse)', 'Difficile (15 mosse o più)'], predefinito: 'medio' },

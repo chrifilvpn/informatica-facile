@@ -1,4 +1,4 @@
-// PONTE FRAGILE (come nella serie Squid Game): un ponte di vetro sospeso nel vuoto, a righe di due pannelli (sinistra e
+// PONTE FRAGILE: un ponte di vetro sospeso nel vuoto, a righe di due pannelli (sinistra e
 // destra). In ogni riga un pannello è di vetro temperato e regge, l'altro si rompe. Non ci sono turni: tutti partono
 // dalla piattaforma e chiunque può saltare sulla riga davanti quando vuole. Sui vetri già scoperti si va avanti sicuri;
 // sulla prima riga sconosciuta chi salta rischia, e chi aspetta lascia che sia un altro a scoprirla. Ma il tempo è
@@ -259,7 +259,7 @@ module.exports = {
     tipo: 'tabellone',
     giocatori: [2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Attraversa il ponte di vetro prima che scada il tempo: a ogni riga un pannello regge e l\'altro si rompe. Salti quando vuoi, oppure aspetti che rischi un altro… o lo spingi.',
-    alias: ['ponte di vetro', 'squid game', 'vetro', 'glass bridge'],
+    alias: ['ponte di vetro', 'vetro', 'glass bridge'],
     opzioni: [
       { id: 'lunghezza', nome: 'Ponte', valori: ['medio', 'corto', 'lungo'], etichette: ['14 righe', '10 righe', '18 righe'], predefinito: 'medio' },
       { id: 'tempo', nome: 'Tempo', valori: ['normale', 'stretto', 'largo'], etichette: ['Normale (6 s per riga)', 'Stretto (4 s per riga)', 'Largo (9 s per riga)'], predefinito: 'normale' },

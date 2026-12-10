@@ -1,4 +1,4 @@
-// ALLEGRO CHIRURGO: il percorso su canvas. Il controllo dei bordi si fa qui, al volo, su ogni tratto del movimento
+// MANO FERMA: il percorso su canvas. Il controllo dei bordi si fa qui, al volo, su ogni tratto del movimento
 // (anche i movimenti veloci vengono controllati punto per punto); il server riceve la posizione e ricontrolla.
 (() => {
   const { esc, suono } = window.Nuovi;

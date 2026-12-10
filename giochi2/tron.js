@@ -411,7 +411,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Moto velocissime che lasciano una scia di luce: gira a 90°, chiudi la strada agli altri e non sbattere. L\'ultimo rimasto vince il round.',
-    alias: ['tron', 'moto', 'light cycle', 'lightcycle', 'scia', 'moto di luce', 'snake a più giocatori'],
+    alias: ['moto', 'scia', 'moto di luce', 'snake a più giocatori'],
     opzioni: [
       { id: 'velocita', nome: 'Velocità', valori: ['normale', 'lenta', 'veloce'], etichette: ['Velocità normale', 'Lenta', 'Veloce'], predefinito: 'normale' },
       { id: 'arena', nome: 'Arena', valori: ['media', 'piccola', 'grande'], etichette: ['Arena media', 'Arena piccola', 'Arena grande'], predefinito: 'media' },

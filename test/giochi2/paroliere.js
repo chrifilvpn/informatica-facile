@@ -1,4 +1,4 @@
-// Paroliere: dizionario, griglia (lettere vicine, dado usato una volta, "Qu"), parole controllate dal server,
+// Caccia alle parole: dizionario, griglia (lettere vicine, dado usato una volta, "Qu"), parole controllate dal server,
 // parole doppie annullate, round a tempo, computer per livello
 const assert = require('assert');
 process.env.TEST_VELOCE = process.env.TEST_VELOCE || '1';
@@ -55,7 +55,7 @@ assert.ok(D.fascia('casa') >= 2, 'casa è comune');
     assert.strictEqual(g.fase, 'risultati');
     g.parole.forEach((el, i) => { conta[['facile', 'medio', 'difficile'][i]] += el.length; for (const x of el) assert.ok(D.esiste(x.w) && percorso(g.griglia, g.lato, x.w)); });
   }
-  console.log(`✓ Paroliere: dizionario di ${D.dizionario().length} parole, griglia con Qu, parole controllate, doppie annullate, round; computer f/m/d ${conta.facile}/${conta.medio}/${conta.difficile} parole in 40 griglie (${Date.now() - t0} ms)`);
+  console.log(`✓ Caccia alle parole: dizionario di ${D.dizionario().length} parole, griglia con Qu, parole controllate, doppie annullate, round; computer f/m/d ${conta.facile}/${conta.medio}/${conta.difficile} parole in 40 griglie (${Date.now() - t0} ms)`);
   assert.ok(conta.difficile > conta.medio && conta.medio > conta.facile);
 }
 // ---- a squadre ----
@@ -83,5 +83,5 @@ assert.ok(D.fascia('casa') >= 2, 'casa è comune');
     h.fine = Date.now() - 1; h.controllaTempo();
     for (const t of [0, 1]) { const tutte = h.parole.filter((_, q) => q % 2 === t).flat().map((x) => x.w); assert.strictEqual(new Set(tutte).size, tutte.length); }
   }
-  console.log('✓ Paroliere a squadre: parole condivise tra compagni, una volta per squadra, doppie annullate tra squadre, punti e vittoria di squadra');
+  console.log('✓ Caccia alle parole a squadre: parole condivise tra compagni, una volta per squadra, doppie annullate tra squadre, punti e vittoria di squadra');
 }

@@ -1,4 +1,4 @@
-// DRAGHI E SEGRETE: le ambientazioni horror nel browser (Sevastopol, PATHOS-II, Mount Massive).
+// DRAGHI E SEGRETE: le ambientazioni horror nel browser (Abisso, Fondale, Valfredda).
 // - le TESSERE horror (pavimenti di metallo e piastrelle, muri con i pannelli, armadietti, letti, terminali, grate dei
 //   condotti, ascensori, porte chiuse, uova e resina, casse): servono alla mappa tattica a turni (strato) e alla mappa
 //   in tempo reale
@@ -438,7 +438,7 @@
       else if (f.tipo === 'grata') suono([[140, 0.08], [160, 0.08]], { tipo: 'square', volume: 0.025 });
     }
     if (d.fx.length) RT.fxVisti = Math.max(RT.fxVisti || 0, ...d.fx.map((f) => f.n));
-    // la scelta morale (SOMA): una finestra sopra il gioco, che intanto va avanti
+    // la scelta morale (Fondale): una finestra sopra il gioco, che intanto va avanti
     const schermo = document.querySelector('#panno .dr-re-schermo');
     let sc = document.getElementById('dr-re-scelta');
     const chiaveSc = d.scelta ? d.scelta.domanda : '';

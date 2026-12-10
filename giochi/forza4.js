@@ -1,4 +1,4 @@
-// FORZA 4: griglia classica di 7 colonne e 6 righe. Celle: null oppure il posto (0/1) di chi ha calato.
+// QUATTRO IN FILA: griglia classica di 7 colonne e 6 righe. Celle: null oppure il posto (0/1) di chi ha calato.
 // La riga 0 è quella in alto.
 const COL = 7;
 const RIG = 6;
@@ -76,7 +76,7 @@ class Forza4 {
     this.finita = true;
     this.turno = null;
     this.linea = linea;
-    if (vince !== null) this.annuncia(vince, 'fa forza 4!', 'hai fatto forza 4!', true);
+    if (vince !== null) this.annuncia(vince, 'fa quattro in fila!', 'hai fatto quattro in fila!', true);
     else this.annuncia(null, 'Griglia piena: pareggio', 'pareggio', true);
     this.risultato = {
       fazioni: [0, 1].map((p) => ({ posti: [p], punti: vince === p ? 1 : 0 })),
@@ -267,7 +267,7 @@ module.exports = {
   meta: {
     id: 'forza4',
     pensaLento: true, // il computer difficile pensa a lungo: lo fa in un thread a parte (giochi/pensatore.js)
-    nome: 'Forza 4',
+    nome: 'Quattro in fila',
     tipo: 'tabellone',
     giocatori: [2],
     descrizione: 'Cala le pedine nella griglia e metti quattro in fila prima dell\'avversario.',

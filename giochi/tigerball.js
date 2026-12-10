@@ -1,4 +1,4 @@
-// TIGERBALL: si lancia la pallina tigrata con la fionda (si trascina all'indietro e si lascia) per farla finire nel
+// CANESTRO TIGRATO: si lancia la pallina tigrata con la fionda (si trascina all'indietro e si lascia) per farla finire nel
 // cesto, tra muri, respingenti, pale e blocchi che si muovono. Ognuno ha la sua pallina, che non tocca quelle degli
 // altri. Sfida: vince chi finisce i livelli con meno tiri. Cooperazione: il livello è superato quando sono entrate
 // tutte le palline, e i tiri di tutti si sommano. Livelli e fisica in giochi/tigerball-livelli.js (anche nel browser).
@@ -139,13 +139,13 @@ const t2 = (b) => ((b.x / 11) % (2 * Math.PI));
 module.exports = {
   meta: {
     id: 'tigerball',
-    nome: 'Tigerball',
+    nome: 'Canestro tigrato',
     tipo: 'tabellone',
     tempoReale: true,
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Lancia la pallina tigrata con la fionda e fai canestro tra muri, molle e pale che girano. Sfida a chi usa meno tiri o in squadra.',
-    alias: ['tiger ball', 'tigre', 'fionda', 'canestro', 'fisica', 'pallina'],
+    alias: ['tigre', 'fionda', 'canestro', 'fisica', 'pallina'],
     opzioni: [
       { id: 'modo', nome: 'Modo', valori: ['sfida', 'coop'], etichette: ['Sfida: meno tiri', 'Cooperazione: tiri sommati'], predefinito: 'sfida' },
       { id: 'round', nome: 'Livelli', valori: [5, 3, 8], etichette: ['5 livelli', '3 livelli', '8 livelli'], predefinito: 5 },

@@ -1,4 +1,4 @@
-// LUPUS IN FABULA: il tavolo nel browser. Il cielo cambia con la fase (notte stellata con la luna, alba, giorno),
+// LUPI NEL VILLAGGIO: il tavolo nel browser. Il cielo cambia con la fase (notte stellata con la luna, alba, giorno),
 // in alto la fase con il tempo che resta, poi il narratore (le ultime frasi grandi, il racconto intero a scomparsa e
 // la voce narrante), la carta del ruolo da girare, il riquadro "cosa devi fare", il villaggio (una tessera per
 // abitante: chi è vivo, i voti, chi è pronto, le carte che conosci) e il taccuino segreto (Veggente, Guardia…).

@@ -1,4 +1,4 @@
-// FREECELL: in alto le 4 celle e le 4 basi, sotto le 8 colonne di carte accavallate. Si tocca una carta (con le
+// CELLE LIBERE: in alto le 4 celle e le 4 basi, sotto le 8 colonne di carte accavallate. Si tocca una carta (con le
 // carte ordinate sotto di lei) e poi la destinazione; il doppio tocco la manda sulla base o in una cella libera.
 (() => {
   const { esc, primaVolta, suono } = window.Nuovi;

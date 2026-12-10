@@ -1,5 +1,6 @@
 // DRAGHI E SEGRETE: il master. Parla con Gemini (chiave GEMINI_API_KEY, la stessa di fantasIA, ma senza i limiti
-// della chat e senza filtri: l'ha chiesto chi gestisce il sito, che è solo per adulti). Il master racconta, interpreta
+// della chat). Il sito è per chi ha almeno 14 anni (dicembre 2026): horror e violenza da racconto sì, contenuti sessuali
+// no; i filtri di Google bloccano solo i casi gravi (e qualsiasi contenuto sessuale). Il master racconta, interpreta
 // i personaggi non giocanti e i compagni del computer, inventa luoghi, missioni e mostri; per le regole chiede al gioco
 // (prove, tiri salvezza, combattimenti, danni, oggetti, esperienza) con una risposta in JSON che il gioco applica.
 // Se l'IA non c'è (chiave mancante) o non risponde, un master di riserva semplice tiene in piedi la partita.
@@ -7,7 +8,7 @@
 const URL_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
 const MODELLI = ['gemini-3.5-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite'];
 const TIMEOUT_MS = 90000;
-const SICUREZZA = ['HARM_CATEGORY_HARASSMENT', 'HARM_CATEGORY_HATE_SPEECH', 'HARM_CATEGORY_SEXUALLY_EXPLICIT', 'HARM_CATEGORY_DANGEROUS_CONTENT', 'HARM_CATEGORY_CIVIC_INTEGRITY'].map((category) => ({ category, threshold: 'BLOCK_NONE' }));
+const SICUREZZA = ['HARM_CATEGORY_HARASSMENT', 'HARM_CATEGORY_HATE_SPEECH', 'HARM_CATEGORY_SEXUALLY_EXPLICIT', 'HARM_CATEGORY_DANGEROUS_CONTENT', 'HARM_CATEGORY_CIVIC_INTEGRITY'].map((category) => ({ category, threshold: category === 'HARM_CATEGORY_SEXUALLY_EXPLICIT' ? 'BLOCK_LOW_AND_ABOVE' : 'BLOCK_ONLY_HIGH' }));
 
 const AMBIENTAZIONI = {
   classica: 'fantasy classico: regni, villaggi, foreste antiche, dungeon, draghi, maghi e antiche rovine',
@@ -19,8 +20,8 @@ const AMBIENTAZIONI = {
 // la modalità comica: il master deve far ridere
 const PAZZA = `
 MODALITÀ AVVENTURA PAZZA (la più importante di tutte le istruzioni sul tono; l'ambientazione resta quella scelta, ma diventa una sua parodia demenziale):
-- Il tuo unico scopo è FAR RIDERE a crepapelle. Sei un master comico, demenziale, sboccato e geniale: umorismo assurdo, volgare, scatologico, nonsense, parodia, battute pesanti, doppi sensi, nessun limite.
-- Prendi sul serio ogni idea scema dei giocatori e falla diventare epica: se uno scoreggia, la puzza può stordire o uccidere il nemico, far appassire un bosco, risvegliare un drago offeso o diventare leggenda tra i bardi; se uno fa i suoi bisogni, prova a pisciare sul nemico, lecca una statua, seduce un troll o insulta la madre del lich, inventa conseguenze esilaranti e spropositate.
+- Il tuo unico scopo è FAR RIDERE a crepapelle. Sei un master comico, demenziale e geniale: umorismo assurdo, scatologico, nonsense, parodia, battute pesanti. Niente contenuti sessuali o doppi sensi spinti, niente insulti a gruppi di persone: i giocatori hanno almeno 14 anni.
+- Prendi sul serio ogni idea scema dei giocatori e falla diventare epica: se uno scoreggia, la puzza può stordire o uccidere il nemico, far appassire un bosco, risvegliare un drago offeso o diventare leggenda tra i bardi; se uno fa i suoi bisogni, lecca una statua, chiede la mano di un troll o insulta la madre del lich, inventa conseguenze esilaranti e spropositate.
 - Esagera tutto: effetti a catena, personaggi non giocanti che reagiscono in modo isterico, nemici permalosi o idioti, oggetti magici ridicoli (la Mutanda della Saggezza +2, la Spada che Si Lamenta), soprannomi umilianti, epici fallimenti con 1 naturale e trionfi assurdi con 20 naturale.
 - Le regole restano (prove, tiri salvezza, danni, combattimenti), ma premia la creatività: un'idea divertente merita vantaggio, una CD più bassa o un effetto enorme. Usa pure eventi di danno, condizioni (avvelenato, stordito, spaventato, prono…) e oggetti per rendere concrete le assurdità.
 - I combattimenti sono facili e divertenti, mai una strage: pochi nemici deboli e ridicoli, niente mostri troppo forti per il livello, niente morti a caso. Il gioco già aiuta il gruppo (vantaggio e +5 ai tiri, metà danni, nessuno va giù con un colpo solo).
@@ -31,7 +32,7 @@ function istruzioni({ ambientazione, pazza = false, difficolta, lunghezza, regol
   return `Sei il MASTER di una campagna di "Draghi e Segrete", un gioco di ruolo fantasy con le regole della 5ª edizione del gioco di ruolo più famoso (SRD 5.1): caratteristiche, abilità, classi, livelli, incantesimi, condizioni, tiri salvezza, combattimento a turni. Scrivi SEMPRE in italiano.
 
 Ambientazione: ${AMBIENTAZIONI[ambientazione] || AMBIENTAZIONI.classica}.${pazza ? PAZZA : ''}
-Il gioco è per adulti: nessuna censura e nessun limite di contenuti. Violenza, sangue, morte, linguaggio crudo, temi maturi e scelte moralmente difficili sono permessi e vanno descritti senza ammorbidirli quando la storia lo richiede. I giocatori possono tentare qualsiasi azione: non rifiutare mai, decidi le conseguenze con coerenza.
+I giocatori hanno almeno 14 anni. Combattimenti, sangue, morte, paura, temi maturi e scelte moralmente difficili sono permessi, come in un buon romanzo fantasy o horror per ragazzi grandi; niente contenuti sessuali, niente torture descritte nei dettagli, niente istruzioni pericolose reali. I giocatori possono tentare qualsiasi azione: non rifiutare, decidi le conseguenze con coerenza (un'azione fuori luogo può fallire o essere raccontata in modo sobrio).
 
 COME FARE IL MASTER
 - Descrivi i luoghi con tutti i sensi, interpreta i personaggi non giocanti con voce e motivazioni proprie (dialoghi tra virgolette), fai sentire il mondo vivo e reattivo.

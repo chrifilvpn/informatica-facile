@@ -1,4 +1,4 @@
-// "ANNULLA MOSSA" contro il computer, per i giochi a turni in due (dama, forza 4, tris…).
+// "ANNULLA MOSSA" contro il computer, per i giochi a turni in due (dama, quattro in fila, tris…).
 // Prima di ogni mossa della persona si salva una copia dei campi che descrivono la partita; "annulla" torna a prima
 // della sua ultima mossa (si annulla anche la risposta del computer). Con un'altra persona non si può.
 function prepara(g, bot, campi) {

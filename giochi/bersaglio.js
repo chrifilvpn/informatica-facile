@@ -1,4 +1,4 @@
-// TIRO AL BERSAGLIO (ispirato al Ninja Dojo di Kirby, ma con arco e frecce): a ogni round compare un bersaglio a una
+// TIRO AL BERSAGLIO (con arco e frecce): a ogni round compare un bersaglio a una
 // distanza diversa (vicino, medio, lontano). Si mira col mouse (o col dito) e si tira una freccia sola: il mirino sta
 // fermo dove lo metti, ma la freccia cala (di più sui bersagli lontani), il vento la sposta di lato (si vede quanto),
 // ci mette un attimo ad arrivare e davanti al bersaglio passano assi di legno che la fermano.
@@ -140,7 +140,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Una freccia a bersaglio: mira, aspetta il momento giusto e evita le assi che passano davanti. Più vicino al centro, più punti.',
-    alias: ['arco', 'frecce', 'bersaglio', 'tiro', 'ninja dojo', 'kirby', 'mira'],
+    alias: ['arco', 'frecce', 'bersaglio', 'tiro', 'kirby', 'mira'],
     opzioni: [{ id: 'round', nome: 'Bersagli', valori: [8, 5, 12], etichette: ['8 bersagli', '5 bersagli', '12 bersagli'], predefinito: 8 }],
     regole: [
       'A ogni round compare un bersaglio a una distanza diversa: vicino, medio o lontano. Tutti tirano insieme e ognuno ha una freccia sola per bersaglio (6 secondi per tirare).',

@@ -1,9 +1,9 @@
 // DRAGHI E SEGRETE: la colonna sonora. Tutta generata nel browser con Web Audio (niente file da scaricare).
-// - ogni AMBIENTAZIONE ha la sua musica: scala, tempo, strumenti e "colpo" di paura (Sevastopol: sintetizzatori freddi
-//   e campane; PATHOS-II: archi lenti e vetro; Mount Massive: coro basso e un carillon stonato; le fantasy: flauti,
+// - ogni AMBIENTAZIONE ha la sua musica: scala, tempo, strumenti e "colpo" di paura (Abisso: sintetizzatori freddi
+//   e campane; Fondale: archi lenti e vetro; Valfredda: coro basso e un carillon stonato; le fantasy: flauti,
 //   arpe, fisarmoniche, liuti, organi)
 // - ogni ZONA ha il suo letto di rumori e la sua tonalità: macchinari e vapore nei settori industriali, ronzio dei neon
-//   e bip dei monitor nei laboratori, lo scafo che cigola nelle stazioni di PATHOS-II, il silenzio subacqueo del
+//   e bip dei monitor nei laboratori, lo scafo che cigola nelle stazioni di Fondale, il silenzio subacqueo del
 //   fondale (tutto ovattato, bolle, il canto lontano di qualcosa di enorme), pioggia nel cortile del manicomio, gocce
 //   nelle fogne e nelle cripte, uccelli nei boschi, onde e gabbiani al porto, folla in città e in taverna…
 // - cambia col MOMENTO: calma, esplorazione, mistero, tensione (battito del cuore), pericolo (la creatura è in zona:
@@ -248,7 +248,7 @@
     if (M.lettoDi !== chiave) { M.lettoDi = chiave; cambiaLetto(z.letto ? LETTI[z.letto] : null); }
     const ac = M.ac, t = ac.currentTime, um = UMORI[S.umore];
     if (M.letto) M.letto.g.gain.setTargetAtTime(0.9 * um.letto, t, 1.5);
-    // sott'acqua (fondale di PATHOS-II) la musica si ovatta; se arriva qualcosa si apre un po'
+    // sott'acqua (fondale di Fondale) la musica si ovatta; se arriva qualcosa si apre un po'
     M.acqua.frequency.setTargetAtTime(z.acqua ? (um.liv >= 4 ? 2400 : 900) : 18000, t, 1.2);
   }
   function cambiaLetto(def) {

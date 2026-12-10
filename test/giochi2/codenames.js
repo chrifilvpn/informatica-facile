@@ -1,4 +1,4 @@
-// Test di NOMI IN CODICE: la raccolta di parole e la rete dei temi, la mappa segreta, i controlli sull'indizio, il
+// Test di SPIE E PAROLE: la raccolta di parole e la rete dei temi, la mappa segreta, i controlli sull'indizio, il
 // turno degli agenti (voti, scopri, passa, numero + 1, assassino, ultima parola), cosa vede chi, l'orologio, e migliaia
 // di partite complete tra computer (il difficile deve battere spesso il facile).
 const assert = require('assert');
@@ -24,7 +24,7 @@ for (const [t, nomi] of Object.entries(TEMI)) {
   assert.ok(nomi.length >= 2, `il tema ${t} ha bisogno di un nome di riserva`);
   for (const n of nomi) assert.ok(!controllaIndizio(n, 1, []), `il nome ${n} deve essere un indizio valido`);
 }
-console.log(`✓ Nomi in codice: ${parole.length} parole, ${Object.keys(TEMI).length} temi, ogni parola con 3-6 temi e ogni tema con almeno 4 parole`);
+console.log(`✓ Spie e parole: ${parole.length} parole, ${Object.keys(TEMI).length} temi, ogni parola con 3-6 temi e ogni tema con almeno 4 parole`);
 
 // ---- l'indizio ----
 const tavolo = ['girasole', 'gatto', 'mare', 'ape', 'treno'];
@@ -44,7 +44,7 @@ assert.strictEqual(controllaIndizio('mare', 1, ['gatto']), null, 'le parole già
 assert.ok(interpreta('animale').animale === 1 && interpreta('oceano').mare === 1, 'il computer capisce i nomi dei temi');
 assert.ok(interpreta('acquatico').acqua > 0, 'e le parole che ci somigliano');
 assert.ok(interpreta('pinguino').artico > 0, 'e le parole della raccolta');
-console.log('✓ Nomi in codice: l\'indizio è una parola sola, non una del tavolo né una sua parte o forma, con un numero da 1 a 9');
+console.log('✓ Spie e parole: l\'indizio è una parola sola, non una del tavolo né una sua parte o forma, con un numero da 1 a 9');
 
 // ---- squadre, capitani e mappa ----
 for (const n of M.meta.giocatori) {
@@ -69,7 +69,7 @@ for (const n of M.meta.giocatori) {
   const caps = new Set(Array.from({ length: n }, (_, k) => M.crea({ n, primo: k, opzioni: {} }).capitani.join()));
   assert.ok(caps.size >= 2, 'il capitano gira');
 }
-console.log('✓ Nomi in codice: squadre a posti alterni, capitano a turno, mappa 9/8/7/1 vista solo dai capitani');
+console.log('✓ Spie e parole: squadre a posti alterni, capitano a turno, mappa 9/8/7/1 vista solo dai capitani');
 
 // ---- un turno completo ----
 function nuova(n = 4) {
@@ -177,7 +177,7 @@ function nuova(n = 4) {
   assert.deepStrictEqual(g.attesi(), [4], 'poi aspetta la persona');
   assert.strictEqual(g.vista(4).voti[2], m.carta, 'la persona vede il consiglio');
 }
-console.log('✓ Nomi in codice: voti visibili ai compagni, scopri fino a numero + 1, passa, neutrale e avversaria chiudono il turno, assassino, ultima parola, orologio, computer che consigliano');
+console.log('✓ Spie e parole: voti visibili ai compagni, scopri fino a numero + 1, passa, neutrale e avversaria chiudono il turno, assassino, ultima parola, orologio, computer che consigliano');
 
 // ---- partite complete tra computer ----
 const VELOCE = !!process.env.TEST_VELOCE;
@@ -222,4 +222,4 @@ for (let k = 0; k < sfide; k++) {
   totale++;
 }
 assert.ok(vinteDifficile / sfide > 0.75, `il difficile deve vincere spesso contro il facile (${vinteDifficile}/${sfide})`);
-console.log(`✓ Nomi in codice: ${totale} partite complete tra computer (da 4 a 8 giocatori, anche con persone in squadra), nessuna mossa rifiutata; il difficile batte il facile ${Math.round((vinteDifficile / sfide) * 100)}% delle volte`);
+console.log(`✓ Spie e parole: ${totale} partite complete tra computer (da 4 a 8 giocatori, anche con persone in squadra), nessuna mossa rifiutata; il difficile batte il facile ${Math.round((vinteDifficile / sfide) * 100)}% delle volte`);

@@ -1,4 +1,4 @@
-// THE MIND: la pila al centro con l'ultima carta grande, le mie carte in basso e il pulsantone per giocare la più bassa.
+// UNA MENTE SOLA: la pila al centro con l'ultima carta grande, le mie carte in basso e il pulsantone per giocare la più bassa.
 // Le carte sono disegnate qui (SVG): un numero grande e un colore che va dal blu (1) al rosso (100).
 // Spazio o Invio giocano la carta più bassa (se non si sta scrivendo in chat).
 (() => {

@@ -1,4 +1,4 @@
-// DUBITO (Liar's Bar): tavolo da bar, carte del Liar's Deck disegnate apposta, la pistola di ognuno con le 6 camere,
+// DUBITO (al bar): tavolo da bar, carte disegnate apposta, la pistola di ognuno con le 6 camere,
 // carte che volano in mano a ogni round, carte che si girano al DUBITO e la Roulette Russa con il tamburo che gira.
 (() => {
   const { esc, primaVolta, suono, ritardo } = window.Nuovi;

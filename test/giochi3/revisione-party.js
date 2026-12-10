@@ -1,7 +1,7 @@
 // Test della revisione dei giochi party, di parole e quiz (27/10/2026): Disegna (parola dentro una frase, vincitore tra chi
 // è rimasto, categorie, solo i tratti nuovi), Impostore (parole corte, troppi pareggi, categoria), Nomi cose città
 // (computer al posto di chi esce, lettere senza rimandare lo stato), Impiccato (giri finiti, pareggio, una lettera a
-// testa), Wordle (chat di chi ha finito, dizionario grande), chat di capitani e Psichico, reazioni, dati del quiz.
+// testa), Parola in sei (chat di chi ha finito, dizionario grande), chat di capitani e Psichico, reazioni, dati del quiz.
 const assert = require('assert');
 const { GIOCHI } = require('../../giochi');
 
@@ -100,7 +100,7 @@ const { GIOCHI } = require('../../giochi');
   console.log('✓ Impiccato: una lettera a testa, pareggio, fine dei giri saltando chi è uscito');
 }
 
-// ---- Wordle ----
+// ---- Parola in sei ----
 {
   const M = GIOCHI.wordle;
   const { SEGRETE, PAROLE } = M._test;
@@ -120,10 +120,10 @@ const { GIOCHI } = require('../../giochi');
   assert.deepStrictEqual(s.leggiChat(0, 'ciao'), {}, 'chi gioca ancora scrive a tutti');
   s.azione(0, { tipo: 'prova', parola: 'gatto' });
   assert.deepStrictEqual(s.leggiChat(0, 'facile!').soloPer, [0], 'chi ha finito lo leggono solo quelli che hanno finito');
-  console.log(`✓ Wordle: ${[4, 5, 6, 7, 8].map((l) => SEGRETE(l).length).join('/')} parole segrete, dizionario del sito, chat di chi ha finito`);
+  console.log(`✓ Parola in sei: ${[4, 5, 6, 7, 8].map((l) => SEGRETE(l).length).join('/')} parole segrete, dizionario del sito, chat di chi ha finito`);
 }
 
-// ---- capitani di Codenames, Psichico di Wavelength, reazioni ----
+// ---- capitani di Spie e parole, Psichico di Sintonia, reazioni ----
 {
   const C = GIOCHI.codenames.crea({ n: 4, opzioni: {} });
   const cap = C.capitani[0];
@@ -138,7 +138,7 @@ const { GIOCHI } = require('../../giochi');
   }
   const A = GIOCHI.alieno.crea({ n: 5, opzioni: {} });
   assert.strictEqual(typeof A.puoReagire(0), 'boolean');
-  console.log('✓ Chat: capitani di Codenames, Psichico di Wavelength, reazioni bloccate quando sarebbero un suggerimento');
+  console.log('✓ Chat: capitani di Spie e parole, Psichico di Sintonia, reazioni bloccate quando sarebbero un suggerimento');
 }
 
 // ---- dati del quiz: niente domande doppie ----

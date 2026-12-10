@@ -1,5 +1,5 @@
-// TOCCO VICINO: sul telefono le caselle di alcuni tavolieri disegnati (Hex, Quoridor, Dama cinese, Conquista, Xiangqi,
-// Forza 4 3D, Backgammon, Mahjong, Battaglia navale) sono più piccole del dito. Se il tocco cade sul tavoliere ma
+// TOCCO VICINO: sul telefono le caselle di alcuni tavolieri disegnati (Hex, Muri e pedine, Dama cinese, Conquista, Xiangqi,
+// Quattro in fila 3D, Backgammon, Mahjong, Battaglia navale) sono più piccole del dito. Se il tocco cade sul tavoliere ma
 // non su una cosa da toccare, vale quella più vicina entro RAGGIO pixel, come se l'avessi presa in pieno.
 // Solo col dito (pointer: coarse): col mouse si mira bene e un clic a vuoto resta a vuoto.
 (() => {

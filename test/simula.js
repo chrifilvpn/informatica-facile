@@ -150,7 +150,7 @@ fissa('tris: regole');
   console.log(`✓ Tris: regole e forza del computer (il difficile perde ${perse}/100 contro il facile)`);
 }
 
-// ---- forza 4: regole ----
+// ---- quattro in fila: regole ----
 fissa('forza 4: regole');
 {
   const F = GIOCHI.forza4;
@@ -166,7 +166,7 @@ fissa('forza 4: regole');
   const v = F.crea({ n: 2, primo: 0 });
   for (const c of [0, 6, 1, 6, 2]) v.azione(v.turno, { tipo: 'cala', colonna: c });
   assert.strictEqual(F.bot(v, 1, 'difficile').colonna, 3, 'deve bloccare');
-  console.log('✓ Forza 4: regole e blocco del computer');
+  console.log('✓ Quattro in fila: regole e blocco del computer');
 }
 
 // ---- battaglia navale: regole ----
@@ -487,7 +487,7 @@ fissa('poker: le fiche non si creano e non spariscono mai');
   console.log('✓ Poker: valutazione delle mani, piatto laterale e scala sul river');
 }
 
-// ---- UNO: accumulo e UNO dimenticato ----
+// ---- Ultima carta: accumulo e ULTIMA! dimenticato ----
 fissa('UNO: accumulo e UNO dimenticato');
 {
   const U = GIOCHI.uno;
@@ -507,11 +507,11 @@ fissa('UNO: accumulo e UNO dimenticato');
   while (g.inAttesa) g.avanza();
   assert.strictEqual(g.mani[2].length, 8, 'pesca le 6 accumulate');
   assert.strictEqual(g.turno, 0, 'e salta il turno');
-  // UNO dimenticato
+  // ULTIMA! dimenticato
   const h = U.crea({ n: 2, primo: 0 });
   h.mani[0] = [C('5', 'rosso', 'x'), C('9', 'blu', 'y')]; h.scarti = [C('5', 'verde', 'w')]; h.colore = 'verde';
   h.azione(0, { tipo: 'gioca', carte: ['x'] });
-  assert.strictEqual(h.mani[0].length, 3, 'senza UNO: +2 carte');
+  assert.strictEqual(h.mani[0].length, 3, 'senza ULTIMA!: +2 carte');
   // più carte uguali insieme
   const k = U.crea({ n: 2, primo: 0 });
   k.mani[0] = [C('8', 'rosso', 'p'), C('8', 'blu', 'q'), C('2', 'giallo', 'r'), C('1', 'giallo', 's')]; k.scarti = [C('3', 'rosso', 'w')]; k.colore = 'rosso';
@@ -524,7 +524,7 @@ fissa('UNO: accumulo e UNO dimenticato');
   while (m.inAttesa) m.avanza();
   assert.ok(m.mani[0].some((c) => c.id === 'f') && m.pescata === 'f', 'pesca fino al +4 (giocabile)');
   assert.ok(m.azione(0, { tipo: 'tieni' }).ok && m.turno === 1, 'il +4 pescato si può tenere');
-  console.log('✓ UNO: +2 su +2/+4, +4 solo su +4, penalità una carta alla volta, +2/+4 facoltativi, UNO dimenticato, carte uguali insieme');
+  console.log('✓ Ultima carta: +2 su +2/+4, +4 solo su +4, penalità una carta alla volta, +2/+4 facoltativi, ULTIMA! dimenticato, carte uguali insieme');
 }
 
 // ---- campo minato ----
@@ -569,7 +569,7 @@ fissa('campo minato');
   console.log('✓ Campo minato: primo clic sicuro, bandierine, collaborazione, sfida, classifica, pausa');
 }
 
-// ---- giochi nuovi: impostore, coccodrillo, block blast, peppa tencia, fast west ----
+// ---- giochi nuovi: impostore, coccodrillo, incastra i blocchi, peppa tencia, fast west ----
 fissa('giochi nuovi: impostore, coccodrillo, block blast, peppa tencia, fast west');
 fissa('nuovi'); require('./nuovi');
 fissa('serate'); require('./serate');

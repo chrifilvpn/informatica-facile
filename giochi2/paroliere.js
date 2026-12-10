@@ -1,4 +1,4 @@
-// PAROLIERE: una griglia di dadi con le lettere (4×4, o 5×5 con l'opzione), si lanciano e in 3 minuti si cercano più
+// CACCIA ALLE PAROLE: una griglia di dadi con le lettere (4×4, o 5×5 con l'opzione), si lanciano e in 3 minuti si cercano più
 // parole possibile collegando lettere vicine (anche in diagonale), senza usare due volte lo stesso dado. Tutti insieme,
 // ognuno per conto suo: degli altri durante il round si vede solo quante parole hanno trovato. Alla fine si vedono le
 // parole di tutti: quelle trovate da più giocatori (con l'opzione classica) non valgono. Punti per lunghezza.
@@ -344,12 +344,12 @@ module.exports = {
   meta: {
     id: 'paroliere',
     squadreSala: { nomi: ['🅰️ Squadra A', '🅱️ Squadra B'], min: 4, pari: true, se: { squadre: ['si'] } },
-    nome: 'Paroliere',
+    nome: 'Caccia alle parole',
     tipo: 'tabellone',
     saltaAssenti: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Lancia i dadi delle lettere e trova più parole possibile collegando lettere vicine prima che finisca il tempo.',
-    alias: ['boggle', 'ruzzle', 'paroliere', 'griglia di lettere', 'dadi lettere', 'trova parole', 'cerca parole'],
+    alias: ['griglia di lettere', 'dadi lettere', 'trova parole', 'cerca parole'],
     opzioni: [
       { id: 'tempo', nome: 'Tempo', valori: [3, 2, 4], etichette: ['3 minuti', '2 minuti', '4 minuti'], predefinito: 3 },
       { id: 'griglia', nome: 'Griglia', valori: [4, 5], etichette: ['4×4 (16 dadi)', '5×5 (25 dadi)'], predefinito: 4 },

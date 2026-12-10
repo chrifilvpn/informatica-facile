@@ -1,4 +1,4 @@
-// BIGLIE (PARI O DISPARI), come nella puntata di Squid Game: due giocatori, ognuno con il suo sacchetto di biglie
+// BIGLIE (PARI O DISPARI): due giocatori, ognuno con il suo sacchetto di biglie
 // (10, o 20). A ogni mano uno NASCONDE in pugno da 1 a tutte le sue biglie; l'altro SCOMMETTE un numero delle sue
 // (da 1 a tutte) e dice "pari" o "dispari". Si apre la mano: se ha indovinato prende dall'avversario tante biglie
 // quante ne ha scommesse (al massimo quelle che l'avversario ha); se ha sbagliato le dà lui all'avversario.
@@ -269,14 +269,14 @@ module.exports = {
     nome: 'Biglie (pari o dispari)',
     tipo: 'tabellone',
     giocatori: [2],
-    descrizione: 'Squid Game: nascondi le biglie in pugno, l\'altro scommette pari o dispari. Chi indovina prende, chi sbaglia paga. Vince chi le prende tutte.',
-    alias: ['biglie', 'pari o dispari', 'pari dispari', 'marbles', 'squid game', 'palline'],
+    descrizione: 'nascondi le biglie in pugno, l\'altro scommette pari o dispari. Chi indovina prende, chi sbaglia paga. Vince chi le prende tutte.',
+    alias: ['biglie', 'pari o dispari', 'pari dispari', 'marbles', 'palline'],
     opzioni: [
       { id: 'biglie', nome: 'Biglie a testa', valori: [10, 20], etichette: ['10 biglie', '20 biglie'], predefinito: 10 },
       { id: 'mani', nome: 'Fine', valori: [0, 10, 20], etichette: ['Finché uno le prende tutte', 'Dopo 10 mani: vince chi ne ha di più', 'Dopo 20 mani: vince chi ne ha di più'], predefinito: 0 },
     ],
     regole: [
-      'Si gioca in due, come nella quarta puntata di Squid Game. Ognuno parte con il suo sacchetto di 10 biglie di vetro (o 20).',
+      'Si gioca in due. Ognuno parte con il suo sacchetto di 10 biglie di vetro (o 20).',
       'A ogni mano uno NASCONDE in pugno un numero di biglie a scelta: da 1 a tutte quelle che ha. L\'altro non le vede.',
       'L\'altro SCOMMETTE: sceglie quante delle sue biglie mettere in gioco (da 1 a tutte le sue) e dice "pari" o "dispari".',
       'Si apre la mano. Se ha indovinato la parità prende dall\'avversario tante biglie quante ne ha scommesse (ma al massimo quelle che l\'avversario ha). Se ha sbagliato le dà lui all\'avversario.',

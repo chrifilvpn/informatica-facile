@@ -1,4 +1,4 @@
-// FLIP 7: una "plancia" per giocatore con le carte scoperte (numeri, modificatori, seconda possibilità).
+// SETTE DIVERSI: una "plancia" per giocatore con le carte scoperte (numeri, modificatori, seconda possibilità).
 // Carte disegnate qui: ogni numero ha il suo colore; azioni con icone SVG fatte a mano.
 (() => {
   const { esc, ritardo, primaVolta, suono } = window.Nuovi;
@@ -16,7 +16,7 @@
     return `<div class="f7-carta az ${c.a} ${cls}" title="${NOMI[c.a]}" ${attr}>${ICONE[c.a]}<small>${NOMI[c.a]}</small></div>`;
   }
   const chi = (ctx, i) => (i === ctx.mio ? 'Tu' : ctx.nome(i));
-  const STATI = { attivo: '', fermo: '✋ fermo', congelato: '❄️ congelato', sballato: '💥 sballato', flip7: '🎉 FLIP 7' };
+  const STATI = { attivo: '', fermo: '✋ fermo', congelato: '❄️ congelato', sballato: '💥 sballato', flip7: '🎉 SETTE DIVERSI' };
 
   function plancia(ctx, i) {
     const p = ctx.partita, x = p.giocatori[i];
@@ -73,7 +73,7 @@
         <div class="tabella-scorre"><table class="conti f7-conti"><thead><tr><th></th><th>Numeri</th><th>Extra</th><th>Round</th><th>Totale</th></tr></thead>
         <tbody>${r.righe.map((x) => `<tr class="${x.stato === 'sballato' ? 'f7-zero' : ''}"><th>${esc(chi(ctx, x.posto))}${x.stato === 'flip7' ? ' 🎉' : x.stato === 'sballato' ? ' 💥' : ''}</th>
           <td>${x.numeri.join(' ') || '–'}</td><td>${x.mod.join(' ') || ''}</td><td class="${x.punti ? 'vinto' : ''}">${x.punti}</td><td>${x.totale}</td></tr>`).join('')}</tbody></table></div>
-        <p class="piccolo">${r.flip7 !== null ? `${esc(chi(ctx, r.flip7))} ha fatto Flip 7 (+${p.bonus}). ` : ''}Si vince a ${p.obiettivo} punti.</p>`;
+        <p class="piccolo">${r.flip7 !== null ? `${esc(chi(ctx, r.flip7))} ha fatto Sette diversi (+${p.bonus}). ` : ''}Si vince a ${p.obiettivo} punti.</p>`;
     },
     dopo(ctx) {
       const p = ctx.partita;

@@ -1,5 +1,5 @@
 // CSS DEI GIOCHI: ogni gioco ha il suo prefisso. Una classe che apre un selettore (es. ".cs { … }") non deve stare
-// anche in un altro foglio di stile: Mastermind usava ".cs", lo stesso nome dei tavoli del casinò, e il blackjack
+// anche in un altro foglio di stile: Codice segreto usava ".cs", lo stesso nome dei tavoli del casinò, e il blackjack
 // sul computer si ritrovava il banco di lato invece che sopra. Si salvano solo le classi comuni (carte, bottoni…).
 const assert = require('assert');
 const fs = require('fs');

@@ -279,7 +279,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5],
     descrizione: 'Mangia tutti i semini del labirinto scappando dai fantasmi. In compagnia: uno è il mangiatore, gli altri fanno i fantasmi!',
-    alias: ['pacman', 'pac-man', 'pac man', 'fantasmi', 'labirinto', 'mangia'],
+    alias: ['fantasmi', 'labirinto', 'mangia'],
     opzioni: [
       { id: 'fantasmi', nome: 'Fantasmi del computer', valori: ['medio', 'facile', 'difficile'], etichette: ['Fantasmi normali', 'Fantasmi lenti di testa', 'Fantasmi furbi'], predefinito: 'medio' },
       { id: 'round', nome: 'Round (da soli)', valori: [3, 1, 5], etichette: ['3 round', '1 round', '5 round'], predefinito: 3 },

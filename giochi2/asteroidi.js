@@ -279,7 +279,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Navicelle nello spazio tra massi che si spezzano in pezzi sempre più piccoli e veloci, e un disco volante che spara. Chi fa più punti?',
-    alias: ['asteroidi', 'asteroids', 'navicella', 'spazio', 'massi', 'meteoriti', 'disco volante', 'ufo'],
+    alias: ['asteroidi', 'navicella', 'spazio', 'massi', 'meteoriti', 'disco volante', 'ufo'],
     opzioni: [
       { id: 'tempo', nome: 'Durata', valori: [3, 2, 5], etichette: ['3 minuti', '2 minuti', '5 minuti'], predefinito: 3 },
       { id: 'modo', nome: 'Modo', valori: ['massi', 'contro'], etichette: ['Tutti contro i massi (i colpi non toccano le altre navicelle)', 'Tutti contro tutti (si può colpire anche gli altri)'], predefinito: 'massi' },

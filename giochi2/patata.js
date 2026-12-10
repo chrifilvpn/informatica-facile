@@ -1,4 +1,4 @@
-// PATATA BOLLENTE (serie Squid Game): da 3 a 8 giocatori in una palestra con quattro colonne. Uno tiene la "patata",
+// PATATA BOLLENTE (serie Sfide estreme): da 3 a 8 giocatori in una palestra con quattro colonne. Uno tiene la "patata",
 // una bomba che fuma con la miccia accesa: la passa TOCCANDO un altro giocatore. Il tempo della miccia è nascosto
 // (casuale); si sente solo il ticchettio, che accelera più passa il tempo. Quando scoppia, chi la tiene è eliminato;
 // dopo un attimo la patata riparte da un altro dei rimasti, finché ne resta uno solo: il vincitore del round.
@@ -231,8 +231,8 @@ module.exports = {
     tempoReale: true,
     pausaBoss: true,
     giocatori: [3, 4, 5, 6, 7, 8],
-    descrizione: 'Squid Game: passa la bomba toccando gli altri prima che scoppi. La miccia è segreta, il ticchettio accelera… l\'ultimo rimasto vince.',
-    alias: ['patata', 'patata bollente', 'bomba', 'hot potato', 'squid game', 'passa la bomba'],
+    descrizione: 'passa la bomba toccando gli altri prima che scoppi. La miccia è segreta, il ticchettio accelera… l\'ultimo rimasto vince.',
+    alias: ['patata', 'patata bollente', 'bomba', 'hot potato', 'passa la bomba'],
     opzioni: [
       { id: 'miccia', nome: 'Miccia', valori: ['normale', 'corta', 'lunga'], etichette: ['Normale (9-18 s)', 'Corta (6-12 s)', 'Lunga (14-26 s)'], predefinito: 'normale' },
       { id: 'round', nome: 'Round', valori: [3, 1, 5], etichette: ['3 round', '1 round', '5 round'], predefinito: 3 },

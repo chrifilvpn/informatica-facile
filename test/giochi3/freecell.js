@@ -1,4 +1,4 @@
-// FREECELL: regole delle mosse (colori alternati, celle, basi, pile con la capienza giusta), carte automatiche sulle
+// CELLE LIBERE: regole delle mosse (colori alternati, celle, basi, pile con la capienza giusta), carte automatiche sulle
 // basi, risolutore (le soluzioni si giocano con le regole della partita, anche da metà strada), aiuto, sfide.
 const assert = require('assert');
 process.env.TEST_VELOCE = process.env.TEST_VELOCE || '1';
@@ -79,5 +79,5 @@ const vuoto = () => ({ col: Array.from({ length: 8 }, () => []), celle: [null, n
     primi[liv[g.risultato.vincitori[0]]]++;
   }
   assert.ok(primi.difficile > primi.facile, JSON.stringify(primi));
-  console.log(`✓ FreeCell: colori alternati, celle, basi, pile con la capienza giusta, carte automatiche, annulla, aiuto; distribuzioni sempre vincibili (soluzioni giocate fino in fondo, anche da metà strada); ${N} sfide tra computer: primi f/m/d ${primi.facile}/${primi.medio}/${primi.difficile} (${Date.now() - t0} ms)`);
+  console.log(`✓ Celle libere: colori alternati, celle, basi, pile con la capienza giusta, carte automatiche, annulla, aiuto; distribuzioni sempre vincibili (soluzioni giocate fino in fondo, anche da metà strada); ${N} sfide tra computer: primi f/m/d ${primi.facile}/${primi.medio}/${primi.difficile} (${Date.now() - t0} ms)`);
 }

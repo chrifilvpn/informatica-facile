@@ -1,7 +1,7 @@
-// FLIP 7: regole ufficiali. Mazzo da 94 carte: numeri da 0 a 12 (tante copie quanto il numero, lo 0 una sola),
+// SETTE DIVERSI: regole ufficiali. Mazzo da 94 carte: numeri da 0 a 12 (tante copie quanto il numero, lo 0 una sola),
 // modificatori +2 +4 +6 +8 +10 e x2, azioni (3 Congela, 3 Pesca tre, 3 Seconda possibilità).
 // A ogni round si riceve una carta scoperta a testa, poi a turno si sceglie: pesca o stai. Chi pesca un numero che ha
-// già sballa e fa 0 nel round; chi mette insieme 7 numeri diversi fa Flip 7 (+15) e chiude subito il round.
+// già sballa e fa 0 nel round; chi mette insieme 7 numeri diversi fa Sette diversi (+15) e chiude subito il round.
 // Si vince arrivando per primi a 200 punti (a fine round, chi ne ha di più).
 const OBIETTIVI = [200, 100, 300];
 const BONUS_FLIP7 = 15;
@@ -76,7 +76,7 @@ class Flip7 {
       this.scarti = [];
       this.annuncia(null, '🔀 Mazzo finito: si rimescolano gli scarti', '');
     }
-    // il trucco segreto (!win): per tutto il round si pescano solo numeri nuovi, i più alti che ci sono (verso il Flip 7)
+    // il trucco segreto (!win): per tutto il round si pescano solo numeri nuovi, i più alti che ci sono (verso il Sette diversi)
     if (x) {
       const nuovi = this.mazzo.filter((c) => c.tipo === 'num' && !x.numeri.some((y) => y.v === c.v));
       const c = T.migliore(nuovi, (c) => c.v);
@@ -113,7 +113,7 @@ class Flip7 {
       if (x.numeri.length >= 7) {
         x.stato = 'flip7';
         this.flip7 = p;
-        this.annuncia(p, `fa FLIP 7! +${BONUS_FLIP7} 🎉`, `FLIP 7! +${BONUS_FLIP7} 🎉`, true);
+        this.annuncia(p, `fa SETTE DIVERSI! +${BONUS_FLIP7} 🎉`, `SETTE DIVERSI! +${BONUS_FLIP7} 🎉`, true);
       }
       return;
     }
@@ -310,7 +310,7 @@ function bot(g, p, livello) {
   }
   if (livello === 'medio') return { tipo: rischio > 0.3 || punti >= 27 ? 'stai' : 'pesca' };
   // difficile: valore atteso della prossima carta. Se non sballa guadagno in media il valore delle carte buone
-  // (i numeri che non ho, i modificatori, e la probabilità di arrivare al Flip 7); se sballa perdo tutto il round.
+  // (i numeri che non ho, i modificatori, e la probabilità di arrivare al Sette diversi); se sballa perdo tutto il round.
   const pool = g.mazzo.length ? g.mazzo : g.scarti;
   const miei = new Set(x.numeri.map((c) => c.v));
   const doppia = x.mod.some((c) => c.x2) ? 2 : 1;
@@ -359,11 +359,11 @@ function sceltaBot(g, p, livello, pe) {
 module.exports = {
   meta: {
     id: 'flip7',
-    nome: 'Flip 7',
+    nome: 'Sette diversi',
     tipo: 'tabellone',
     giocatori: [2, 3, 4, 5, 6, 7, 8],
-    descrizione: 'Pesca o stai: fai punti con i numeri, ma un doppione ti fa sballare. Sette numeri diversi = Flip 7!',
-    alias: ['flip seven', 'flip7', 'sballa', 'push your luck'],
+    descrizione: 'Pesca o stai: fai punti con i numeri, ma un doppione ti fa sballare. Sette numeri diversi = Sette diversi!',
+    alias: ['sballa', 'push your luck'],
     opzioni: [
       { id: 'punti', nome: 'Si vince a', valori: OBIETTIVI, etichette: ['200 punti', '100 punti (partita corta)', '300 punti'], predefinito: 200 },
     ],
@@ -372,10 +372,10 @@ module.exports = {
       'A ogni round il mazziere (che cambia a ogni round) dà una carta scoperta a testa, cominciando da chi gli sta a sinistra. Tutte le carte si giocano scoperte davanti a sé.',
       'Poi, a turno, ognuno sceglie: PESCA (un\'altra carta scoperta) oppure STAI (ti fermi e tieni i punti del round). Chi si ferma è fuori dal round; gli altri continuano finché ci sono giocatori in gioco.',
       'Se peschi un numero che hai già, SBALLI: fai 0 punti in questo round e sei fuori. I modificatori e le azioni non fanno sballare.',
-      'FLIP 7: se metti insieme 7 numeri diversi il round finisce subito per tutti e prendi 15 punti in più. Chi era ancora in gioco e chi si era fermato incassa i suoi punti.',
-      'Punti del round: la somma dei numeri; il x2 raddoppia solo la somma dei numeri; poi si aggiungono i +2…+10 e, se c\'è, il bonus del Flip 7.',
+      'SETTE DIVERSI: se metti insieme 7 numeri diversi il round finisce subito per tutti e prendi 15 punti in più. Chi era ancora in gioco e chi si era fermato incassa i suoi punti.',
+      'Punti del round: la somma dei numeri; il x2 raddoppia solo la somma dei numeri; poi si aggiungono i +2…+10 e, se c\'è, il bonus del Sette diversi.',
       'Congela: scegli un giocatore ancora in gioco (anche te stesso): si ferma subito e tiene i punti che ha.',
-      'Pesca tre: scegli un giocatore ancora in gioco (anche te stesso): deve pescare tre carte una alla volta, fermandosi se sballa o fa Flip 7. Se tra quelle tre esce un Congela o un altro Pesca tre, si usa dopo aver pescato tutte e tre le carte (se non ha sballato); una Seconda possibilità si tiene subito.',
+      'Pesca tre: scegli un giocatore ancora in gioco (anche te stesso): deve pescare tre carte una alla volta, fermandosi se sballa o fa Sette diversi. Se tra quelle tre esce un Congela o un altro Pesca tre, si usa dopo aver pescato tutte e tre le carte (se non ha sballato); una Seconda possibilità si tiene subito.',
       'Seconda possibilità: tienila davanti a te. Se peschi un doppione, scarti il doppione e la Seconda possibilità e resti in gioco. Se ne hai già una e ne peschi un\'altra, la regali a un giocatore ancora in gioco che non ce l\'ha (se nessuno può riceverla, si scarta).',
       'Se un\'azione esce durante la prima distribuzione, si usa subito. Se sei l\'unico ancora in gioco, Congela e Pesca tre valgono per te.',
       'A fine round le carte vanno negli scarti: il mazzo non si rimescola, si va avanti finché finisce e solo allora si rimescolano gli scarti. Chi conta le carte uscite sa quanto rischia: sotto il tuo nome vedi la probabilità di sballare con la prossima carta.',

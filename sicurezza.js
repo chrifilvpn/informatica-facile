@@ -63,8 +63,8 @@ function ipDi(req) {
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'wasm-unsafe-eval'", // wasm: MediaPipe della fotocamera (file del sito, niente CDN)
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com data:",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
   "img-src 'self' data: blob:",
   "connect-src 'self' ws: wss:",
   "media-src 'self' data: blob:",

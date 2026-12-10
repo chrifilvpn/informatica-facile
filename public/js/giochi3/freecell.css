@@ -1,4 +1,4 @@
-/* FREECELL: panno verde, celle e basi incassate, colonne di carte accavallate */
+/* CELLE LIBERE: panno verde, celle e basi incassate, colonne di carte accavallate */
 .fc { width: min(60rem, 100%); margin: 0 auto; display: grid; justify-items: center; gap: .8rem; padding: .3rem 0 1rem; }
 .fc-tavolo { --cw: min(5.6rem, 10.2vw); --passo: calc(var(--cw) * .3); display: grid; gap: 1rem; width: calc(var(--cw) * 8 + 7 * var(--cw) * .12); }
 .fc .carta { --w: var(--cw); }

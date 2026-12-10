@@ -1,4 +1,4 @@
-// Piccole utilità per i giochi nuovi (impostore, coccodrillo, block blast, peppa tencia, fast west).
+// Piccole utilità per i giochi nuovi (impostore, coccodrillo, incastra i blocchi, peppa tencia, fast west).
 // Il tavolo viene ridisegnato a ogni messaggio (anche di chat): le animazioni ripartono "da dove erano"
 // grazie a un orologio per evento (Nuovi.trascorso) usato come ritardo negativo in CSS.
 (() => {

@@ -595,7 +595,7 @@ button.tr-cella:active { transform: scale(.95); }
 .tr-conquista { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .tr-conquista .segno { inset: 7%; width: 86%; height: 86%; stroke-width: 9; }
 
-/* ======================= FORZA 4 ======================= */
+/* ======================= QUATTRO IN FILA ======================= */
 .f4 {
   --cella: min(calc((78vw - 3rem) / var(--col)), calc((100vh - 19rem) / (var(--rig) + 1)), 68px);
   display: grid; grid-template-columns: repeat(var(--col), var(--cella)); gap: 0;
@@ -605,7 +605,7 @@ button.tr-cella:active { transform: scale(.95); }
 }
 .f4-col { display: grid; grid-template-rows: repeat(calc(var(--rig) + 1), var(--cella)); padding: 0; border: 0; background: none; border-radius: 10px; }
 button.f4-col { cursor: pointer; }
-/* telefono: Tris e Forza 4 usano quasi tutta la larghezza dello schermo (prima stavano in un riquadro piccolo) */
+/* telefono: Tris e Quattro in fila usano quasi tutta la larghezza dello schermo (prima stavano in un riquadro piccolo) */
 @media (max-width: 620px) {
   .tr-tabellone:not(.tr-ultimate) { --dim: min(94vw, calc(100vh - 17rem), 460px); }
   .tr-ultimate { --dim: min(96vw, calc(100vh - 15rem), 560px); gap: 6px; padding: 6px; }
@@ -1106,7 +1106,7 @@ button.bc-zona { cursor: pointer; } button.bc-zona:hover:not(:disabled) { backgr
 /* firma */
 .firma { position: fixed; right: .7rem; bottom: .35rem; z-index: 5; pointer-events: none; font: 500 .72rem var(--sans); letter-spacing: .04em; color: rgba(247, 240, 222, .45); }
 
-/* ======================= UNO ======================= */
+/* ======================= Ultima carta ======================= */
 .uno-carta { --w: clamp(62px, 6.2vw, 84px); position: relative; flex: none; width: var(--w); aspect-ratio: 5 / 7.6; border-radius: calc(var(--w) * .12);
   border: calc(var(--w) * .055) solid #fff; box-shadow: 0 2px 0 rgba(0, 0, 0, .25), 0 4px 10px rgba(0, 0, 0, .3); display: grid; place-items: center; color: #fff; overflow: hidden; }
 .uno-carta.rosso { background: #e03a3a; } .uno-carta.giallo { background: #f4c20d; } .uno-carta.verde { background: #2e9e4f; } .uno-carta.blu { background: #2a6fd6; }
@@ -1202,7 +1202,7 @@ button.bc-zona { cursor: pointer; } button.bc-zona:hover:not(:disabled) { backgr
 .altro-gioco .imp-riga { margin-top: .3rem; text-align: left; }
 .altro-gioco .imp-riga > span, .altro-gioco figcaption { color: #4a463c; font-weight: 600; }
 
-/* UNO: il pulsante è sempre in basso a destra; spento finché non serve, e anche allora si accende appena */
+/* Ultima carta: il pulsante è sempre in basso a destra; spento finché non serve, e anche allora si accende appena */
 .uno-bt.fisso { position: fixed; right: max(1rem, env(safe-area-inset-right, 0px)); bottom: calc(2.2rem + env(safe-area-inset-bottom, 0px)); z-index: 30;
   padding: .6rem 1.4rem; font-size: 1.1rem; animation: none; background: #7a3434; border-color: rgba(255, 255, 255, .55); box-shadow: 0 3px 0 #4a1c1c; opacity: .85; }
 .uno-bt.fisso.serve { background: #9a3a3a; box-shadow: 0 3px 0 #4a1c1c, 0 0 10px rgba(255, 120, 120, .35); opacity: 1; }
@@ -1375,7 +1375,7 @@ button.bc-zona { cursor: pointer; } button.bc-zona:hover:not(:disabled) { backgr
 @media (max-width: 620px) { .tavolo.libero .panno { align-items: start; align-content: start; } }
 /* se le carte non ci stanno, si scorre senza perdere quelle a sinistra */
 .mano, .uno-mano { justify-content: safe center; }
-/* UNO sul telefono: il pulsante UNO! sta sopra la mano, non sopra le ultime carte */
+/* Ultima carta sul telefono: il pulsante ULTIMA! sta sopra la mano, non sopra le ultime carte */
 @media (max-width: 620px) { .uno-bt.fisso { bottom: calc(9.5rem + env(safe-area-inset-bottom, 0px)); padding: .45rem 1.2rem; font-size: 1.05rem; } }
 /* barra di fine partita sul telefono: tutta larga, testo sopra e pulsanti sotto */
 @media (max-width: 620px) {
@@ -1547,3 +1547,14 @@ body.spettatore #tavolo canvas { pointer-events: none; }
 }
 /* iPhone: un campo con il testo sotto i 16px fa ingrandire tutta la pagina quando lo si tocca */
 @media (pointer: coarse) { input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: max(16px, 1em); } }
+
+/* PRIVACY: link nel piè di pagina, avviso di fantasIA nelle chat, conferma dei 14 anni alla prima visita */
+.firma a { pointer-events: auto; color: inherit; text-decoration: underline; }
+.firma a:hover, .firma a:focus-visible { color: rgba(247, 240, 222, .9); }
+.avviso-ia { margin: .25rem 0 0; font-size: .74rem; opacity: .75; line-height: 1.3; }
+.avviso-ia a { color: inherit; text-decoration: underline; }
+.privacy-conferma { display: flex; gap: .5rem; align-items: flex-start; font-size: .92rem; line-height: 1.35; cursor: pointer; }
+.privacy-conferma[hidden] { display: none; }
+.privacy-conferma input { width: 1.15rem; height: 1.15rem; margin: .1rem 0 0; flex: none; accent-color: #1a7f5a; }
+.privacy-conferma a { color: inherit; font-weight: 700; text-decoration: underline; }
+.chat .avviso-ia { margin: .2rem .8rem 0; }

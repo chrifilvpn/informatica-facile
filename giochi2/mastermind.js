@@ -1,6 +1,6 @@
 // CODICE SEGRETO: indovina la combinazione di pioli colorati scelta dal computer in 10 tentativi. A ogni tentativo
 // la risposta dice quanti pioli sono del colore giusto al posto giusto (neri) e quanti del colore giusto ma al posto
-// sbagliato (bianchi), senza dire quali. Da soli, oppure in sfida (come lo scontro di Wordle): tutti cercano lo
+// sbagliato (bianchi), senza dire quali. Da soli, oppure in sfida (come lo scontro di Parola in sei): tutti cercano lo
 // STESSO codice, ognuno per conto suo; vince chi usa meno tentativi e, a parità, chi finisce prima.
 const { ora } = require('../giochi/orologio'); // orologio vero (nel sito) o finto (nei test)
 const TENTATIVI = 10;
