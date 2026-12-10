@@ -1,4 +1,4 @@
-/* PAROLIERE: i dadi color avorio sul panno verde, la parola che si forma in grande sotto la griglia, le parole a destra */
+/* CACCIA ALLE PAROLE: i dadi color avorio sul panno verde, la parola che si forma in grande sotto la griglia, le parole a destra */
 .prl {
   --prl-dado: #f4ecd8; --prl-acceso: #f2c14e; --prl-cella: min(5.6rem, calc((100vh - 17rem) / var(--lato, 4)), calc((100vw - 2rem) / var(--lato, 4) - 8px));
   display: flex; gap: 2.2rem; justify-content: center; align-items: flex-start; width: 100%; padding: .4rem 0 1rem;

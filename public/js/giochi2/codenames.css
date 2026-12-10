@@ -1,4 +1,4 @@
-/* NOMI IN CODICE: griglia 5×5 di cartellini color carta; scoperti diventano rossi, blu, beige (neutrali) o neri
+/* SPIE E PAROLE: griglia 5×5 di cartellini color carta; scoperti diventano rossi, blu, beige (neutrali) o neri
    (assassino). Il capitano vede i colori segreti come un bordo spesso e uno sfondo tenue. */
 .cdn {
   --cdn-rosso: #cf3f35; --cdn-rosso-t: #f2c4bf; --cdn-blu: #2d6fd2; --cdn-blu-t: #c3d6f5; --cdn-neutro: #cdbf9c; --cdn-neutro-t: #e9e1cc;

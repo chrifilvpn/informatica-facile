@@ -37,7 +37,7 @@ const archivio = require('../archivio');
   b2.punti[0] = 10;
   assert.ok(sfida.registra(s2, b2).prova, 'il secondo tentativo non conta');
   assert.deepStrictEqual(sfida.classifiche('2026-01-01').giochi.bandiere.lista, [{ nome: 'Ada', testo: '7/10' }]);
-  console.log('✓ Sfida del giorno: stessa partita per tutti (Sudoku, Wordle, Sblocca, Bandiere, Kakuro, Spingi le casse, Mahjong), giorno italiano, classifica col primo tentativo');
+  console.log('✓ Sfida del giorno: stessa partita per tutti (Sudoku, Parola in sei, Sblocca, Bandiere, Kakuro, Spingi le casse, Mahjong), giorno italiano, classifica col primo tentativo');
 }
 
 {

@@ -147,7 +147,7 @@ module.exports = {
     tipo: 'tabellone',
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Clicca i cerchi a tempo di musica quando l\'anello li tocca: 300, 100, 50 o mancato. Serie di colpi, precisione e sfida sulla stessa mappa.',
-    alias: ['cerchi a tempo', 'cerchi', 'osu', 'osu!', 'ritmo', 'cerchietti', 'clicca a tempo', 'rhythm'],
+    alias: ['cerchi a tempo', 'cerchi', 'ritmo', 'cerchietti', 'clicca a tempo', 'rhythm'],
     opzioni: [
       { id: 'difficolta', nome: 'Difficoltà', valori: LIVELLI, etichette: ['Facile (100 bpm, cerchi grandi)', 'Media (120 bpm)', 'Difficile (140 bpm, cerchi piccoli e veloci)'], predefinito: 'medio' },
       { id: 'durata', nome: 'Durata della mappa', valori: DURATE, etichette: ['1 minuto', '1 minuto e mezzo', '2 minuti'], predefinito: 60 },
@@ -156,7 +156,7 @@ module.exports = {
       'Sul campo compaiono dei cerchi numerati, a tempo con la musica. Attorno a ogni cerchio un anello si stringe: quando l\'anello tocca il cerchio, clicca (o tocca) il cerchio.',
       'Il giudizio dipende da quanto sei preciso: 300 se sei proprio a tempo, poi 100, poi 50; troppo presto o troppo tardi è mancato (❌). Va colpito prima il cerchio col numero più basso: un clic su quello dopo non vale finché c\'è quello prima.',
       'Ogni colpo preso allunga la SERIE e i punti crescono con la serie (un 300 con 50 colpi di fila vale il triplo). Un cerchio mancato azzera la serie.',
-      'La precisione è come nel gioco vero: (300 × i 300 + 100 × i 100 + 50 × i 50) diviso (300 × tutti i cerchi).',
+      'La precisione si calcola così: (300 × i 300 + 100 × i 100 + 50 × i 50) diviso (300 × tutti i cerchi).',
       'Le mappe sono sempre nuove (nascono da un seme). Facile: 100 battiti al minuto, cerchi grandi che si vedono presto; difficile: 140, cerchi piccoli, pochi istanti per vederli e raffiche di cerchi vicini. Sul computer conviene il mouse, sul telefono il dito.',
       'Il tempo lo misura il tuo browser, così la rete non cambia il giudizio. Il gioco non si ferma con le dispense: la musica continua!',
       'In sfida (da 2 a 8) tutti suonano la stessa mappa nello stesso momento: vince chi fa più punti. Il computer facile prende spesso 100 e 50 e manca qualche cerchio, il medio è buono, il difficile quasi sempre 300.',

@@ -89,7 +89,7 @@ try {
     assert.ok(!T.armato(g, 0), 'tasti: a fine round si spegne');
     fatti.push('tasti');
   }
-  // THE MIND: il suggerimento arriva solo quando la sua carta è la più bassa di tutte
+  // UNA MENTE SOLA: il suggerimento arriva solo quando la sua carta è la più bassa di tutte
   {
     const g = nuova('mind', 2, [null, 'medio']);
     g.fase = 'gioco'; g.mani = [[30, 70], [50]];
@@ -100,7 +100,7 @@ try {
     assert.ok(/50/.test(chiedi(g, 1)), 'mind: gioca il 50');
     fatti.push('mind');
   }
-  // ALLEGRO CHIRURGO: per chi ha il trucco i bordi sono molto più tolleranti (anche nel suo browser), per gli altri no
+  // MANO FERMA: per chi ha il trucco i bordi sono molto più tolleranti (anche nel suo browser), per gli altri no
   {
     const g = nuova('chirurgo', 2, [null, null]);
     T.arma(g, 0);
@@ -125,7 +125,7 @@ try {
     assert.ok(!T.armato(g, 0), 'chirurgo: a fine round si spegne');
     fatti.push('chirurgo');
   }
-  // HUMAN BENCHMARK: chi ha il trucco vince la prova in corso (di poco)
+  // SFIDA DEI RIFLESSI: chi ha il trucco vince la prova in corso (di poco)
   {
     for (const tipo of ['reazione', 'sequenza']) {
       const g = nuova('benchmark', 2, [null, null]);
@@ -185,7 +185,7 @@ try {
     assert.ok(g.conta[0] > g.conta[1] * 1.6, `colori: ${g.conta}`);
     fatti.push('colori');
   }
-  // BUMPER BALLS: col trucco il bordo lo trattiene
+  // PALLE A SPINTONI: col trucco il bordo lo trattiene
   {
     const g = nuova('bumper', 2, [null, null]); avvia(g);
     T.arma(g, 0);
@@ -267,7 +267,7 @@ try {
     assert.ok(r.colpi === 1, 'massi: il masso truccato lo prende');
     fatti.push('massi');
   }
-  // WANTED!: gli si sussurra dov'è il ricercato, e il clic vale anche un po' fuori
+  // RICERCATO!: gli si sussurra dov'è il ricercato, e il clic vale anche un po' fuori
   {
     const g = nuova('wanted', 2, [null, null]); avvia(g);
     T.arma(g, 0);
@@ -321,7 +321,7 @@ try {
     assert.strictEqual(g.vite, vite, 'mangiatutto: non lo prendono');
     fatti.push('mangiatutto');
   }
-  // TIGERBALL: il tiro col trucco si corregge da solo ed entra nel cesto
+  // CANESTRO TIGRATO: il tiro col trucco si corregge da solo ed entra nel cesto
   {
     let dentro = 0;
     for (let k = 0; k < 3; k++) {

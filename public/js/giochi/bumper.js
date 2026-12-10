@@ -1,4 +1,4 @@
-// BUMPER BALLS: arena rotonda sospesa sull'acqua, palle lucide, scintille negli urti.
+// PALLE A SPINTONI: arena rotonda sospesa sull'acqua, palle lucide, scintille negli urti.
 (() => {
   const { COLORI, lerp } = window.Arena;
   let scintille = [];

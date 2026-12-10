@@ -1,4 +1,4 @@
-// THE MIND: gioco di collaborazione con le carte da 1 a 100. A ogni livello ognuno riceve tante carte quanto il numero
+// UNA MENTE SOLA: gioco di collaborazione con le carte da 1 a 100. A ogni livello ognuno riceve tante carte quanto il numero
 // del livello; tutti insieme, senza parlare e senza turni, bisogna mettere giù le carte in ordine crescente.
 // Niente vite e niente stelle: se qualcuno gioca una carta mentre un altro ne ha una più bassa, il livello
 // ricomincia da capo con carte nuove, all'infinito (per smettere: Termina o Torna al tavolo).
@@ -197,14 +197,14 @@ function bot(g, p) {
 module.exports = {
   meta: {
     id: 'mind',
-    nome: 'The Mind',
+    nome: 'Una mente sola',
     tipo: 'tabellone',
     tempoReale: true,
     pausaBoss: true,
     senzaLivelli: true, // si può giocare col computer, ma come compagno: niente facile/medio/difficile
     giocatori: [2, 3, 4],
     descrizione: 'Tutti insieme, senza parlare: mettete giù le carte da 1 a 100 in ordine crescente. Una mente sola.',
-    alias: ['mind', 'la mente', 'carte da 1 a 100', 'collaborazione'],
+    alias: ['la mente', 'carte da 1 a 100', 'collaborazione'],
     opzioni: [
       { id: 'velocita', nome: 'Computer', valori: ['normale', 'lenta', 'veloce'], etichette: ['Conta normale', 'Conta lento', 'Conta veloce'], predefinito: 'normale' },
     ],

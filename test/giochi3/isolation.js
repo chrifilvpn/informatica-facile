@@ -1,5 +1,5 @@
-// ALIEN: ISOLATION 3D: la mappa della Sevastopol (muri, porte, strade), armadietti, generatori, fuga sul Torrens,
-// lanciafiamme, l'IA dello xenomorfo che prende chi resta allo scoperto, lo xenomorfo giocatore, il trucco !win
+// STAZIONE ABISSO 3D: la mappa della stazione Abisso (muri, porte, strade), armadietti, generatori, fuga sulla Speranza,
+// lanciafiamme, l'IA del mostro che prende chi resta allo scoperto, il mostro giocatore, il trucco !win
 // e tante partite tra computer (da soli, in 4, col mostro giocatore).
 const assert = require('assert');
 { let s = 7; Math.random = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
@@ -8,13 +8,13 @@ const { M, AI, FIATO } = G._test;
 
 const parti = (g) => { let ora = Date.now(); while (g.fase !== 'gioco') { ora += 50; g.fineFase = ora; g.tick(ora); } };
 const passa = (g, sec) => { for (let k = 0; k < Math.round(sec / 0.05); k++) { g.tempoRound += 0.05; if (g.passo(0.05)) return true; } return false; };
-// lo xenomorfo lontano e tranquillo nei condotti (per provare il resto senza che arrivi)
+// il mostro lontano e tranquillo nei condotti (per provare il resto senza che arrivi)
 const lontano = (g) => Object.assign(g.alieno, { stato: 'condotto', inCondotto: true, attesa: 1e9, x: 30, y: 30 });
 const davantiA = (t) => { const [fx, fy] = M.verso[`${t[0]},${t[1]}`]; return M.centro([t[0] + fx, t[1] + fy]); };
 
 assert.strictEqual(G.meta.id, 'isolation');
 assert.ok(G.meta.tempoReale && G.meta.giocatori.includes(1) && G.meta.giocatori.includes(8));
-assert.ok(G.meta.regole.some((r) => /GENERATORI/.test(r) && /Torrens/.test(r)));
+assert.ok(G.meta.regole.some((r) => /GENERATORI/.test(r) && /Speranza/.test(r)));
 assert.ok(!G.meta.regole.some((r) => /telefono: joystick/.test(r)), 'si gioca solo al computer');
 
 // ---- la mappa ----
@@ -28,7 +28,7 @@ for (let x = 0; x < M.COLS; x++) assert.ok(M.solida(x, 0, {}) && M.solida(x, M.R
   for (const s of M.OGGETTI.S) {
     for (const t of M.OGGETTI.G) assert.ok(M.strada(s, M.quadretto(davantiA(t)), false), `strada da ${s} verso il generatore ${t}`);
     assert.ok(!M.strada(s, M.OGGETTI.E[0], false), 'l\'attracco è chiuso finché non si riaccendono i generatori');
-    assert.ok(M.strada(s, M.OGGETTI.E[0], true), 'strada verso il Torrens');
+    assert.ok(M.strada(s, M.OGGETTI.E[0], true), 'strada verso il Speranza');
   }
 }
 // l'armadietto è solido solo contro il muro: davanti ci si può avvicinare
@@ -70,11 +70,11 @@ for (let x = 0; x < M.COLS; x++) assert.ok(M.solida(x, 0, {}) && M.solida(x, M.R
   // all'uscita: salvo, e la partita finisce con la vittoria dei sopravvissuti
   const e = M.centro(M.OGGETTI.E[0]); u.x = e.x - 4; u.y = e.y;
   g.muoviUmano(u, 1, 0, 0.05);
-  assert.ok(u.fuggito, 'sale sul Torrens');
+  assert.ok(u.fuggito, 'sale sulla Speranza');
   assert.ok(passa(g, 0.1) && g.vittoria === 'umani');
 }
 
-// ---- lo xenomorfo IA: chi resta fermo allo scoperto con la torcia viene preso; il fuoco lo scaccia ----
+// ---- il mostro IA: chi resta fermo allo scoperto con la torcia viene preso; il fuoco lo scaccia ----
 {
   const g = G.crea({ n: 1, opzioni: { difficolta: 'difficile' }, bot: [null] }); parti(g);
   const u = g.umani[0];
@@ -93,10 +93,10 @@ for (let x = 0; x < M.COLS; x++) assert.ok(M.solida(x, 0, {}) && M.solida(x, M.R
   }
 }
 
-// ---- lo xenomorfo giocatore ----
+// ---- il mostro giocatore ----
 {
   const g = G.crea({ n: 3, opzioni: { mostro: 'giocatore', chi: 2 }, bot: [null, null, null] }); parti(g);
-  assert.strictEqual(g.mostro, 1, 'il 2° posto è lo xenomorfo');
+  assert.strictEqual(g.mostro, 1, 'il 2° posto è il mostro');
   assert.deepStrictEqual(g.umani.map((u) => u.k), [0, 2]);
   assert.strictEqual(g.vistaExtra(0).mostro, 1);
   const s = g.statoTick(1);
@@ -123,7 +123,7 @@ for (const [n, op] of [[1, {}], [4, {}], [3, { mostro: 'giocatore', chi: 1 }], [
     assert.ok(g.risultato.fazioni.length === (g.mostro === null ? 1 : 2));
   }
 }
-console.log('✓ Alien: Isolation 3D');
+console.log('✓ Stazione Abisso 3D');
 
 // ================= MODALITÀ SURVIVAL =================
 {
@@ -140,7 +140,7 @@ console.log('✓ Alien: Isolation 3D');
   for (const t of M.OGGETTI.P) { assert.strictEqual(M.cella(...t), '.', `botola ${t} sul pavimento`); assert.notStrictEqual((M.stanzaDi(M.centro(t)) || {}).id, 'attracco'); }
   for (const t of M.OGGETTI.c) assert.ok(M.verso[`${t[0]},${t[1]}`], 'ogni cassa ha un lato libero');
 
-  // i posti degli xenomorfi
+  // i posti dei mostri
   {
     const g = G.crea({ n: 6, opzioni: { modalita: 'survival', alieni: 2, chiS: 3 }, bot: Array(6).fill(null) });
     assert.strictEqual(g.mostri.length, 2); assert.strictEqual(g.mostri[0], 2);
@@ -150,7 +150,7 @@ console.log('✓ Alien: Isolation 3D');
     const g2 = G.crea({ n: 2, opzioni: { modalita: 'survival', alieni: 3 }, bot: [null, null] });
     assert.strictEqual(g2.mostri.length, 1, 'resta almeno un sopravvissuto');
     const g3 = G.crea({ n: 1, opzioni: { modalita: 'survival', alieni: 2 }, bot: [null] });
-    assert.ok(g3.mostri.length === 0 && g3.alieni.length === 2, 'da soli gli xenomorfi sono del computer');
+    assert.ok(g3.mostri.length === 0 && g3.alieni.length === 2, 'da soli i mostri sono del computer');
   }
 
   // le task: E alla stazione, il minigioco finito nel browser, il tempo minimo, il rumore, la fuga
@@ -180,10 +180,10 @@ console.log('✓ Alien: Isolation 3D');
       vaiA(si); g.interagisci(u); g.input(0, { tf: [si, g.stazioni[si].seme] }); passa(g, 4);
     }
     assert.ok(g.sbloccato, 'task finite: si fugge');
-    assert.ok(g.alieni[0].zona || g.alieni[0].pings, 'gli xenomorfi corrono all\'attracco');
+    assert.ok(g.alieni[0].zona || g.alieni[0].pings, 'i mostri corrono all\'attracco');
   }
 
-  // chi sta fermo è invisibile allo xenomorfo giocatore (se non gli è attaccato); il colpo davanti lo prende lo stesso
+  // chi sta fermo è invisibile al mostro giocatore (se non gli è attaccato); il colpo davanti lo prende lo stesso
   {
     const g = G.crea({ n: 2, opzioni: { modalita: 'survival', chiS: 1 }, bot: [null, null] }); parti(g);
     const A = g.alieni[0], u = g.umani[0];
@@ -206,7 +206,7 @@ console.log('✓ Alien: Isolation 3D');
     assert.ok(!u.vivo, 'un colpo, morto');
   }
 
-  // il lanciafiamme stordisce lo xenomorfo giocatore (fermo per qualche secondo)
+  // il lanciafiamme stordisce il mostro giocatore (fermo per qualche secondo)
   {
     const g = G.crea({ n: 2, opzioni: { modalita: 'survival', chiS: 1 }, bot: [null, null] }); parti(g);
     const A = g.alieni[0], u = g.umani[0];
@@ -237,20 +237,20 @@ console.log('✓ Alien: Isolation 3D');
     assert.ok(!u.botola && Math.hypot(u.x - e.x, u.y - e.y) < 1, 'esce dalla botola gemella');
   }
 
-  // partite tra computer: finiscono tutte (anche con tre xenomorfi)
+  // partite tra computer: finiscono tutte (anche con tre mostri)
   for (const [n, op] of [[1, {}], [4, {}], [6, { alieni: 2 }], [8, { alieni: 3, task: 40, tempoS: 5 }], [3, { chiS: 1 }]]) {
     const g = G.crea({ n, opzioni: { modalita: 'survival', ...op }, bot: Array.from({ length: n }, () => 'medio') });
     let ora = Date.now(), t = 0;
     while (!g.finita && t < 21 * 60 * 20) { ora += 50; t++; g.tick(ora); for (let p = 0; p < n; p++) g.statoTick(p); }
     assert.ok(g.finita && ['umani', 'alieno'].includes(g.vittoria), `survival ${n} ${JSON.stringify(op)} finita`);
   }
-  console.log('✓ Alien: Isolation 3D, survival: posti degli xenomorfi, task e fuga, invisibili da fermi, colpo davanti, fuoco che stordisce, casse e botole');
+  console.log('✓ Stazione Abisso 3D, survival: posti dei mostri, task e fuga, invisibili da fermi, colpo davanti, fuoco che stordisce, casse e botole');
 }
 
 // ---- i bug sistemati (27/10/2026) e le migliorie ----
 {
   const { STAZIONI } = G._test;
-  // B1: il razzo acceso continua a fare rumore e lo xenomorfo lo sente mentre brucia
+  // B1: il razzo acceso continua a fare rumore e il mostro lo sente mentre brucia
   {
     const g = G.crea({ n: 1, opzioni: {}, bot: [null] }); parti(g);
     g.razzi.push({ x: 300, y: 300, t: 18 });
@@ -258,7 +258,7 @@ console.log('✓ Alien: Isolation 3D');
     AI.passo = (gg, A, dt) => { sentiti += gg.rumori.filter((n) => n.tipo === 'razzo').length; return orig(gg, A, dt); };
     passa(g, 5);
     AI.passo = orig;
-    assert.ok(sentiti > 3, `il razzo acceso fa rumore per lo xenomorfo: ${sentiti}`);
+    assert.ok(sentiti > 3, `il razzo acceso fa rumore per il mostro: ${sentiti}`);
   }
   // B2: nella survival, dopo lo sblocco, i compagni del computer vicini a un generatore vanno all'uscita
   for (let gi = 0; gi < M.OGGETTI.G.length; gi++) {
@@ -277,7 +277,7 @@ console.log('✓ Alien: Isolation 3D');
     g.input(0, { c: [0, 0, 0, 0] }); g.input(0, { c: [0, 0, 1, 0] });
     assert.strictEqual(g.premuti(0)[2], 1, 'F conta anche dopo la ricarica');
   }
-  // B4: lo xenomorfo giocatore stordito non apre gli armadietti
+  // B4: il mostro giocatore stordito non apre gli armadietti
   {
     const g = G.crea({ n: 2, opzioni: { modalita: 'survival', chiS: 1 }, bot: [null, null] }); parti(g);
     const A = g.alieni[0], u = g.umani[0], t = M.OGGETTI.L[0], c = davantiA(t), cl = M.centro(t);
@@ -288,7 +288,7 @@ console.log('✓ Alien: Isolation 3D');
     A.stordito = 0; A.colpoT = 0; g.cmd[0].c[1] = 2; g.passo(0.05);
     assert.ok(!u.vivo, 'ripreso, apre l\'armadietto');
   }
-  // B5: nella survival lo xenomorfo del computer esce presto (8 secondi)
+  // B5: nella survival il mostro del computer esce presto (8 secondi)
   {
     const g = G.crea({ n: 1, opzioni: { modalita: 'survival' }, bot: [null] }); parti(g);
     let t = 0; while (g.alieno.inCondotto && t < 30) { g.tempoRound += 0.05; g.passo(0.05); t += 0.05; }
@@ -302,12 +302,12 @@ console.log('✓ Alien: Isolation 3D');
     g.interagisci(a); g.interagisci(b);
     assert.strictEqual(a.gen, 0); assert.strictEqual(b.gen, null, 'il secondo aspetta');
   }
-  // B12: lo xenomorfo giocatore non riceve chi è nascosto (anche nella classica)
+  // B12: il mostro giocatore non riceve chi è nascosto (anche nella classica)
   {
     const g = G.crea({ n: 2, opzioni: { mostro: 'giocatore', chi: 1 }, bot: [null, null] }); parti(g);
     const u = g.umani[0], t = M.OGGETTI.L[0], c = davantiA(t), cl = M.centro(t);
     Object.assign(u, { x: c.x, y: c.y, yaw: Math.atan2(cl.y - c.y, cl.x - c.x) }); g.interagisci(u);
-    assert.ok(!g.statoTick(0).u.some((x) => x[0] === u.k), 'il nascosto non arriva allo xenomorfo');
+    assert.ok(!g.statoTick(0).u.some((x) => x[0] === u.k), 'il nascosto non arriva al mostro');
     assert.ok(g.statoTick(1).u.some((x) => x[0] === u.k), 'a sé stesso sì');
   }
   // le scorte prese ricompaiono dopo un po'
@@ -341,10 +341,10 @@ console.log('✓ Alien: Isolation 3D');
   }
   // la strada più breve (A* col mucchio): uguale a prima da ogni partenza a ogni generatore
   for (const s of M.OGGETTI.S) for (const t of M.OGGETTI.G) { const p = M.strada(s, M.quadretto(davantiA(t)), false); assert.ok(p && p.length > 1); }
-  console.log('✓ Alien: Isolation 3D, bug sistemati: razzo acceso, compagni ai generatori, tasti dopo la ricarica, stordito, uscita presto, generatore a uno, nascosti, scorte, task, dati leggeri');
+  console.log('✓ Stazione Abisso 3D, bug sistemati: razzo acceso, compagni ai generatori, tasti dopo la ricarica, stordito, uscita presto, generatore a uno, nascosti, scorte, task, dati leggeri');
 }
 
-// ================= WORKING JOE, FACEHUGGER, NUOVI SETTORI, TESSERA E FUSIBILE =================
+// ================= ROBOT, RAGNI PARASSITI, NUOVI SETTORI, TESSERA E FUSIBILE =================
 {
   const CR = require('../../giochi3/isolation/creature');
   const tutto = { obiettivi: 'si', androidi: 'pochi', facehugger: 'si' };
@@ -378,7 +378,7 @@ console.log('✓ Alien: Isolation 3D');
     assert.ok(!g.manca(1) && g.generatori[1].chi === 0, 'ora parte');
     assert.ok(g.manca(2) === 'k', 'le Comunicazioni vogliono ancora la tessera');
   }
-  // il Working Joe: ti vede, ti prende per il collo, E per divincolarsi; se no ti strangola
+  // il robot: ti vede, ti prende per il collo, E per divincolarsi; se no ti strangola
   {
     const g = G.crea({ n: 1, opzioni: { androidi: 'pochi' }, bot: [null] }); parti(g); lontano(g);
     const u = g.umani[0], J = g.joe[0]; g.joe.length = 1;
@@ -403,7 +403,7 @@ console.log('✓ Alien: Isolation 3D');
     Object.assign(b, { x: a.x + 30, y: a.y, yaw: Math.PI, carburante: 100, fiamma: 0 }); g.fiamma(b);
     assert.ok(!a.presa && J.stordito > 0 && J.stato === 'giro', 'liberato col fuoco');
   }
-  // le uova: chi passa vicino le sveglia (accucciato si passa); il facehugger salta in faccia; il fuoco lo brucia
+  // le uova: chi passa vicino le sveglia (accucciato si passa); il ragno parassita salta in faccia; il fuoco lo brucia
   {
     const g = G.crea({ n: 1, opzioni: { facehugger: 'si' }, bot: [null] }); parti(g); lontano(g);
     const u = g.umani[0], U = g.uova[0];
@@ -411,13 +411,13 @@ console.log('✓ Alien: Isolation 3D');
     if (M.vede(U, u, g.aperte)) assert.strictEqual(U.stato, 0, 'accucciato non si sveglia');
     Object.assign(u, { x: U.x + 12, y: U.y, accucciato: false }); passa(g, 0.1);
     assert.strictEqual(U.stato, 1, 'si apre'); passa(g, CR.FH.apre + 0.1);
-    assert.ok(U.stato === 2 && g.facehugger.length === 1, 'esce il facehugger');
+    assert.ok(U.stato === 2 && g.facehugger.length === 1, 'esce il ragno parassita');
     const F = g.facehugger[0]; Object.assign(u, { yaw: Math.atan2(F.y - u.y, F.x - u.x), carburante: 100, fiamma: 0 }); g.fiamma(u);
     assert.ok(!g.facehugger.length || g.facehugger[0].stato === 'morto', 'bruciato');
     passa(g, 0.1); assert.ok(!g.facehugger.includes(F), 'tolto');
     // un altro: ti salta in faccia
     g.uova[1].stato = 1; g.uova[1].t = 0; Object.assign(u, { x: g.uova[1].x + 10, y: g.uova[1].y }); passa(g, CR.FH.apre + 1.5);
-    assert.ok(!u.vivo, 'preso dal facehugger');
+    assert.ok(!u.vivo, 'preso dal ragno parassita');
   }
   // tante partite tra computer con tutto acceso: finiscono, e gli obiettivi si prendono
   let presi = 0;
@@ -425,11 +425,11 @@ console.log('✓ Alien: Isolation 3D');
     const g = G.crea({ n, opzioni: { ...tutto, androidi: k ? 'tanti' : 'pochi' }, bot: Array.from({ length: n }, () => 'medio') });
     let ora = Date.now(), t = 0;
     while (!g.finita && t < 31 * 60 * 20) { ora += 50; t++; g.tick(ora); g.statoTick(0); }
-    assert.ok(g.finita && ['umani', 'alieno'].includes(g.vittoria), `partita ${n} con Joe e facehugger finita`);
+    assert.ok(g.finita && ['umani', 'alieno'].includes(g.vittoria), `partita ${n} con Joe e ragni parassiti finita`);
     presi += g.chiavi.k + g.chiavi.z;
   }
   assert.ok(presi > 0, 'i compagni del computer vanno a prendere tessera e fusibile');
   const opz = Object.fromEntries(G.meta.opzioni.map((o) => [o.id, o]));
   for (const id of ['obiettivi', 'androidi', 'facehugger']) assert.deepStrictEqual(opz[id].se, { modalita: ['classica'] });
-  console.log('✓ Alien: Isolation 3D, Working Joe, facehugger, nuovi settori, tessera e fusibile');
+  console.log('✓ Stazione Abisso 3D, robot, ragni parassiti, nuovi settori, tessera e fusibile');
 }

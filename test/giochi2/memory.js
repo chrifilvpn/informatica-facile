@@ -1,4 +1,4 @@
-// Memory: coppie, turni, carte sbagliate che restano scoperte un attimo, partita da soli, memoria dei computer
+// Trova le coppie: coppie, turni, carte sbagliate che restano scoperte un attimo, partita da soli, memoria dei computer
 const assert = require('assert');
 const M = require('../../giochi2/memory');
 const { MENTE } = M._test;
@@ -121,5 +121,5 @@ const { MENTE } = M._test;
   }
   const quota = LIV.map((l) => coppieV[l] / partiteL[l]);
   assert.ok(quota[2] > quota[1] && quota[1] > quota[0], `in gruppo il difficile trova più coppie: ${quota.map((x) => x.toFixed(2)).join('/')}`);
-  console.log(`✓ Memory: coppie, turni, carte sbagliate in pausa, classifica da soli, ${150 + 5 * 200} partite tra computer da 1 a 6 (${righe.join('; ')}; quota di coppie f/m/d ${quota.map((x) => x.toFixed(2)).join('/')}, ${Date.now() - t0} ms)`);
+  console.log(`✓ Trova le coppie: coppie, turni, carte sbagliate in pausa, classifica da soli, ${150 + 5 * 200} partite tra computer da 1 a 6 (${righe.join('; ')}; quota di coppie f/m/d ${quota.map((x) => x.toFixed(2)).join('/')}, ${Date.now() - t0} ms)`);
 }

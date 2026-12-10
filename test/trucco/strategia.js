@@ -32,7 +32,7 @@ const casa8 = (n) => (8 - Number(n[1])) * 8 + 'abcdefgh'.indexOf(n[0]);
   const u = nuova('tris', 2, { variante: 'ultimate' });
   assert.ok(/Riquadro .+, casella .+/.test(chiedi(u, 0)));
 }
-// forza 4: tre in fila in basso → la quarta colonna
+// quattro in fila: tre in fila in basso → la quarta colonna
 {
   const g = nuova('forza4', 2);
   for (const c of [0, 1, 2]) g.celle[5 * 7 + c] = 0;

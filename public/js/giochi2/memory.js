@@ -1,4 +1,4 @@
-// MEMORY: le carte coperte che si girano con una rotazione 3D. Le figure sono emoji, le bandiere sono disegnate in SVG
+// TROVA LE COPPIE: le carte coperte che si girano con una rotazione 3D. Le figure sono emoji, le bandiere sono disegnate in SVG
 // (le emoji delle bandiere non si vedono su tutti i computer). Il server manda solo il numero della figura.
 (() => {
   const { esc, primaVolta, suono, ritardo, trascorso } = window.Nuovi;

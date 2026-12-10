@@ -106,7 +106,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Muoviti e lascia una scia del tuo colore: in 30 secondi vince chi colora più pavimento (rubando anche agli altri).',
-    alias: ['colori', 'splatoon', 'ink', 'tron', 'vernice', 'pittura'],
+    alias: ['colori', 'splatoon', 'ink', 'vernice', 'pittura'],
     opzioni: [{ id: 'round', nome: 'Round', valori: [3, 1, 5], etichette: ['3 round', '1 round', '5 round'], predefinito: 3 }],
     regole: [
       'Ognuno ha un colore. Muoviti con WASD o le frecce (sul telefono col joystick): ogni casella del pavimento su cui passi diventa del tuo colore, anche se era già di un altro.',

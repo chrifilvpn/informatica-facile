@@ -16,7 +16,7 @@
     const gap = g.createLinearGradient(0, TOP, 0, H); gap.addColorStop(0, '#0d0f14'); gap.addColorStop(1, '#040406');
     g.fillStyle = gap; g.fillRect(BORDO_SX, TOP, BORDO_DX - BORDO_SX, H - TOP);
     g.fillStyle = '#1a1c22'; g.fillRect(BORDO_SX, FONDO + 4, BORDO_DX - BORDO_SX, H - FONDO);
-    // le due torri (motivo a righe verde acqua, come nella serie)
+    // le due torri (motivo a righe verde acqua)
     for (const [x0, x1] of [[0, BORDO_SX], [BORDO_DX, W]]) {
       g.fillStyle = '#2a5a5e'; g.fillRect(x0, TOP, x1 - x0, H - TOP);
       g.fillStyle = 'rgba(255,255,255,.06)'; for (let x = x0; x < x1; x += 34) g.fillRect(x, TOP + 22, 16, H - TOP);

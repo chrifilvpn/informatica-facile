@@ -345,7 +345,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [1, 2, 3, 4],
     descrizione: 'Una fila di biglie colorate rotola verso il buco: spara biglie con la rana di pietra e fai scoppiare tre o più dello stesso colore. Reazioni a catena! Da soli o in sfida: vince chi distrugge la catena per primo.',
-    alias: ['catena di biglie', 'biglie colorate', 'zuma', 'rana', 'sfere', 'catena biglie', 'spara biglie'],
+    alias: ['catena di biglie', 'biglie colorate', 'rana', 'sfere', 'catena biglie', 'spara biglie'],
     opzioni: [
       { id: 'difficolta', nome: 'Difficoltà', valori: ['facile', 'medio', 'difficile'], etichette: ['Facile (4 colori)', 'Media (5 colori)', 'Difficile (6 colori)'], predefinito: 'medio' },
       { id: 'percorso', nome: 'Percorso', valori: PERCORSI, etichette: ['Spirale', 'Serpente', 'A caso'], predefinito: 'spirale' },

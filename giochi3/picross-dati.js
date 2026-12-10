@@ -1,4 +1,4 @@
-// PICROSS A COLORI: i disegni, fatti a mano a quadretti. '.' = casella vuota, ogni lettera è un colore della sua
+// NONOGRAM A COLORI: i disegni, fatti a mano a quadretti. '.' = casella vuota, ogni lettera è un colore della sua
 // tavolozza. Dove la logica delle file da sola non basterebbe, il gioco scopre all'inizio qualche casella (sempre le
 // stesse, calcolate con il risolutore di picross-logica.js): così ogni disegno si risolve senza tirare a indovinare.
 module.exports = [

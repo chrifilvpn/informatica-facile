@@ -1,4 +1,4 @@
-// DRAGHI E SEGRETE, le ambientazioni horror (Sevastopol, PATHOS-II, Mount Massive): catalogo a tema (solo umani,
+// DRAGHI E SEGRETE, le ambientazioni horror (Abisso, Fondale, Valfredda): catalogo a tema (solo umani,
 // classi e passati a tema), mappa a settori tutta raggiungibile, le tre campagne a turni giocate fino al finale col
 // master di riserva, la modalità in tempo reale (creatura, armadietti, rilevatore, obiettivi), le due IA della creatura
 // (direttrice e abitudini) e !revive che riporta in vita a turni, in combattimento e in tempo reale.
@@ -73,7 +73,7 @@ function nuova(amb, opz = {}) {
     assert.ok(g.finita && g.incubo.fatti.length === g.cp.obiettivi.length, `${amb}: la campagna arriva al finale (${g.incubo.fatti.length}/${g.cp.obiettivi.length})`);
     assert.ok(g.incubo.mente && typeof g.incubo.mente.tensione === 'number', `${amb}: la direttrice lavora anche a turni`);
     JSON.stringify(g.vista(0));
-    if (amb === 'pathos') assert.strictEqual(scelte, 3, 'SOMA: tre scelte morali');
+    if (amb === 'pathos') assert.strictEqual(scelte, 3, 'Fondale: tre scelte morali');
     finali.push(`${amb} ${g.incubo.mosse} mosse, ${revive} !revive${scelte ? `, ${scelte} scelte` : ''}`);
   }
 

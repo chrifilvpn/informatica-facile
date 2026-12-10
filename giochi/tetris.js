@@ -1,4 +1,4 @@
-// TETRIS BATTLE in tempo reale: ognuno ha il suo tabellone 10×20, stessi pezzi nello stesso ordine per tutti.
+// PIOGGIA DI BLOCCHI in tempo reale: ognuno ha il suo tabellone 10×20, stessi pezzi nello stesso ordine per tutti.
 // Niente righe spazzatura: vince chi resiste di più. Hold, pezzo fantasma, velocità che cresce. Da soli: maratona a punti.
 const W = 10, H = 20;
 const FORME = {
@@ -257,7 +257,7 @@ function pezzoComodo(b) {
 module.exports = {
   meta: {
     id: 'tetris',
-    nome: 'Tetris Battle',
+    nome: 'Pioggia di blocchi',
     tipo: 'tabellone',
     tempoReale: true,
     pausaBoss: true,
@@ -269,7 +269,7 @@ module.exports = {
       'Tutti ricevono gli stessi pezzi nello stesso ordine (a gruppi di 7, ognuno una volta sola per gruppo). Non ci sono righe spazzatura: ognuno pensa al suo tabellone.',
       'Comandi: ← → per spostare, ↓ per scendere più veloce, ↑ o X per ruotare in senso orario, Z per ruotare al contrario, Spazio per far cadere subito il pezzo, C o Shift per il Hold (metti da parte il pezzo e prendi quello tenuto; una volta per pezzo). Sul telefono ci sono i pulsanti sotto il tabellone.',
       'Il pezzo fantasma (in trasparenza) mostra dove cadrà il pezzo. Quando tocca giù hai mezzo secondo per sistemarlo prima che si blocchi.',
-      'Punti: 100, 300, 500 o 800 per 1, 2, 3 o 4 righe insieme (4 righe = Tetris), moltiplicati per il livello; +1 per ogni riga scesa con ↓ e +2 con la caduta istantanea. Ogni 10 righe si sale di livello e i pezzi cadono più veloci.',
+      'Punti: 100, 300, 500 o 800 per 1, 2, 3 o 4 righe insieme (4 righe = colpo pieno), moltiplicati per il livello; +1 per ogni riga scesa con ↓ e +2 con la caduta istantanea. Ogni 10 righe si sale di livello e i pezzi cadono più veloci.',
       'Si perde quando un nuovo pezzo non entra più. In più giocatori vince l\'ultimo che resiste; da soli è una maratona: fai più punti che puoi.',
       'La partita parte dopo 3 secondi. È in tempo reale: se qualcuno apre le dispense (Esc) si ferma per tutti.',
       'Il computer facile è lento e sbaglia spesso, il medio è ordinato, il difficile è veloce e lascia pochissimi buchi.',

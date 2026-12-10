@@ -3,7 +3,7 @@
 // ROSSA che vedono tutti; e ogni tanto dove si trova ogni nascosto compare una nuvola AZZURRA che vede il Cercatore.
 // Chi viene toccato dal Cercatore è preso e da quel momento guarda la partita con la casa tutta illuminata.
 // Se qualcuno resiste fino alla fine, i nascosti vincono.
-// Bilanciamento preso da giochi simili: in Among Us (Hide n Seek) i nascosti "pingano" ogni pochi secondi solo nella
+// Bilanciamento preso da giochi simili: nei nascondini online i nascosti "pingano" ogni pochi secondi solo nella
 // fase finale, quando il cercatore diventa più veloce; qui le nuvole azzurre arrivano ogni 15 s e negli ultimi 30 s
 // ogni 6 s (con il Cercatore più veloce del 15%).
 const { Arena, casuale } = require('./arena');

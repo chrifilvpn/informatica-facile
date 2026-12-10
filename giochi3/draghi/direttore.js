@@ -1,4 +1,4 @@
-// DRAGHI E SEGRETE: le due intelligenze della creatura, come in Alien: Isolation.
+// DRAGHI E SEGRETE: le due intelligenze della creatura, come in Stazione Abisso.
 // - la DIRETTRICE (non muove la creatura): misura la tensione (quanto è vicina la creatura, se vi insegue, se vi vede)
 //   e quanto tempo passa senza incontri. Quando la tensione è troppo alta tira il guinzaglio (la creatura torna nei
 //   condotti e vi lascia respirare); quando è tutto troppo calmo le dà un INDIZIO: la zona dove siete, sbagliata di

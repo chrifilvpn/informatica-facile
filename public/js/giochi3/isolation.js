@@ -1,8 +1,8 @@
-// ALIEN: ISOLATION 3D — il gioco nel browser: comandi (mouse bloccato per guardare, tasti, dito), movimento previsto
+// STAZIONE ABISSO 3D — il gioco nel browser: comandi (mouse bloccato per guardare, tasti, dito), movimento previsto
 // (il proprio personaggio si muove subito), la scena 3D (public/js/isolation/motore.js, caricato solo quando serve
 // insieme a three.js e alla mappa), lo schermo sopra la scena (rilevatore di movimento, obiettivi, oggetti, scritte,
-// grana della pellicola), la vista dello xenomorfo quando lo fa una persona (pianta dei condotti, rumori sentiti) e i
-// suoni fatti a codice (ronzio della stazione, porte, passi e urla dello xenomorfo, bip del rilevatore, battito).
+// grana della pellicola), la vista del mostro quando lo fa una persona (pianta dei condotti, rumori sentiti) e i
+// suoni fatti a codice (ronzio della stazione, porte, passi e urla del mostro, bip del rilevatore, battito).
 (() => {
   const { esc } = window.Nuovi;
   const touch = () => window.Arena.touch();
@@ -36,7 +36,7 @@
   const salvaImp = () => { try { localStorage.setItem('isolation-impostazioni', JSON.stringify(imp)); } catch (_) { /* niente */ } };
   window.__isolationImp = imp; // per le prove automatiche
   // porte, generatori, scorte e task arrivano solo quando cambiano: qui gli ultimi valori
-  const SERVE = { 1: 'z', 2: 'k' }, NOMI_CHIAVI = { k: 'la tessera della Sicurezza', z: 'il fusibile dei laboratori Lorenz' };
+  const SERVE = { 1: 'z', 2: 'k' }, NOMI_CHIAVI = { k: 'la tessera della Sicurezza', z: 'il fusibile dei laboratori Ferri' };
   let presaColpi = 0, morteCausa = 0;
   const lenti = {};
   function completa(st) {
@@ -157,7 +157,7 @@
   }
   document.addEventListener('pointermove', (e) => {
     if (tel.joy === e.pointerId) {
-      // il joystick spinto fino al bordo: si corre (lo xenomorfo scatta)
+      // il joystick spinto fino al bordo: si corre (il mostro scatta)
       const j = document.querySelector('.is-joy'); if (!j) return;
       const r = j.getBoundingClientRect(), d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
       const corre = d > 43;
@@ -264,7 +264,7 @@
   const mostriDi = (p) => (p && p.extra ? p.extra.mostri || (p.extra.mostro !== null && p.extra.mostro !== undefined ? [p.extra.mostro] : []) : []);
   const sonoMostro = (ctx) => mostriDi(ctx.partita).includes(ctx.mio);
   const survival = (ctx) => !!(ctx && ctx.partita && ctx.partita.extra && ctx.partita.extra.survival);
-  // il mio xenomorfo nello stato del server (al: [x, y, yaw, anim, condotto, vel, stato, posto])
+  // il mio mostro nello stato del server (al: [x, y, yaw, anim, condotto, vel, stato, posto])
   const mioA = (s, ctx) => (s && s.al ? s.al.find((a) => a[7] === ctx.mio) : null);
   const mioUmano = (s, ctx) => s && s.u && s.u.find((u) => u[0] === ctx.mio);
   function stanzaSpettatore() {
@@ -275,7 +275,7 @@
   }
   const angolo = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
   const lerpA = (a, b, u) => a + angolo(b - a) * u;
-  // lo stato interpolato tra i due aggiornamenti (persone e xenomorfo)
+  // lo stato interpolato tra i due aggiornamenti (persone e mostro)
   function interpola(s, pr, u) {
     const umani = s.u.map((q) => {
       const a = pr && pr.u ? pr.u.find((x) => x[0] === q[0]) : null;
@@ -289,7 +289,7 @@
       const salto = Math.hypot(A[0] - B[0], A[1] - B[1]) > 80;
       return { i, x: salto ? A[0] : B[0] + (A[0] - B[0]) * u, y: salto ? A[1] : B[1] + (A[1] - B[1]) * u, yaw: salto ? A[2] : lerpA(B[2], A[2], u), anim: A[3], inCondotto: !!A[4], vel: A[5], stato: A[6], posto: A[7] };
     });
-    // i Working Joe e i facehugger: come lo xenomorfo (posizione a metà tra i due aggiornamenti)
+    // i robot e i ragni parassiti: come il mostro (posizione a metà tra i due aggiornamenti)
     const mezzo = (lista, prima, salto) => (lista || []).map((q, i) => {
       const a = prima && prima[i] ? prima[i] : q, lontano = Math.hypot(q[0] - a[0], q[1] - a[1]) > salto;
       return { x: lontano ? q[0] : a[0] + (q[0] - a[0]) * u, y: lontano ? q[1] : a[1] + (q[1] - a[1]) * u, yaw: lontano ? q[2] : lerpA(a[2], q[2], u), anim: q[3], stato: q[3], vel: q[4] };
@@ -395,7 +395,7 @@
         const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 500; bp.Q.value = 0.6;
         const gn = ac.createGain(); gn.gain.value = 0.25;
         o1.connect(lp); o2.connect(lp); lp.connect(g); n.connect(bp).connect(gn).connect(g);
-        // la tensione: un accordo basso e stridente che sale quando lo xenomorfo è vicino
+        // la tensione: un accordo basso e stridente che sale quando il mostro è vicino
         const t1 = ac.createOscillator(), t2 = ac.createOscillator(); t1.type = 'triangle'; t2.type = 'triangle'; t1.frequency.value = 73.4; t2.frequency.value = 77.8;
         const gt = ac.createGain(); gt.gain.value = 0; t1.connect(gt); t2.connect(gt); gt.connect(master);
         [o1, o2, n, t1, t2].forEach((x) => x.start());
@@ -425,9 +425,9 @@
       carica();
       g.fillStyle = '#030405'; g.fillRect(0, 0, W, H);
       g.fillStyle = '#9fe6a0'; g.font = '600 26px "Courier New", monospace'; g.textAlign = 'center';
-      g.fillText(errore ? 'Impossibile avviare il 3D' : 'Caricamento della stazione Sevastopol…', W / 2, H / 2 - 10);
+      g.fillText(errore ? 'Impossibile avviare il 3D' : 'Caricamento della stazione Abisso…', W / 2, H / 2 - 10);
       g.font = '16px "Courier New", monospace'; g.fillStyle = '#6fa070';
-      g.fillText(errore ? String(errore.message || errore) : 'SEEGSON · APOLLO · collegamento in corso', W / 2, H / 2 + 24);
+      g.fillText(errore ? String(errore.message || errore) : 'SEEGSON · CUSTODE · collegamento in corso', W / 2, H / 2 + 24);
       return;
     }
     nuovaPartita(ctx);
@@ -469,7 +469,7 @@
       const s3 = mu.f & 128 ? 0.012 : 0; scossa = Math.max(0, scossa - dt);
       cam = { x, y, h: h + (Math.random() - 0.5) * (s3 + scossa * 0.04), yaw: yaw + (Math.random() - 0.5) * scossa * 0.02, pitch: io.pitch, rollio: Math.sin(bob.fase * 0.5) * 0.006 * bob.amp, torcia: !!(mu.f & 32) && !nascosto, batteria: st.me ? st.me[0] : 100, modo: 'umano', fiamma: !!(mu.f & 128) };
     } else if (morto && ora - morteT < 3200) {
-      // la morte: lo xenomorfo ti è addosso
+      // la morte: il mostro ti è addosso
       // il balzo ti butta giù (0-0.3 s), poi ti tiene fermo, il morso della seconda mascella arriva a 0.87 s
       const tm = (ora - morteT) / 1000, urto = Math.max(0, 1 - tm / 0.35), morso = tm > 0.85 && tm < 1.25 ? 1 - (tm - 0.85) / 0.4 : 0;
       const sc = urto * 0.08 + morso * 0.12 + (tm < 0.85 ? 0.006 : 0), ri = () => (Math.random() - 0.5) * sc;
@@ -488,7 +488,7 @@
         cam = { x: A0.x - Math.cos(A0.yaw) * 30, y: A0.y - Math.sin(A0.yaw) * 30, h: 2.4, yaw: A0.yaw, pitch: -0.2, torcia: false, modo: 'umano' };
       }
     }
-    // ---------- suoni dello xenomorfo e degli eventi ----------
+    // ---------- suoni del mostro e degli eventi ----------
     const altri = I.alieni.filter((a) => a !== IA);
     const AV = altri.length ? altri.reduce((a, b) => (Math.hypot(a.x - cam.x, a.y - cam.y) <= Math.hypot(b.x - cam.x, b.y - cam.y) ? a : b)) : null;
     const dA = AV ? Math.hypot(AV.x - cam.x, AV.y - cam.y) : Infinity;
@@ -498,7 +498,7 @@
       passiT -= dt * (AV.vel > 40 ? 3 : 1.6);
       if (passiT <= 0) { passiT = 1; audio.suona('passo', volDi(AV.x, AV.y, 220) * (AV.vel > 40 ? 1 : 0.6), panDi(AV.x, AV.y)); if (dA < 60) scossa = Math.max(scossa, 0.3); }
     }
-    // la tensione (musica e battito): vicinanza dello xenomorfo visibile
+    // la tensione (musica e battito): vicinanza del mostro visibile
     const altriPericoli = mostro ? 0 : Math.max(0, ...I.joe.filter((J) => J.anim !== 'brucia').map((J) => Math.max(0, 1 - Math.hypot(J.x - cam.x, J.y - cam.y) / 90) * 0.7), ...I.fh.map((F) => Math.max(0, 1 - Math.hypot(F.x - cam.x, F.y - cam.y) / 120)));
     const tensione = Math.max(altriPericoli, mostro || !AV ? 0 : AV.inCondotto ? Math.max(0, 1 - dA / 120) * 0.4 : Math.max(0, 1 - dA / 200) * (AV.stato === 'caccia' ? 1.3 : 0.8));
     audio.ambiente(attiva() && ctx.partita.stato.fase === 'gioco', tensione);
@@ -537,7 +537,7 @@
       if (tensione > 0.3) {
         const k = Math.min(1, tensione) * (0.55 + 0.45 * Math.sin(ora / 110));
         g.save(); g.strokeStyle = `rgba(255,40,30,${k})`; g.lineWidth = 18; g.strokeRect(9, 9, W - 18, H - 18); g.restore();
-        testo(g, '⚠ LO XENOMORFO È VICINO · E per lasciare la task', W / 2, Math.min(H - 8, H / 2 + 260), { size: 20, al: 'center', col: '#ff7060', peso: 700 });
+        testo(g, '⚠ IL MOSTRO È VICINO · E per lasciare la task', W / 2, Math.min(H - 8, H / 2 + 260), { size: 20, al: 'center', col: '#ff7060', peso: 700 });
       }
     }
     // i messaggi in basso (eventi)
@@ -569,10 +569,10 @@
   function disegnaAiuto(g, W, H, mostro, surv) {
     const righe = touch() ? (mostro
       ? ['joystick · muoverti (fino al bordo: scatto)', 'dito sulla scena · guardare', '⚔ · attacca davanti a te', 'USA · grate dei condotti, armadietti e casse', surv ? 'chi sta fermo non lo vedi: colpisci dove senti i rumori' : 'i rumori sono segni sullo schermo e nuvolette sulla minimappa']
-      : ['joystick · muoverti (fino al bordo: correre, fa rumore)', 'dito sulla scena · guardare', '🔥 · lanciafiamme', 'USA · armadietti, casse, botole, ' + (surv ? 'task' : 'generatori'), '▼ · accucciarti   📡 · rilevatore', '🔦 · torcia   🎆 · razzo (attira lo xenomorfo)', '😮 · trattieni il respiro (nascosto)', 'da morto: tocca lo schermo per cambiare chi guardi', '⛶ · torna alla pagina (chat, Esci)'])
+      : ['joystick · muoverti (fino al bordo: correre, fa rumore)', 'dito sulla scena · guardare', '🔥 · lanciafiamme', 'USA · armadietti, casse, botole, ' + (surv ? 'task' : 'generatori'), '▼ · accucciarti   📡 · rilevatore', '🔦 · torcia   🎆 · razzo (attira il mostro)', '😮 · trattieni il respiro (nascosto)', 'da morto: tocca lo schermo per cambiare chi guardi', '⛶ · torna alla pagina (chat, Esci)'])
       : mostro
       ? ['WASD · muoverti', 'mouse · guardare', 'Maiusc · scatto (consuma il fiato)', 'clic · attacca davanti a te', 'E · entra o scendi dalle grate dei condotti', 'E · apri armadietti e casse', surv ? 'chi sta fermo non lo vedi: colpisci dove senti i rumori' : 'i rumori sono segni sullo schermo e nuvolette sulla minimappa']
-      : ['WASD · muoverti', 'mouse · guardare', 'Maiusc · correre (fa rumore)', 'C · accucciarti (passi sotto scrivanie e letti)', 'Q o tasto destro · rilevatore di movimento', 'F · torcia', 'E · usa: armadietti, casse, botole, ' + (surv ? 'task' : 'generatori'), 'clic · lanciafiamme', 'G · lancia un razzo (attira lo xenomorfo)', 'spazio · trattieni il respiro (nascosto)', 'Tab · da morto cambi chi guardi o la mappa', 'preso da un Working Joe: E più volte per liberarti'];
+      : ['WASD · muoverti', 'mouse · guardare', 'Maiusc · correre (fa rumore)', 'C · accucciarti (passi sotto scrivanie e letti)', 'Q o tasto destro · rilevatore di movimento', 'F · torcia', 'E · usa: armadietti, casse, botole, ' + (surv ? 'task' : 'generatori'), 'clic · lanciafiamme', 'G · lancia un razzo (attira il mostro)', 'spazio · trattieni il respiro (nascosto)', 'Tab · da morto cambi chi guardi o la mappa', 'preso da un robot: E più volte per liberarti'];
     const w = 560, h = 70 + righe.length * 26, x = W / 2 - w / 2, y = H / 2 - h / 2;
     g.save(); g.fillStyle = 'rgba(6,12,8,.9)'; g.strokeStyle = '#6fae6a'; g.lineWidth = 2; g.beginPath(); g.roundRect(x, y, w, h, 14); g.fill(); g.stroke();
     testo(g, touch() ? 'COMANDI · ? per chiudere' : 'COMANDI · H per chiudere', W / 2, y + 36, { size: 18, al: 'center', col: '#b8f0b0' });
@@ -599,12 +599,12 @@
       const rg = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.9); rg.addColorStop(0, 'rgba(120,0,0,0)'); rg.addColorStop(1, `rgba(120,0,0,${Math.min(0.55, k)})`);
       g.fillStyle = rg; g.fillRect(0, 0, W, H);
     }
-    // preso per il collo da un Working Joe: la vista si stringe, premi E
+    // preso per il collo da un robot: la vista si stringe, premi E
     if (mu && (mu.f & 8192)) {
       const k = 0.55 + 0.25 * Math.sin(ora / 90);
       const rg = g.createRadialGradient(W / 2, H / 2, H * 0.12, W / 2, H / 2, H * 0.7); rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, `rgba(20,0,0,${k + 0.3})`);
       g.fillStyle = rg; g.fillRect(0, 0, W, H);
-      testo(g, 'UN WORKING JOE TI STRINGE IL COLLO', W / 2, H * 0.24, { size: 28, al: 'center', col: '#ff8060', peso: 700 });
+      testo(g, 'UN ROBOT TI STRINGE IL COLLO', W / 2, H * 0.24, { size: 28, al: 'center', col: '#ff8060', peso: 700 });
       testo(g, 'premi E più volte per divincolarti · clic per bruciarlo', W / 2, H * 0.24 + 32, { size: 18, al: 'center', col: '#ffe0d0' });
       g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(W / 2 - 150, H * 0.24 + 54, 300, 16); g.fillStyle = '#f0c040'; g.fillRect(W / 2 - 148, H * 0.24 + 56, 296 * Math.min(1, presaColpi / 6), 12);
     } else presaColpi = 0;
@@ -624,8 +624,8 @@
           freccia(g, 46, 70, best, cam, `task pronta a ${(bd / 10).toFixed(0)} m (luce gialla)`);
         } else testo(g, 'nessuna task pronta: aspetta che i terminali si riavviino', 40, 76, { size: 15, col: '#a8b8a8' });
       }
-      // fermo = invisibile agli xenomorfi
-      if (mu && (mu.f & 1) && !(mu.f & 2) && fermoDa > 0.5) testo(g, '◉ FERMO: GLI XENOMORFI NON TI VEDONO', 28, 104, { size: 15, col: '#9fd0ff' });
+      // fermo = invisibile ai mostri
+      if (mu && (mu.f & 1) && !(mu.f & 2) && fermoDa > 0.5) testo(g, '◉ FERMO: I MOSTRI NON TI VEDONO', 28, 104, { size: 15, col: '#9fd0ff' });
     } else {
       const acc = st.g.filter((x) => x >= 100).length;
       testo(g, st.sb ? '▶ RAGGIUNGI IL TORRENS (ATTRACCO, IN FONDO A EST)' : `▶ RIACCENDI I GENERATORI  ${acc}/3`, 28, 40, { size: 18 });
@@ -647,7 +647,7 @@
     // la fuga: la freccia verso l'attracco
     if (st.sb && mu && (mu.f & 1) && !(mu.f & 2) && !(mu.f & 64)) {
       const e = M.centro(M.OGGETTI.E[0]), d = Math.hypot(e.x - cam.x, e.y - cam.y);
-      freccia(g, 46, 70, e, cam, `attracco del Torrens a ${(d / 10).toFixed(0)} m`);
+      freccia(g, 46, 70, e, cam, `attracco del Speranza a ${(d / 10).toFixed(0)} m`);
     }
     const stanza = M.stanzaDi(cam);
     const nome = stanza ? stanza.nome : 'Corridoio di servizio';
@@ -664,7 +664,7 @@
         if (tm > 1.3) { g.fillStyle = `rgba(0,0,0,${Math.min(1, (tm - 1.3) * 0.7)})`; g.fillRect(0, 0, W, H); }
         if (tm < 1.3) return; // prima il morso, poi la scritta
       }
-      testo(g, morto ? ['SEI MORTO', 'STRANGOLATO DA UN WORKING JOE', 'PRESO DA UN FACEHUGGER'][morteCausa] || 'SEI MORTO' : 'SEI SALVO: SEI SUL TORRENS', W / 2, H / 2 - 60, { size: 40, al: 'center', col: morto ? '#ff6a5a' : '#9fffa0', peso: 700 });
+      testo(g, morto ? ['SEI MORTO', 'STRANGOLATO DA UN ROBOT', 'PRESO DA UN RAGNI PARASSITI'][morteCausa] || 'SEI MORTO' : 'SEI SALVO: SEI SUL TORRENS', W / 2, H / 2 - 60, { size: 40, al: 'center', col: morto ? '#ff6a5a' : '#9fffa0', peso: 700 });
       testo(g, vistaDi ? `Stai guardando ${ctx.nome(vistaDi.k)} · clic o Tab per cambiare` : 'Mappa della stazione · clic o Tab per cambiare', W / 2, H - 40, { size: 16, al: 'center' });
       return;
     }
@@ -766,8 +766,8 @@
     if (ora - bipT >= 1000) { bipT = ora; audio.suona('bip', 1, 0, 900); if (vicino < Infinity) setTimeout(() => audio.suona('ping', 1, 0, 1800 - Math.min(1200, vicino * 4)), 160); }
   }
 
-  // ---------- lo schermo dello xenomorfo ----------
-  // la minimappa intorno a sé (sempre visibile, in alto a destra): muri, porte, grate, gli altri xenomorfi e i rumori
+  // ---------- lo schermo del mostro ----------
+  // la minimappa intorno a sé (sempre visibile, in alto a destra): muri, porte, grate, gli altri mostri e i rumori
   // sentiti come nuvolette di gas rosso che svaniscono. Ruota con la visuale (davanti è in alto)
   function minimappa(g, W, H, st, I, cam) {
     const R = vistaTel ? 96 : 120, cx = W - R - 26, cy = R + (vistaTel ? 70 : 84), RAGGIO = 230, k = R / RAGGIO; // sul telefono un po' più piccola (sotto ci sono i pulsanti)
@@ -791,7 +791,7 @@
       gr.addColorStop(0, `rgba(${col},${0.85 * v})`); gr.addColorStop(0.6, `rgba(${col},${0.4 * v})`); gr.addColorStop(1, `rgba(${col},0)`);
       g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
     }
-    // gli altri xenomorfi (compagni di caccia)
+    // gli altri mostri (compagni di caccia)
     for (const A of I.alieni) if (A !== I.mio) { g.fillStyle = A.inCondotto ? '#6070a0' : '#b0c0ff'; g.beginPath(); g.arc(A.x, A.y, 5 / k, 0, Math.PI * 2); g.fill(); }
     g.restore();
     // io al centro, rivolto in alto
@@ -800,7 +800,7 @@
   }
   function hudAlieno(g, W, H, st, I, ctx, modo, cam) {
     const surv = survival(ctx);
-    // la vista dello xenomorfo: un velo freddo e i bordi deformati
+    // la vista del mostro: un velo freddo e i bordi deformati
     if (modo !== 'condotto') {
       g.fillStyle = 'rgba(40,60,120,.12)'; g.fillRect(0, 0, W, H);
       // classica: i rumori sentiti anche come segni sullo schermo (nella survival solo sulla minimappa)
@@ -825,7 +825,7 @@
       minimappa(g, W, H, st, I, cam);
     }
     const vivi = I.umani.filter((u) => (u.f & 1) && !(u.f & 64)).length;
-    const titolo = surv ? `▶ SEI ${I.alieni.length > 1 ? 'UNO XENOMORFO' : 'LO XENOMORFO'} · TASK DEI SOPRAVVISSUTI ${st.ts ? `${st.ts[0]}/${st.ts[1]}` : ''}` : `▶ SEI LO XENOMORFO · PREDE RIMASTE: ${vivi}`;
+    const titolo = surv ? `▶ SEI ${I.alieni.length > 1 ? 'UN MOSTRO' : 'IL MOSTRO'} · TASK DEI SOPRAVVISSUTI ${st.ts ? `${st.ts[0]}/${st.ts[1]}` : ''}` : `▶ SEI IL MOSTRO · PREDE RIMASTE: ${vivi}`;
     testo(g, titolo, 28, 40, { size: 18, col: '#d0d8f0' });
     if (surv && modo !== 'condotto') testo(g, 'Chi sta fermo non lo vedi: colpisci dove senti i rumori', 28, 64, { size: 14, col: '#9aa6c8' });
     const m = Math.floor(st.tr / 60), sec = String(st.tr % 60).padStart(2, '0');
@@ -869,7 +869,7 @@
     testo(g, vicino ? 'E · scendi da questa grata' : 'avvicinati a una grata (quadrati azzurri) per scendere', W / 2, H - 20, { size: 16, al: 'center', col: vicino ? '#ffffff' : '#8090b0' });
   }
 
-  // da morti o salvi: la pianta della stazione con i sopravvissuti (verdi), gli xenomorfi (rossi), generatori e uscita
+  // da morti o salvi: la pianta della stazione con i sopravvissuti (verdi), i mostri (rossi), generatori e uscita
   function disegnaMappa(g, W, H, st, I) {
     g.fillStyle = '#05070c'; g.fillRect(0, 0, W, H);
     const k = Math.min((W - 80) / (M.COLS * M.T), (H - 140) / (M.RIGHE * M.T)), ox = (W - M.COLS * M.T * k) / 2, oy = 90;
@@ -886,7 +886,7 @@
     for (const F of I.fh) punto(F.x, F.y, 3, '#f0e0a0');
     if (st.uo) M.OGGETTI.U.forEach((t, i) => { if (st.uo[i] !== '2') { const c = M.centro(t); punto(c.x, c.y, 3, '#8a7a50'); } });
     if (st.ob) [['k', 0, '#4aa0ff'], ['z', 1, '#60ff80']].forEach(([c, i, col]) => { if (!st.ob[i]) { const o = M.centro(M.OGGETTI[c][0]); punto(o.x, o.y, 5, col); } });
-    testo(g, 'LA STAZIONE · verdi i sopravvissuti, rossi gli xenomorfi, arancioni i Working Joe', W / 2, 64, { size: 16, al: 'center', col: '#c0d0f0' });
+    testo(g, 'LA STAZIONE · verdi i sopravvissuti, rossi i mostri, arancioni i robot', W / 2, 64, { size: 16, al: 'center', col: '#c0d0f0' });
   }
 
   // ---------- i minigiochi delle task (survival) ----------
@@ -1028,12 +1028,12 @@
       else if (tipo === 'genInizia') { const c = M.centro(M.OGGETTI.G[e[1]]); audio.suona('gen', volDi(c.x, c.y, 300) * 0.6, panDi(c.x, c.y)); }
       else if (tipo === 'sbloccato') audio.suona('allarme', 1);
       else if (tipo === 'morte') { if (e[1] === ctx.mio) { morteCausa = e[3] || 0; audio.suona('morte', 1); scossa = 1; } else { const u = st.u.find((x) => x[0] === e[1]); if (u) audio.suona('urlo', volDi(u[1], u[2], 600) * 0.8, panDi(u[1], u[2])); sottotitolo(`${ctx.nome(e[1])} è stato preso`); } }
-      else if (tipo === 'fugge' && e[1] !== ctx.mio) sottotitolo(`${ctx.nome(e[1])} è salito sul Torrens`);
+      else if (tipo === 'fugge' && e[1] !== ctx.mio) sottotitolo(`${ctx.nome(e[1])} è salito sulla Speranza`);
       else if (tipo === 'fiuto' && mostro && (e[1] === undefined || e[1] === ctx.mio)) sottotitolo('Senti un odore… (segno rosso)');
       else if (tipo === 'colpo') audio.suona('sibilo', volDi(e[1], e[2], 200), panDi(e[1], e[2]));
       else if (tipo === 'task') { const c = M.centro(STAZ[e[1]]); audio.suona('gen', Math.max(0.15, volDi(c.x, c.y, 400)) * 0.6, panDi(c.x, c.y)); if (e[2] === ctx.mio) sottotitolo(`Task completata (${e[3]})`); else if (!mostro) sottotitolo(`${ctx.nome(e[2])} ha completato una task (${e[3]})`); }
-      else if (tipo === 'joe') { const v = volDi(e[3], e[4], 220); if (v > 0.05) { sottotitolo(`Working Joe: «${e[2]}»`); audio.suona('joe', v, panDi(e[3], e[4])); } }
-      else if (tipo === 'presa') { if (e[1] === ctx.mio) { presaColpi = 0; scossa = 0.8; audio.suona('morte', 0.5); } else sottotitolo(`${ctx.nome(e[1])} è preso da un Working Joe!`); }
+      else if (tipo === 'joe') { const v = volDi(e[3], e[4], 220); if (v > 0.05) { sottotitolo(`robot: «${e[2]}»`); audio.suona('joe', v, panDi(e[3], e[4])); } }
+      else if (tipo === 'presa') { if (e[1] === ctx.mio) { presaColpi = 0; scossa = 0.8; audio.suona('morte', 0.5); } else sottotitolo(`${ctx.nome(e[1])} è preso da un robot!`); }
       else if (tipo === 'divincola' && e[1] === ctx.mio) { presaColpi = e[2]; audio.suona('click', 1); scossa = Math.max(scossa, 0.3); }
       else if (tipo === 'libero' && e[1] === ctx.mio) { presaColpi = 0; sottotitolo('Ti sei liberato: scappa!'); }
       else if (tipo === 'joeBrucia') audio.suona('vuoto', 1);
@@ -1080,22 +1080,22 @@
       : sonoMostro(ctx)
         ? 'Clicca sulla scena per bloccare il mouse. WASD muoverti · mouse guardare · Maiusc scatto · clic attacca davanti a te · E scendi o risali dalle grate e apri armadietti e casse. Sulla minimappa in alto a destra vedi i rumori come nuvolette rosse.'
         : 'Clicca sulla scena per bloccare il mouse. WASD muoversi · mouse guardare · Maiusc correre · C accucciarsi · Q (o tasto destro) rilevatore · F torcia · E usa · clic lanciafiamme · G razzo · spazio trattieni il respiro · Tab cambia chi guardi da morto.' + (survival(ctx) ? ' Survival: E su un terminale o un generatore con la luce gialla apre la task; resta fermo per diventare invisibile.' : '')),
-    ruolo: (p, s, ctx) => (sonoMostro(ctx) ? 'sei lo XENOMORFO: prendili tutti' : survival(ctx) ? 'completate le task e scappate sul Torrens' : 'riaccendi i generatori e scappa sul Torrens'),
-    sottotitolo: (p, ctx) => (sonoMostro(ctx) ? 'Sei lo xenomorfo' : 'Sopravvivi'),
+    ruolo: (p, s, ctx) => (sonoMostro(ctx) ? 'sei lo MOSTRO: prendili tutti' : survival(ctx) ? 'completate le task e scappate sulla Speranza' : 'riaccendi i generatori e scappa sulla Speranza'),
+    sottotitolo: (p, ctx) => (sonoMostro(ctx) ? 'Sei il mostro' : 'Sopravvivi'),
     statoGioco: (ctx, s) => {
       if (!s.s) return '';
       if (sonoMostro(ctx)) { const a = mioA(s.s, ctx); return a && a[4] ? 'Nei condotti' : 'A caccia'; }
       const u = mioUmano(s.s, ctx);
       if (!u) return '';
-      if (u[5] & 64) return 'Sei salvo sul Torrens';
+      if (u[5] & 64) return 'Sei salvo sulla Speranza';
       if (!(u[5] & 1)) return 'Sei morto: guardi gli altri';
       if (u[5] & 2) return 'Nascosto';
       if (u[5] & 2048) return 'Nel passaggio di servizio';
       if (s.s.ts && !s.s.sb) return `Task ${s.s.ts[0]}/${s.s.ts[1]}`;
-      return s.s.sb ? 'Corri al Torrens!' : 'Riaccendi i generatori';
+      return s.s.sb ? 'Corri al Speranza!' : 'Riaccendi i generatori';
     },
     hud: () => '',
-    fineRound: (p, s) => (s.s && s.s.u.some((u) => u[5] & 64) ? 'Qualcuno è salito sul Torrens!' : 'Lo xenomorfo ha vinto'),
+    fineRound: (p, s) => (s.s && s.s.u.some((u) => u[5] & 64) ? 'Qualcuno è salito sulla Speranza!' : 'Il mostro ha vinto'),
     dopoTick,
     disegna,
     // il pulsante dello schermo intero

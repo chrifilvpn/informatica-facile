@@ -144,7 +144,7 @@ for (let giro = 0; giro < 15; giro++) {
     assert.ok(!g.azione(p, { tipo: 'gioca', tavolo: gr.map((x) => x.map((c) => c.id)) }).errore);
     assert.ok(g.finita && g.risultato.vincitori.includes(p), 'machiavelli: vince calando tutto');
   }
-  // ---- UNO: carte uguali di tutti i colori (o con un jolly) ----
+  // ---- Ultima carta: carte uguali di tutti i colori (o con un jolly) ----
   {
     const g = crea('uno', 3);
     const p = g.turno;

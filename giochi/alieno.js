@@ -346,7 +346,7 @@ module.exports = {
     tempoReale: true,
     giocatori: [4, 5, 6, 7, 8, 9, 10],
     descrizione: 'Un equipaggio di astronauti e, nascosti tra loro, degli Alieni identici agli altri. Fate i compiti, trovate i corpi, discutete e votate chi espellere nello spazio.',
-    alias: ['alieno', 'alieni', 'chi è l\'alieno', 'among us', 'impostore spaziale', 'astronauti', 'spazio'],
+    alias: ['alieno', 'alieni', 'chi è l\'alieno', 'impostore spaziale', 'astronauti', 'spazio'],
     opzioni: [
       { id: 'alieni', nome: 'Alieni', valori: [1, 2, 3], etichette: ['1 Alieno', '2 Alieni (da 7 giocatori)', '3 Alieni (con 9 o 10)'], predefinito: 1 },
       // la mappa, con l'anteprima di ognuna nella sala d'attesa

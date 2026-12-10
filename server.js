@@ -91,7 +91,7 @@ app.get('/js/navale-regole.js', (_q, r) => r.sendFile(path.join(__dirname, 'gioc
 app.get('/js/putt-buche.js', (_q, r) => r.sendFile(path.join(__dirname, 'giochi', 'putt-buche.js')));
 app.get('/js/strada-mondo.js', (_q, r) => r.sendFile(path.join(__dirname, 'giochi', 'strada-mondo.js')));
 app.get('/js/tigerball-livelli.js', (_q, r) => r.sendFile(path.join(__dirname, 'giochi', 'tigerball-livelli.js')));
-// Alien: Isolation 3D: la mappa (la stessa del server) e three.js (dalla dipendenza npm, niente CDN)
+// Stazione Abisso 3D: la mappa (la stessa del server) e three.js (dalla dipendenza npm, niente CDN)
 app.get('/js/isolation-mappa.js', (_q, r) => r.sendFile(path.join(__dirname, 'giochi3', 'isolation', 'mappa.js')));
 app.get('/js/three.module.min.js', (_q, r) => r.type('application/javascript').sendFile(path.join(__dirname, 'node_modules', 'three', 'build', 'three.module.min.js')));
 // fotocamera magica: MediaPipe (mani e viso) dalla dipendenza npm, niente CDN; i modelli stanno in public/modelli
@@ -107,6 +107,8 @@ const GIOCHI2_JS = ['giochi2', 'giochi3'].map((c) => unisciCartella(c, '.js')).j
 app.get('/js/giochi2.js', (_q, r) => r.type('application/javascript').send(GIOCHI2_JS));
 app.get('/giochi2.css', (_q, r) => r.type('text/css').send(GIOCHI2_CSS));
 app.get('/salute', (_q, r) => r.send('ok'));
+// la pagina della privacy (link nel piè di pagina, nelle chat e nella conferma dei 14 anni)
+app.get('/privacy', (_q, r) => r.sendFile(path.join(__dirname, 'public', 'privacy.html')));
 // la voce narrante del master di Draghi e Segrete (voci neurali di Edge, vedi voce.js)
 const voce = new (require('./voce').Voce)();
 app.get('/voce', voce.rotta(sicurezza.ipDi));
@@ -151,7 +153,7 @@ function sincronizzaLocali(s) {
 function togliLocali(s) { s.posti.forEach((x, i) => { if (x && x.locale) s.posti[i] = null; }); }
 // Giochi di collaborazione (meta.pausaBoss): se qualcuno è sulla pagina delle dispense, la partita si ferma per tutti
 // (non chi si è scollegato o è uscito dal tavolo mentre era sulle dispense: altrimenti si restava fermi per sempre).
-// Una partita può decidere da sé (es. Block Blast: in pausa da soli e in collaborazione, non nella sfida).
+// Una partita può decidere da sé (es. Incastra i blocchi: in pausa da soli e in collaborazione, non nella sfida).
 const pausaBossDi = (s) => (s.partita && s.partita.pausaBoss !== undefined ? s.partita.pausaBoss : GIOCHI[s.gioco].meta.pausaBoss);
 const inEsecuzione = (s) => !!(s.esecuzioneFino && Date.now() < s.esecuzioneFino);
 // Chi resta sulle dispense più di PAUSA_MAX_MS non ferma più gli altri giocatori presenti (se ci sono).
@@ -524,7 +526,7 @@ const AIUTO_COMANDI = {
   '!ricarica': `ti ridà ${FICHE_INIZIALI} fiche, ma solo quando le hai finite (0 fiche). Serve nei giochi con le fiche`,
   '!prof': 'apre la pagina delle dispense a tutti i giocatori del tavolo (dalla chat globale: a tutto il sito)',
   '!restart': 'propone di ricominciare la partita da capo (se qualcosa è andato storto): decide la maggioranza del tavolo',
-  '!fantasia': 'seguito da una domanda (per esempio !fantasia chi ha inventato il computer?): risponde fantasIA, la mini IA del sito, senza limite di domande',
+  '!fantasia': 'seguito da una domanda (per esempio !fantasia chi ha inventato il computer?): risponde fantasIA, la mini IA del sito, senza limite di domande (i messaggi a fantasIA vengono elaborati da Google Gemini, vedi la Privacy)',
   '!revive': 'in Draghi e Segrete riporta in vita i personaggi morti, con tutti i punti ferita e le stesse cose che avevano',
   '!foto': 'accende (o spegne) la Fotocamera magica solo per te: ti vedi in una finestrella da spostare dove vuoi e i gatti reagiscono ai tuoi gesti (!foto prova mostra i numeri dei gesti)',
   '!comandi': 'mostra questo elenco',
@@ -898,7 +900,7 @@ io.on('connection', (socket) => {
     if (TRUCCO.eComando(testo)) return; // il trucco segreto non si vede mai, neanche nella chat globale
     if (provaAdmin(testo)) return;
     if (!chatGlobaleConsentita(ipSocket)) { socket.emit('avvisoPrivato', 'Troppi messaggi da questa rete: aspetta qualche secondo'); return; }
-    // nei giochi che controllano la chat del tavolo (Disegna, Chi è l'Alieno, Nomi in codice…) la chat globale
+    // nei giochi che controllano la chat del tavolo (Disegna, Chi è l'Alieno, Spie e parole…) la chat globale
     // permetterebbe di aggirare le regole (scrivere la parola, dire chi è l'Alieno): chi gioca o guarda lì aspetta
     if (stanza && chatControllata(stanza) && !/^!(prof|comandi)\b/i.test(String(testo || '').trim())) {
       socket.emit('avvisoPrivato', '🔒 Durante questa partita la chat globale è chiusa per chi è al tavolo: usa la chat del tavolo');
@@ -911,7 +913,7 @@ io.on('connection', (socket) => {
     const cmd = grezzo.toLowerCase();
     const spento = comandiBloccati() && !SEMPRE_ATTIVI.includes(cmd.split(' ')[0]);
     if (spento && cmd.startsWith('!')) { socket.emit('avvisoPrivato', avvisoBlocco()); return; }
-    if (cmd === '!comandi') { socket.emit('avvisoPrivato', 'Nella chat globale: !prof manda tutto il sito sulle dispense; !fantasia seguito da una domanda fa rispondere fantasIA, la mini IA del sito (senza limite di domande); il resto dei comandi (!ricarica, !restart) si usa al tavolo'); return; }
+    if (cmd === '!comandi') { socket.emit('avvisoPrivato', 'Nella chat globale: !prof manda tutto il sito sulle dispense; !fantasia seguito da una domanda fa rispondere fantasIA, la mini IA del sito (senza limite di domande; i messaggi a fantasIA vengono elaborati da Google Gemini, vedi la Privacy in fondo alla pagina); il resto dei comandi (!ricarica, !restart) si usa al tavolo'); return; }
     const domanda = domandaDa(grezzo);
     if (domanda !== null) {
       chiediFantasia(domanda,

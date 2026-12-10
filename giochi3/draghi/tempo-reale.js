@@ -1,5 +1,5 @@
 // DRAGHI E SEGRETE: le ambientazioni horror IN TEMPO REALE (opzione "Come si gioca"). Tutta la campagna su una mappa
-// enorme vista dall'alto (stazione.js), come Alien: Isolation in 2D. Il server muove tutto 20 volte al secondo:
+// enorme vista dall'alto (stazione.js), come Stazione Abisso in 2D. Il server muove tutto 20 volte al secondo:
 // - i personaggi: camminare, correre (veloce ma rumoroso), accovacciarsi (lento, silenzioso, si passa sotto scrivanie
 //   e letti), la torcia che consuma le batterie, il rilevatore di movimento (rallenta e fa bip, ma mostra chi si muove,
 //   anche nei condotti), E per interagire (porte chiuse, casse, armadietti, terminali, punti degli obiettivi, ascensori,
@@ -379,7 +379,7 @@ class TempoReale {
       if (n.cd <= 0) { n.cd = 1.6; this.effetto({ tipo: 'sparo', x: n.x, y: n.y, x2: visto.x, y2: visto.y }); this.rumore(n.x, n.y, 12, 0.5, 'nemico'); this.colpisciDistanza(n, visto, tiro); }
       return;
     }
-    // il facehugger salta addosso da qualche metro
+    // il ragno parassita salta addosso da qualche metro
     if (visto && n.ref.tratti.includes('facehugger') && dist(n, visto) < 4 && dist(n, visto) > 1.1 && n.cd <= 0 && !(n.salto > this.t)) { n.salto = this.t + 0.35; n.cd = 2.2; this.rumore(n.x, n.y, 4, 0.3, 'nemico'); }
     const arriva = this.vaiVerso(n, n.meta, n.salto > this.t ? n.vel * 3.4 : n.stato === 'insegue' ? n.vel * 1.15 : n.vel * 0.6);
     if (n.salto > this.t && visto && dist(n, visto) < 1.1) { n.salto = 0; this.colpisci(n, visto); return; }
@@ -691,7 +691,7 @@ class TempoReale {
     if (g.incubo.caccia.attiva && !this.creatura) this.svegliaCreatura();
     this.versione++;
   }
-  // Outlast: con la videocamera accesa si filma da soli chi si vede per la prima volta (e ogni settore nuovo)
+  // Valfredda: con la videocamera accesa si filma da soli chi si vede per la prima volta (e ogni settore nuovo)
   filma() {
     const g = this.g, inc = g.incubo;
     for (const p of this.gioc) {
@@ -823,7 +823,7 @@ Racconta l'esito in 1-3 frasi brevi, in italiano, al presente (i PNG parlano tra
     const g = this.g, pg = g.pg[p.posto], ar = this.areaIn(p), c = this.creatura, v = vicini[0];
     const parla = /\b(parlo|dico|chiedo|rispondo|sussurro|saluto|convinco|minaccio|imploro|chiamo)/.test(n);
     if (parla && v && v.creatura) return { narrazione: `${v.nome} non capisce le parole. Capisce la voce: gira la testa verso di te.`, paura: 1 };
-    if (parla && v && v.androide) return { narrazione: caso(this.cp.id === 'pathos' ? [`${v.nome} gracchia con una voce umana: «Non riesco a vedere… sei tu, mamma?»`, `${v.nome}: «Il WAU ci protegge. Il WAU protegge tutti.»`, `${v.nome} si ferma un istante, gli occhi che lampeggiano: «Non dovreste essere qui.»`] : [`${v.nome}, gentile: «Questa zona è riservata al personale autorizzato.»`, `${v.nome}: «Vi prego di non correre nei corridoi.»`, `${v.nome}, senza espressione: «È irregolare. Siete un pericolo per voi stessi.»`, `${v.nome}: «Sono qui per aiutarvi.» Le mani si alzano comunque.`]) };
+    if (parla && v && v.androide) return { narrazione: caso(this.cp.id === 'pathos' ? [`${v.nome} gracchia con una voce umana: «Non riesco a vedere… sei tu, mamma?»`, `${v.nome}: «Il NUCLEO ci protegge. Il NUCLEO protegge tutti.»`, `${v.nome} si ferma un istante, gli occhi che lampeggiano: «Non dovreste essere qui.»`] : [`${v.nome}, gentile: «Questa zona è riservata al personale autorizzato.»`, `${v.nome}: «Vi prego di non correre nei corridoi.»`, `${v.nome}, senza espressione: «È irregolare. Siete un pericolo per voi stessi.»`, `${v.nome}: «Sono qui per aiutarvi.» Le mani si alzano comunque.`]) };
     if (parla && v) return { narrazione: caso([`${v.nome} non vuole sentire ragioni: ha paura quanto voi, e la paura lo rende cattivo.`, `${v.nome} vi guarda un attimo, poi ringhia qualcosa di incomprensibile.`, `«Andatevene!» grida ${v.nome}. Troppo forte.`]) };
     if (parla) return { narrazione: caso([`La voce di ${pg.nome} rimbalza nel corridoio vuoto. Nessuno risponde… per ora.`, 'Solo l\'eco, e il ronzio delle ventole. Qualcuno, da qualche parte, ha sentito.', 'Silenzio. Poi un rumore metallico, lontano, nei condotti.']) };
     if (/\b(ascolto|ascolta|sento|tendo l'orecchio|origlio)/.test(n)) {

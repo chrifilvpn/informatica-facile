@@ -1,8 +1,8 @@
-// ALIEN: ISOLATION 3D — il motore 3D (three.js): costruisce il settore della Sevastopol dalla mappa (la stessa del
+// STAZIONE ABISSO 3D — il motore 3D (three.js): costruisce il settore della stazione Abisso dalla mappa (la stessa del
 // server), con le luci "cotte" nei vertici (lampade calde nelle stanze, rosse d'emergenza nei corridoi, che cambiano
 // quando si riaccende un generatore), la torcia vera con le ombre, la nebbia, le porte blindate che scorrono, gli
 // armadietti, le scrivanie, i terminali a tubo catodico, le casse, i generatori, le grate dei condotti, gli oggetti da
-// raccogliere, l'attracco del Torrens, gli altri sopravvissuti, lo xenomorfo e (classica) Working Joe, facehugger,
+// raccogliere, l'attracco del Speranza, gli altri sopravvissuti, il mostro e (classica) robot, ragni parassiti,
 // uova, tessera e fusibile (public/js/isolation/creature.js). Il resto (comandi, schermo, suoni) è in
 // public/js/giochi3/isolation.js. Unità: il mondo del server è in decimetri, qui si lavora in metri.
 import * as THREE from '/js/three.module.min.js';
@@ -76,7 +76,7 @@ export async function crea({ M, telefono = false }) {
   scena.add(camera);
   const tex = TX.crea();
 
-  // ---------- l'ambiente riflesso (per la pelle lucida dello xenomorfo) ----------
+  // ---------- l'ambiente riflesso (per la pelle lucida del mostro) ----------
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScena = new THREE.Scene();
   envScena.background = new THREE.Color(0x050506);
@@ -319,7 +319,7 @@ export async function crea({ M, telefono = false }) {
     oggetti.push({ gr, spia });
   };
   M.OGGETTI.b.forEach((t) => fai('b', t)); M.OGGETTI.f.forEach((t) => fai('f', t)); M.OGGETTI.r.forEach((t) => fai('r', t));
-  // l'attracco del Torrens: il portellone rotondo sul muro a est, le strisce gialle a terra
+  // l'attracco del Speranza: il portellone rotondo sul muro a est, le strisce gialle a terra
   const torrens = new THREE.Group();
   {
     const xe = (M.COLS - 1) * T - 0.02, ze = (15.5 + 0.5) * T;
@@ -364,7 +364,7 @@ export async function crea({ M, telefono = false }) {
     return { gr, gambe, braccia, cono, busto, testa, ciuffo, fase: 0 };
   }
 
-  // gli xenomorfi (nella survival possono essere più d'uno: gli altri si caricano quando servono)
+  // i mostri (nella survival possono essere più d'uno: gli altri si caricano quando servono)
   const xeno = await caricaXeno(envMap);
   scena.add(xeno.oggetto);
   const xenos = [xeno];
@@ -374,7 +374,7 @@ export async function crea({ M, telefono = false }) {
     caricaAltro = caricaXeno(envMap).then((x) => { scena.add(x.oggetto); xenos.push(x); }).catch(() => {}).finally(() => { caricaAltro = null; });
   }
   const luceXeno = new THREE.PointLight(0x9fb4ff, 0, 4, 2); scena.add(luceXeno); // un filo di riflesso quando è vicino
-  // gli altri pericoli della classica: i Working Joe e i facehugger (si creano quando servono), le uova, gli obiettivi
+  // gli altri pericoli della classica: i robot e i ragni parassiti (si creano quando servono), le uova, gli obiettivi
   const joes = [], fhs = [];
   const uova = M.OGGETTI.U.map((t) => { const u = CR3.uovo(); const [cx, cz] = centro(t); u.oggetto.position.set(cx, 0, cz); u.oggetto.visible = false; scena.add(u.oggetto); return u; });
   const chiavi = {};
@@ -432,7 +432,7 @@ export async function crea({ M, telefono = false }) {
     });
     // oggetti raccolti
     oggetti.forEach((o, i) => { o.gr.visible = V.raccolti[i] !== '1'; o.spia.visible = Math.sin(tempo * 4 + i) > 0; });
-    // il Torrens
+    // il Speranza
     torrens.userData.luci.forEach((l, k) => l.material.color.setHex(V.sbloccato ? (Math.sin(tempo * 6 - k) > 0 ? 0x40ff60 : 0x103010) : 0xff2010));
     torrens.userData.disco.rotation.x = V.sbloccato ? Math.min(Math.PI / 2, (torrens.userData.ap = (torrens.userData.ap || 0) + dt)) : 0;
     // razzi
@@ -442,7 +442,7 @@ export async function crea({ M, telefono = false }) {
     camera.fov = C.fov || 72; camera.aspect = V.w / V.h; camera.updateProjectionMatrix();
     camera.position.set(C.x * D, C.h, C.y * D);
     camera.rotation.set(C.pitch || 0, -C.yaw - Math.PI / 2, C.rollio || 0);
-    // ---------- gli xenomorfi ----------
+    // ---------- i mostri ----------
     const alieni = V.alieni || [];
     assicura(alieni.length);
     let vicinoX = null, dVicino = Infinity;
@@ -458,7 +458,7 @@ export async function crea({ M, telefono = false }) {
       if (X.oggetto.visible && d < dVicino) { dVicino = d; vicinoX = X; }
     });
     if (vicinoX) { const p = vicinoX.oggetto.position; luceXeno.position.set(p.x, 2.4, p.z); luceXeno.intensity = dVicino < 6 ? 1.2 : 0; } else luceXeno.intensity = 0;
-    // ---------- Working Joe, facehugger, uova, tessera e fusibile ----------
+    // ---------- robot, ragni parassiti, uova, tessera e fusibile ----------
     const J = V.joe || [], F = V.fh || [];
     while (joes.length < J.length) { const o = CR3.joe(); scena.add(o.oggetto); joes.push(o); }
     joes.forEach((o, i) => { const q = J[i]; o.oggetto.visible = !!q; if (!q) return; o.oggetto.position.set(q.x * D, 0, q.y * D); o.oggetto.rotation.y = Math.PI / 2 - q.yaw; o.aggiorna(dt, q.anim, (q.vel || 0) * D); });
@@ -467,7 +467,7 @@ export async function crea({ M, telefono = false }) {
     uova.forEach((u, i) => { u.oggetto.visible = !!V.uova; if (V.uova) u.aggiorna(dt, Number(V.uova[i]) || 0); });
     for (const [i, c] of [[0, 'k'], [1, 'z']]) { chiavi[c].oggetto.visible = !!V.ob; if (V.ob) chiavi[c].aggiorna(dt, !!V.ob[i]); }
     if (C.modo === 'morte' && vicinoX && !C.causa) {
-      // la telecamera guarda la bocca dello xenomorfo
+      // la telecamera guarda la bocca del mostro
       vicinoX.bocca(v3); camera.lookAt(v3.x, v3.y, v3.z); camera.rotateX(C.pitch || 0); camera.rotateZ(C.rollio || 0); // il tremolio e la caduta
     }
     // ---------- gli altri sopravvissuti ----------
@@ -522,7 +522,7 @@ export async function crea({ M, telefono = false }) {
       fVel[i * 3] *= 0.94; fVel[i * 3 + 2] *= 0.94;
     }
     fGeo.attributes.position.needsUpdate = true;
-    // lo xenomorfo giocatore vede al buio (una luce fredda ovunque) e la nebbia è più rada
+    // il mostro giocatore vede al buio (una luce fredda ovunque) e la nebbia è più rada
     ambiente.intensity = C.modo === 'alieno' ? 1.4 : 0;
     scena.fog.density = C.modo === 'alieno' ? 0.045 : 0.085;
     // la misura della tela solo quando cambia (riassegnarla ogni volta costa a ogni fotogramma)

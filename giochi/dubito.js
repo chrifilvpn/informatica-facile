@@ -1,4 +1,4 @@
-// DUBITO (regole di Liar's Bar, "Liar's Deck", modalità classica).
+// DUBITO (al bancone del bar, con la roulette russa).
 // Mazzo da 20 carte: 6 Assi, 6 Re, 6 Regine e 2 Jolly (da 5 a 8 giocatori si usano due mazzi uguali, 40 carte).
 // A ogni round il tavolo sceglie la Carta Dichiarata (Asso, Re o Regina), si rimescola e ognuno riceve 5 carte.
 // Al tuo turno metti giù coperte da 1 a 3 carte dicendo che sono tutte la Carta Dichiarata (puoi mentire; il Jolly
@@ -21,13 +21,13 @@ const numeri = ['', 'un', 'due', 'tre'];
 const dichiara = (q, t) => `Sto giocando ${q === 1 && t === 'Q' ? 'una' : numeri[q]} ${q === 1 ? NOMI[t] : PLURALI[t]}`;
 const mescola = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-// quanti mazzi uguali servono: come in Liar's Bar (da 5 giocatori due mazzi), e di più se le carte in mano
+// quanti mazzi uguali servono: come nel gioco classico (da 5 giocatori due mazzi), e di più se le carte in mano
 // di tutti non ci stanno
 function quantiMazzi(n, tipi = TIPI_MAZZO.classico, aTesta = 5) {
   const dim = tipi.length * PER_TIPO + JOLLY;
   return Math.max(n > 4 ? 2 : 1, Math.ceil((n * aTesta) / dim));
 }
-// il mazzo di Liar's Bar: 6 Assi, 6 Re, 6 Regine, 2 Jolly (nel mazzo grande anche 6 Fanti, 6 Dieci, 6 Nove, 6 Otto, 6 Sette)
+// il mazzo del Dubito: 6 Assi, 6 Re, 6 Regine, 2 Jolly (nel mazzo grande anche 6 Fanti, 6 Dieci, 6 Nove, 6 Otto, 6 Sette)
 function mazzo(n, tipi = TIPI_MAZZO.classico, aTesta = 5) {
   const m = [];
   const mazzi = quantiMazzi(n, tipi, aTesta);
@@ -374,16 +374,16 @@ module.exports = {
     nome: 'Dubito',
     tipo: 'carte',
     giocatori: [2, 3, 4, 5, 6, 7, 8],
-    descrizione: 'Il Dubito di Liar\'s Bar: carte coperte, bluff e Roulette Russa. Chi viene scoperto a mentire (o dubita a torto) preme il grilletto.',
-    alias: ['bugia', 'bluff', 'cheat', 'liar', 'liars bar', 'liar\'s bar', 'roulette', 'roulette russa'],
+    descrizione: 'Il Dubito al bancone del bar: carte coperte, bluff e Roulette Russa. Chi viene scoperto a mentire (o dubita a torto) preme il grilletto.',
+    alias: ['bugia', 'bluff', 'cheat', 'roulette', 'roulette russa'],
     opzioni: [
       { id: 'mazzo', nome: 'Mazzo', valori: ['classico', 'grande'], etichette: ['Classico (Asso, Re, Regina)', 'Grande (anche Fante, 10, 9, 8, 7)'], predefinito: 'classico' },
       { id: 'carte', nome: 'Carte in mano', valori: [5, 3, 7, 10], etichette: ['5 carte', '3 carte', '7 carte', '10 carte'], predefinito: 5 },
     ],
     regole: [
-      'Si gioca con il mazzo di Liar\'s Bar: 20 carte, cioè 6 Assi, 6 Re, 6 Regine e 2 Jolly. Da 5 a 8 giocatori si usano due mazzi uguali (40 carte), così ci sono carte per tutti.',
+      'Si gioca con il mazzo del bar: 20 carte, cioè 6 Assi, 6 Re, 6 Regine e 2 Jolly. Da 5 a 8 giocatori si usano due mazzi uguali (40 carte), così ci sono carte per tutti.',
       'Mazzo grande (opzione del tavolo): oltre ad Asso, Re e Regina ci sono anche Fante, 10, 9, 8 e 7, sei per tipo, più 2 Jolly (50 carte). La Carta Dichiarata esce tra tutti gli 8 tipi, quindi dire la verità è più difficile e i bluff sono di più.',
-      'Carte in mano (opzione del tavolo): 3, 5 (come in Liar\'s Bar), 7 o 10 a testa. Se le carte di tutti non stanno in un mazzo, si aggiungono altri mazzi uguali.',
+      'Carte in mano (opzione del tavolo): 3, 5 (la scelta classica), 7 o 10 a testa. Se le carte di tutti non stanno in un mazzo, si aggiungono altri mazzi uguali.',
       'A ogni round il tavolo sceglie a caso la Carta Dichiarata (Asso, Re o Regina; nel mazzo grande anche Fante, 10, 9, 8 o 7), il mazzo si rimescola e ognuno riceve le sue carte coperte, che vede solo lui. Le carte che avanzano restano coperte da parte: nessuno sa quali sono.',
       'Al tuo turno metti giù coperte da 1 a 3 carte e dichiari che sono tutte la Carta Dichiarata ("Sto giocando due Re"). Puoi dire la verità o mentire mettendo giù carte diverse.',
       'Il Jolly vale sempre come carta giusta, qualunque sia la Carta Dichiarata: giocarlo non è mai una bugia, anche insieme ad altre carte.',

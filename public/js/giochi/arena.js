@@ -81,7 +81,7 @@ window.Arena = (() => {
     function preparaTela() {
       tela = document.createElement('canvas');
       tela.className = 'ar-tela';
-      // "traccia" (Dalgona): tasto sinistro o dito tenuto premuto = si traccia, rilasciato = ci si ferma
+      // "traccia" (Biscotto di zucchero): tasto sinistro o dito tenuto premuto = si traccia, rilasciato = ci si ferma
       if (cfg.mouse === 'traccia') {
         tela.style.touchAction = 'none';
         tela.addEventListener('pointerdown', (e) => {
@@ -110,7 +110,7 @@ window.Arena = (() => {
 
     // comandi per il dito: joystick a sinistra, pulsante a destra; per chi usa il "bersaglio" basta toccare il campo
     function comandiTouch() {
-      if (!touch() || cfg.comandi === 'nessuno') return ''; // 'nessuno': si gioca solo toccando il campo (Dalgona)
+      if (!touch() || cfg.comandi === 'nessuno') return ''; // 'nessuno': si gioca solo toccando il campo (Biscotto di zucchero)
       if (cfg.comandi === 'tasto') return `<div class="ar-touch"><button type="button" class="ar-bt grande" data-ar="azione">${esc(cfg.nomeAzione || 'Spingi')}</button></div>`;
       return `<div class="ar-touch"><div class="ar-joy" data-ar="joy"><i></i></div>${cfg.nomeAzione ? `<button type="button" class="ar-bt" data-ar="azione">${esc(cfg.nomeAzione)}</button>` : ''}</div>`;
     }
@@ -179,7 +179,7 @@ window.Arena = (() => {
         if (istr.offsetParent && istr.getBoundingClientRect().bottom > limite + 2) istr.classList.add('ar-corta');
       }
       // cfg.pieno(): il gioco occupa tutto lo schermo (il riquadro è fisso sopra la pagina); cfg.misura(): la misura
-      // della tela in "punti del gioco" se non è quella del server (Alien Isolation sul telefono segue lo schermo)
+      // della tela in "punti del gioco" se non è quella del server (Stazione Abisso sul telefono segue lo schermo)
       const pieno = !!(cfg.pieno && cfg.pieno());
       const [LW, LH] = cfg.misura ? cfg.misura(p, pieno) : [p.W, p.H];
       const scala = pieno ? Math.min(box.clientWidth / LW, box.clientHeight / LH) : Math.min(box.clientWidth / LW, Math.max(140, window.innerHeight - sopra - spazioSotto) / LH);

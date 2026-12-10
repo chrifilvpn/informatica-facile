@@ -211,9 +211,17 @@
     if (stato && !stato.spettatore && (!stato.partita || stato.partita.finita)) socket.emit('cambiaNome', n);
   }
   // il nome si sceglie alla prima visita; poi si può cambiare dalla home (vale dal prossimo tavolo)
+  // PRIVACY: alla prima visita (e una volta sola per chi aveva già un nome) si conferma di avere almeno 14 anni e di
+  // aver letto la privacy. Se la privacy cambia in modo importante, basta cambiare PRIVACY_VERSIONE per richiederla.
+  const PRIVACY_VERSIONE = '2026-12-10';
+  const privacyConfermata = () => mem.get('privacy') === PRIVACY_VERSIONE;
   function chiediNome(cambia = false) {
     $('#nome-errore').hidden = true;
-    $('#nome-ingresso').value = cambia ? mem.get('nome', '') : '';
+    const conferma = !privacyConfermata();
+    if (conferma) cambia = false; // senza conferma si entra solo dalla finestra di benvenuto
+    $('#privacy-conferma').hidden = !conferma;
+    $('#privacy-ok').checked = false;
+    $('#nome-ingresso').value = cambia || conferma ? mem.get('nome', '') : '';
     $('#benvenuto-titolo').textContent = cambia ? 'Cambia nome' : 'Benvenuto su Informatica Facile!';
     const inSala = stato && !stato.spettatore && (!stato.partita || stato.partita.finita);
     $('#benvenuto-testo').textContent = cambia ? (inSala ? 'Il nuovo nome si vede subito a questo tavolo.' : stato ? 'Il nuovo nome si vede a questo tavolo quando la partita finisce, e dal prossimo tavolo.' : 'Il nuovo nome si vede dal prossimo tavolo in cui ti siedi.') : 'Come ti chiami? È il nome che vedranno gli altri giocatori (potrai cambiarlo dalla home con «Cambia nome»).';
@@ -230,13 +238,18 @@
     const n = $('#nome-ingresso').value.replace(/\s+/g, ' ').trim();
     const errore = !n ? 'Scrivi un nome per entrare' : n.length < 2 ? 'Il nome deve avere almeno 2 lettere' : /[<>&"'`\\]/.test(n) ? 'Nel nome non si possono usare < > & " \' ` \\' : '';
     if (errore) { $('#nome-errore').textContent = errore; $('#nome-errore').hidden = false; return; }
+    if (!$('#privacy-conferma').hidden) {
+      if (!$('#privacy-ok').checked) { $('#nome-errore').textContent = 'Per entrare devi confermare di avere almeno 14 anni'; $('#nome-errore').hidden = false; return; }
+      mem.set('privacy', PRIVACY_VERSIONE);
+      $('#privacy-conferma').hidden = true;
+    }
     const primaVolta = !mem.get('nome');
     impostaNome(n);
     $('#benvenuto').hidden = true;
     // arrivato con il link di un tavolo: appena scelto il nome ci si siede
     if (primaVolta && daUrl) entra();
   });
-  if (mem.get('nome')) impostaNome(mem.get('nome')); else { $('#saluto').hidden = true; chiediNome(); }
+  if (mem.get('nome')) { impostaNome(mem.get('nome')); if (!privacyConfermata()) chiediNome(); } else { $('#saluto').hidden = true; chiediNome(); }
 
   function nome() {
     const n = $('#nome').value.trim();
@@ -255,7 +268,7 @@
     recenti = [id, ...recenti.filter((x) => x !== id)].slice(0, 8);
     mem.set('recenti', JSON.stringify(recenti));
   }
-  const CATEGORIE = [['', 'Tutti'], ['pref', '⭐ Preferiti'], ['recenti', '🕑 Recenti'], ['carte', '🃏 Carte'], ['casino', '🎰 Casinò'], ['strategia', '♟️ Strategia'], ['rompicapo', '🧩 Rompicapo'], ['parole', '🔤 Parole e quiz'], ['azione', '⚡ Azione'], ['squid', '🦑 Squid Game']];
+  const CATEGORIE = [['', 'Tutti'], ['pref', '⭐ Preferiti'], ['recenti', '🕑 Recenti'], ['carte', '🃏 Carte'], ['casino', '🎰 Casinò'], ['strategia', '♟️ Strategia'], ['rompicapo', '🧩 Rompicapo'], ['parole', '🔤 Parole e quiz'], ['azione', '⚡ Azione'], ['squid', '🦑 Sfide estreme']];
   function disegnaCategorie() {
     $('#filtro-cat').innerHTML = CATEGORIE.map(([k, t]) => `<button type="button" data-cat="${k}" aria-pressed="${filtro.cat === k}">${t}${k === 'pref' && preferiti.size ? ` <small>${preferiti.size}</small>` : ''}</button>`).join('');
   }
@@ -572,7 +585,7 @@
   $('#codice').addEventListener('keydown', (e) => e.key === 'Enter' && entra());
 
   // =================== SFIDA DEL GIORNO ===================
-  const SFIDE = [['sudoku', '🔢', 'Sudoku'], ['wordle', '🟩', 'Wordle'], ['sblocca', '🧱', 'Sblocca'], ['bandiere', '🏳️', 'Bandiere'], ['kakuro', '➕', 'Kakuro'], ['sokoban', '📦', 'Spingi le casse'], ['mahjong', '🀄', 'Mahjong']];
+  const SFIDE = [['sudoku', '🔢', 'Sudoku'], ['wordle', '🟩', 'Parola in sei'], ['sblocca', '🧱', 'Sblocca'], ['bandiere', '🏳️', 'Bandiere'], ['kakuro', '➕', 'Kakuro'], ['sokoban', '📦', 'Spingi le casse'], ['mahjong', '🀄', 'Mahjong']];
   let sfidaDati = null;
   function disegnaSfide() {
     const fatte = (sfidaDati && sfidaDati.fatte) || [];
@@ -1141,12 +1154,12 @@
     return `<div class="${classi}">${esc(posto === stato.mioPosto ? g.nome : nomeDi(posto))}${compagno ? ' <span class="compagno" title="Compagno">♦</span>' : ''}${badge}</div>`;
   }
 
-  // sul telefono una mano con tante carte (scopone, UNO…) non deve uscire dallo schermo: le carte si sovrappongono
+  // sul telefono una mano con tante carte (scopone, Ultima carta…) non deve uscire dallo schermo: le carte si sovrappongono
   // quanto basta per stare nella larghezza disponibile
   function stringiMano() {
     const m = $('#mano');
     if (!m || m.hidden || m.classList.contains('larga')) return;
-    const cont = m.querySelector('.uno-mano') || m; // UNO ha la sua fila di carte dentro la mano
+    const cont = m.querySelector('.uno-mano') || m; // Ultima carta ha la sua fila di carte dentro la mano
     const carte = [...cont.children].filter((c) => c.classList.contains('carta') || c.classList.contains('uno-carta'));
     carte.forEach((c) => { c.style.marginLeft = ''; });
     if (carte.length < 2) return;
@@ -1315,7 +1328,7 @@
     if (r.titolo) titolo = r.titolo; // es. Fast West: "Vince il west" quando cadono tutti
     else if (r.pareggio) titolo = 'Pareggio';
     else if (hoVinto && !stato.spettatore) titolo = p.aSquadre ? 'Avete vinto!' : 'Hai vinto!';
-    else if (!r.vincitori.length) titolo = 'Partita finita'; // nessun vincitore (es. Wordle da soli, parola non trovata)
+    else if (!r.vincitori.length) titolo = 'Partita finita'; // nessun vincitore (es. Parola in sei da soli, parola non trovata)
     else titolo = `Vince ${nomi(r.vincitori)}`;
     const alContrario = r.etichetta === 'penalità' || r.crescente;
     // chi ha vinto va sempre in cima (es. Indovina il numero in tanti: vince chi lo trova, anche se ha provato più volte)

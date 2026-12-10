@@ -1,4 +1,4 @@
-/* PICROSS A COLORI: foglio a quadretti chiaro, indizi come gettoni colorati, tavolozza di pastiglie tonde */
+/* NONOGRAM A COLORI: foglio a quadretti chiaro, indizi come gettoni colorati, tavolozza di pastiglie tonde */
 .pc { width: min(52rem, 100%); margin: 0 auto; display: grid; justify-items: center; gap: .7rem; padding: .3rem 0 1rem; }
 .pc-tavolozza { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; }
 .pc-col {

@@ -11,7 +11,7 @@
     const t = g.createLinearGradient(0, 0, 0, H); t.addColorStop(0, '#d9b98a'); t.addColorStop(1, '#c9a472');
     g.fillStyle = t; g.fillRect(0, 0, W, H);
     for (let k = 0; k < 260; k++) { g.fillStyle = k % 2 ? 'rgba(120,80,40,.12)' : 'rgba(255,255,255,.1)'; g.beginPath(); g.arc((k * 173) % W, 40 + ((k * 97) % (H - 40)), 1 + (k % 3), 0, Math.PI * 2); g.fill(); }
-    // il muro in alto dipinto a cielo con le nuvole (come nella serie)
+    // il muro in alto dipinto a cielo con le nuvole
     const cielo = g.createLinearGradient(0, 0, 0, 40); cielo.addColorStop(0, '#6fb6e8'); cielo.addColorStop(1, '#a9d8f5');
     g.fillStyle = cielo; g.fillRect(0, 0, W, 40);
     g.fillStyle = '#fff'; for (let x = 30; x < W; x += 140) { g.beginPath(); g.arc(x, 24, 11, 0, Math.PI * 2); g.arc(x + 14, 18, 14, 0, Math.PI * 2); g.arc(x + 30, 25, 10, 0, Math.PI * 2); g.fill(); }

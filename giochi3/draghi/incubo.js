@@ -42,8 +42,8 @@ const metodi = {
       stato: Array.from({ length: this.n }, () => ({ paura: 0, batteria: 100, torcia: true, nascosto: false })),
       rilevato: null, // l'ultimo bip del rilevatore: { mossa, passi, area }
       mente: D.nuovaMente(), // la direttrice e quello che la creatura ha imparato (direttore.js)
-      scelte: {}, sceltaAperta: null, // le scelte morali (SOMA): { idObiettivo: indice dell'opzione }
-      documenti: [], filmati: [], // i documenti letti e quello che avete filmato (Outlast)
+      scelte: {}, sceltaAperta: null, // le scelte morali (Fondale): { idObiettivo: indice dell'opzione }
+      documenti: [], filmati: [], // i documenti letti e quello che avete filmato (Valfredda)
     };
     for (const a of cp.aree) this.incubo.scorte[a.id] = 3;
   },

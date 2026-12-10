@@ -1,4 +1,4 @@
-// IL GIOCO DEL CALAMARO (serie Squid Game, l'ultimo gioco): per terra è disegnato il calamaro, un quadrato (il
+// LA CONQUISTA DEL CORTILE (serie Sfide estreme, l'ultimo gioco): per terra è disegnato il calamaro, un quadrato (il
 // corpo) a sinistra, un passaggio stretto (la "vita"), un triangolo e un cerchio (la testa) a destra; nella testa c'è
 // la CASA. Due squadre fisse che si scambiano i ruoli a ogni round: gli ATTACCANTI partono fuori dal disegno, a
 // sinistra, e devono toccare la casa; i DIFENSORI stanno dentro il disegno e li spingono fuori.
@@ -312,13 +312,13 @@ class Calamaro extends Arena {
 module.exports = {
   meta: {
     id: 'calamaro',
-    nome: 'Il gioco del calamaro',
+    nome: 'La conquista del cortile',
     tipo: 'tabellone',
     tempoReale: true,
     pausaBoss: true,
     giocatori: [2, 3, 4, 5, 6, 7, 8],
-    descrizione: 'Squid Game, l\'ultimo gioco: attaccanti contro difensori sul calamaro disegnato per terra. Tocca la testa o spingi fuori gli altri!',
-    alias: ['calamaro', 'squid', 'squid game', 'gioco del calamaro', 'ojingeo', 'seppia'],
+    descrizione: 'Sfide estreme, l\'ultimo gioco: attaccanti contro difensori sul calamaro disegnato per terra. Tocca la testa o spingi fuori gli altri!',
+    alias: ['calamaro', 'seppia'],
     opzioni: [
       { id: 'round', nome: 'Round', valori: [4, 2, 6], etichette: ['4 round', '2 round', '6 round'], predefinito: 4 },
       { id: 'tempo', nome: 'Durata del round', valori: [60, 45, 90], etichette: ['60 secondi', '45 secondi', '90 secondi'], predefinito: 60 },

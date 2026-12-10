@@ -1,4 +1,4 @@
-// STICK WAR: minatori e oro, addestramento (costo, coda, posti), ordini, combattimento (gittata, area,
+// GUERRA DEI BASTONCINI: minatori e oro, addestramento (costo, coda, posti), ordini, combattimento (gittata, area,
 // armatura), comando a mano, potenziamenti, statue, campagna, sfida, non morti, !win e partite intere tra computer.
 const assert = require('assert');
 const M = require('../../giochi3/stickwar');
@@ -113,7 +113,7 @@ assert.strictEqual(LIVELLI.length, 8);
   assert.ok(g.u.some((u) => u.lato === 1 && u.tipo === 'zombi' && u.x > L - 100), 'gli zombi arrivano da destra');
   assert.ok(g.compOndata(5).some((x) => x[1] === 'gigante') && g.compOndata(10).some((x) => x[1] === 'medusa'));
 }
-// ---- torneo Crown of Inamorta: 5 battaglie, alla prima sconfitta si è fuori ----
+// ---- Torneo della Corona: 5 battaglie, alla prima sconfitta si è fuori ----
 {
   const g = M.crea({ n: 1, opzioni: { modo: 'torneo' }, bot: [null] }); parti(g);
   assert.strictEqual(g.nRound, 5); assert.strictEqual(g.livello, M._test.TORNEO[0]);
@@ -147,5 +147,5 @@ assert.strictEqual(LIVELLI.length, 8);
   const nm = gioca({ modo: 'nonmorti', notti: 5 }, ['medio']);
   const to = gioca({ modo: 'torneo' }, ['difficile']); assert.ok(/Crown|Torneo/.test(to.risultato.titolo));
   assert.ok(nm.risultato.titolo);
-  console.log(`✓ Stick War: minatori e oro, addestramento (coda, annulla, posti), combattimento (arcieri, magia ad area, armatura), ordini, comando a mano, potenziamenti, statue, non morti, posti, !win; partite tra computer: sfida f/d ${vinte.facile}/${vinte.difficile}, 8 livelli, notti (${Date.now() - t0} ms)`);
+  console.log(`✓ Guerra dei bastoncini: minatori e oro, addestramento (coda, annulla, posti), combattimento (arcieri, magia ad area, armatura), ordini, comando a mano, potenziamenti, statue, non morti, posti, !win; partite tra computer: sfida f/d ${vinte.facile}/${vinte.difficile}, 8 livelli, notti (${Date.now() - t0} ms)`);
 }

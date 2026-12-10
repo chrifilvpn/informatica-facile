@@ -1,4 +1,4 @@
-// PONG A QUATTRO: un campo quadrato, ogni giocatore difende un lato con la sua racchetta (in 2 i lati sotto e sopra,
+// RACCHETTE A QUATTRO: un campo quadrato, ogni giocatore difende un lato con la sua racchetta (in 2 i lati sotto e sopra,
 // in 3 tre lati e il quarto è un muro, in 4 tutti e quattro). Ognuno vede il campo girato con la sua porta in basso.
 // Chi lascia passare la pallina perde una vita; senza vite il suo lato diventa un muro. L'ultimo rimasto vince il round.
 // La pallina accelera a ogni colpo e prende l'effetto dal punto della racchetta dove batte (e da come si muove).
@@ -268,13 +268,13 @@ class Pong4 extends Arena {
 module.exports = {
   meta: {
     id: 'pong4',
-    nome: 'Pong a quattro',
+    nome: 'Racchette a quattro',
     tipo: 'tabellone',
     tempoReale: true,
     pausaBoss: true,
     giocatori: [2, 3, 4],
     descrizione: 'Il ping pong elettronico in un campo quadrato: fino a quattro racchette, una per lato. Non far passare la pallina!',
-    alias: ['pong', 'pong a 4', 'ping pong', 'racchette', 'tennis elettronico', 'pallina'],
+    alias: ['ping pong', 'racchette', 'tennis elettronico', 'pallina'],
     opzioni: [
       { id: 'vite', nome: 'Vite', valori: [5, 3, 10], etichette: ['5 vite', '3 vite', '10 vite'], predefinito: 5 },
       { id: 'palle', nome: 'Palline', valori: ['auto', 1, 2], etichette: ['1 in 2 giocatori, 2 in 3 o 4', 'Sempre 1', 'Sempre 2'], predefinito: 'auto' },

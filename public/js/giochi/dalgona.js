@@ -1,4 +1,4 @@
-// DALGONA: il tuo biscotto di caramello grande al centro, con il solco della forma, il pezzo già ritagliato, le crepe
+// BISCOTTO DI ZUCCHERO: il tuo biscotto di caramello grande al centro, con il solco della forma, il pezzo già ritagliato, le crepe
 // che crescono e l'ago. A lato gli altri giocatori con il loro avanzamento. Rotto: il biscotto si spacca, macchia rossa
 // stilizzata e nome grigio. Finito: la forma si stacca e si solleva.
 (() => {

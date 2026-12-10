@@ -70,7 +70,7 @@ const celle = (testo) => [...testo.matchAll(/riga (\d+),? col(?:onna)? (\d+)/gi)
   const t = chiedi(g, 0);
   assert.strictEqual(Number(t.match(/interruttore (\d+)/)[1]), g.bomba + 1, t);
 }
-// BLOCK BLAST: la mossa del computer difficile, che entra davvero
+// INCASTRA I BLOCCHI: la mossa del computer difficile, che entra davvero
 {
   const B = GIOCHI.blockblast;
   for (const modo of ['sfida', 'coop']) {
@@ -178,7 +178,7 @@ for (const id of ['kakuro', 'kenken']) {
   const [[r, c]] = celle(t);
   assert.ok(r * g.W + c === isola && /isola/.test(t), t);
 }
-// PICROSS: il nome del disegno e i blocchi della riga, con il colore giusto
+// NONOGRAM A COLORI: il nome del disegno e i blocchi della riga, con il colore giusto
 {
   const g = nuova('picross', 1);
   const t = chiedi(g);
@@ -214,4 +214,4 @@ for (const id of ['kakuro', 'kenken']) {
   const [[r, c]] = celle(t);
   assert.ok(r * 10 + c === vuota && /vuota/.test(t), t);
 }
-console.log('✓ Trucco nei rompicapo: suggerimenti segreti giusti in 16 giochi (sudoku, campo, caselle, interruttori, block blast, sblocca, hanoi, kakuro, gabbie, casse, mahjong, luci, nurikabe, picross, cruciverba, nonogram)');
+console.log('✓ Trucco nei rompicapo: suggerimenti segreti giusti in 16 giochi (sudoku, campo, caselle, interruttori, incastra i blocchi, sblocca, hanoi, kakuro, gabbie, casse, mahjong, luci, nurikabe, picross, cruciverba, nonogram)');

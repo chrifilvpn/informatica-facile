@@ -190,7 +190,7 @@ const { R, B, CLASSI, INCANTESIMI, MOSTRI, MAP, Combattimento, MASTER } = G._tes
     assert.ok(r.narrazione === 'Ciao' && r.prove.length === 1 && r.scelte.length === 2);
     const s = MASTER.leggiRisposta('Solo testo, niente JSON.');
     assert.ok(s.narrazione.includes('Solo testo') && Array.isArray(s.eventi));
-    assert.ok(MASTER.istruzioni({ ambientazione: 'oscura', difficolta: 'mortale', lunghezza: 'lunghe', regoleBrevi: '' }).includes('nessun limite'));
+    assert.ok(MASTER.istruzioni({ ambientazione: 'oscura', difficolta: 'mortale', lunghezza: 'lunghe', regoleBrevi: '' }).includes('almeno 14 anni'));
     // risposta interrotta a metà: si tiene il racconto, senza le chiavi del JSON
     const t = MASTER.leggiRisposta('{"narrazione": "La porta si apre. Dentro, un \\"respiro\\".", "prove": [{"chi": "tutti", "tipo": "perce');
     assert.strictEqual(t.narrazione, 'La porta si apre. Dentro, un "respiro".');
@@ -258,7 +258,8 @@ const { R, B, CLASSI, INCANTESIMI, MOSTRI, MAP, Combattimento, MASTER } = G._tes
     let chiamate = 0;
     const fintoFetch = async (url, opz) => {
       const corpo = JSON.parse(opz.body);
-      assert.ok(corpo.safetySettings.every((s) => s.threshold === 'BLOCK_NONE'), 'nessun filtro');
+      assert.ok(corpo.safetySettings.every((s) => s.threshold !== 'BLOCK_NONE'), 'filtri di Google attivi (sito dai 14 anni)');
+      assert.ok(corpo.safetySettings.some((s) => s.category === 'HARM_CATEGORY_SEXUALLY_EXPLICIT' && s.threshold === 'BLOCK_LOW_AND_ABOVE'), 'niente contenuti sessuali');
       assert.ok(corpo.contents[0].parts[0].text.includes('IL GRUPPO'), 'il master riceve il contesto');
       const testo = corpo.contents[0].parts[0].text;
       // il racconto dei round di combattimento

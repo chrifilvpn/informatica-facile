@@ -1,4 +1,4 @@
-// BIGLIE (PARI O DISPARI): il vicolo al tramonto della puntata di Squid Game. In alto l'avversario e in basso tu,
+// BIGLIE (PARI O DISPARI): un vicolo al tramonto. In alto l'avversario e in basso tu,
 // ognuno con il suo sacchetto di stoffa e le sue biglie di vetro colorate. In mezzo le mani: il pugno chiuso di chi
 // nasconde, che si apre (con le biglie sul palmo) quando l'altro ha scommesso.
 (() => {

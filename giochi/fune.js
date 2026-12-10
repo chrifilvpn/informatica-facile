@@ -1,4 +1,4 @@
-// TIRO ALLA FUNE (Squid Game): due piattaforme sospese nel vuoto, una corda in mezzo. Si tira premendo la barra
+// TIRO ALLA FUNE: due piattaforme sospese nel vuoto, una corda in mezzo. Si tira premendo la barra
 // spaziatrice (o il pulsante sul telefono): conta quante volte al secondo la premi. Vince la parte che trascina l'altra
 // fino al bordo: chi perde cade dalla piattaforma (animazione, macchia rossa stilizzata, nome grigio).
 // Due modi: a squadre (i giocatori divisi in due squadre, rimescolate a ogni round) e uno contro uno (torneo a
@@ -108,8 +108,8 @@ module.exports = {
     tempoReale: true,
     pausaBoss: true,
     giocatori: [2, 3, 4, 5, 6, 7, 8],
-    descrizione: 'Squid Game: due piattaforme nel vuoto e una corda. Premi la barra spaziatrice più veloce che puoi e trascina giù gli avversari!',
-    alias: ['fune', 'tiro alla fune', 'tug of war', 'squid game', 'corda'],
+    descrizione: 'due piattaforme nel vuoto e una corda. Premi la barra spaziatrice più veloce che puoi e trascina giù gli avversari!',
+    alias: ['fune', 'tiro alla fune', 'tug of war', 'corda'],
     opzioni: [
       { id: 'modo', nome: 'Modo', valori: ['squadre', 'uno'], etichette: ['A squadre', 'Uno contro uno (torneo)'], predefinito: 'squadre' },
       { id: 'round', nome: 'Round (a squadre)', valori: [3, 1, 5], etichette: ['3 round', '1 round', '5 round'], predefinito: 3 },

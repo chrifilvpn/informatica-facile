@@ -333,7 +333,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Corsa a piattaforme: salta le buche, scala le pareti, raccogli monete, pesca oggetti a sorpresa (fulmine, stella, bucce) e arriva primo alla bandiera.',
-    alias: ['platform', 'piattaforme', 'salta', 'corri', 'mario', 'runner', 'corsa'],
+    alias: ['platform', 'piattaforme', 'salta', 'corri', 'runner', 'corsa'],
     opzioni: [{ id: 'round', nome: 'Round', valori: [2, 1, 3], etichette: ['2 corse', '1 corsa', '3 corse'], predefinito: 2 }],
     regole: [
       'Una corsa a piattaforme vista di lato: si parte tutti insieme e vince chi arriva prima alla bandiera. Gli altri li vedi un po\' trasparenti: si passa attraverso, ma se salti in testa a un avversario lui resta stordito per un attimo e tu rimbalzi.',
@@ -342,7 +342,7 @@ module.exports = {
       'Scatole ❓ sospese (si prendono saltandoci contro, tornano dopo 6 secondi): dentro c\'è un oggetto a sorpresa, più forte se sei indietro. 🍄 doppio salto e ⚡ turbo (8 secondi); ⭐ stella (5 secondi invincibile: spuntoni e nemici non ti fanno niente, e corri un po\' di più); 🌩️ fulmine (chi è davanti a te resta fermo per un secondo e mezzo); 🍌 buccia di banana (cade dietro di te: chi ci passa sopra scivola e resta stordito).',
       'Monete 🪙: in fila sul terreno, ad arco sopra le buche e sulle piattaforme. Ognuno raccoglie le sue (le monete non spariscono per gli altri); ogni 5 monete vale un punto in più a fine corsa.',
       'Nelle pareti da scalare alcune piattaforme sono crepate: poco dopo che qualcuno ci sale tremano e crollano (anche per gli altri), e tornano dopo 3 secondi.',
-      'Pericoli: gli spuntoni sul terreno (larghi una o due caselle) e i nemici che camminano avanti e indietro sui tratti in piano. Se tocchi gli spuntoni, o un nemico di lato o da sotto, riparti dall\'ultimo punto sicuro. Come nei giochi di Mario, però, se atterri sopra un nemico lo schiacci e rimbalzi (torna dopo 4 secondi).',
+      'Pericoli: gli spuntoni sul terreno (larghi una o due caselle) e i nemici che camminano avanti e indietro sui tratti in piano. Se tocchi gli spuntoni, o un nemico di lato o da sotto, riparti dall\'ultimo punto sicuro. Come nei classici giochi a piattaforme, però, se atterri sopra un nemico lo schiacci e rimbalzi (torna dopo 4 secondi).',
       'Se cadi in una buca riparti dall\'ultimo punto sicuro che hai passato.',
       'Punti: chi arriva primo prende i punti più alti, poi via via meno (più un punto ogni 5 monete). Dopo che è arrivato il primo, gli altri hanno ancora 25 secondi. Dopo 2 corse (o 1, o 3) vince chi ha più punti.',
       'Il gioco è in tempo reale: si ferma per tutti quando qualcuno apre le dispense.',

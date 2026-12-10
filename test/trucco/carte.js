@@ -134,7 +134,7 @@ for (let giro = 0; giro < 20; giro++) {
     senzaDoppioni([...g.tallone, ...g.mani.flat(), ...g.scarti, ...g.pozzetti.flat()], 108, 'burraco');
   }
 
-  // ---- UNO: subito un +4, un jolly e un +2 al posto delle carte scomode ----
+  // ---- Ultima carta: subito un +4, un jolly e un +2 al posto delle carte scomode ----
   {
     const g = crea('uno', 3);
     T.arma(g, 1);
@@ -185,7 +185,7 @@ for (let giro = 0; giro < 20; giro++) {
     assert.ok(h.mani[0].every((x) => buona(x, h.carta)), 'dubito: solo carte giuste');
   }
 
-  // ---- FLIP 7: per tutto il round solo numeri nuovi, poi il trucco si spegne ----
+  // ---- SETTE DIVERSI: per tutto il round solo numeri nuovi, poi il trucco si spegne ----
   {
     const g = crea('flip7', 2);
     T.arma(g, 0);
@@ -253,7 +253,7 @@ for (let giro = 0; giro < 20; giro++) {
   assert.ok(visti > 0, 'machiavelli: arriva il consiglio');
 }
 
-// ---- MEMORY: la coppia indicata è davvero una coppia ----
+// ---- TROVA LE COPPIE: la coppia indicata è davvero una coppia ----
 {
   const g = crea('memory', 2);
   T.arma(g, 0);
@@ -283,7 +283,7 @@ for (let giro = 0; giro < 20; giro++) {
   }
 }
 
-// ---- SOLITARIO, FREECELL, PIRAMIDE: la prossima mossa giusta ----
+// ---- SOLITARIO, CELLE LIBERE, PIRAMIDE: la prossima mossa giusta ----
 {
   const g = crea('solitario', 1);
   T.arma(g, 0);

@@ -3,7 +3,7 @@
 // colpi, tempo, minimappa, fatti, barra della forza, le tre caselle dei superpoteri, aiuto) e i suoni.
 // Lo schermo sopra la scena è fatto una volta sola e non si ricostruisce con gli aggiornamenti del tavolo: così i
 // clic sui superpoteri non vanno mai persi (prima i pulsanti venivano rifatti a ogni aggiornamento e il clic spariva).
-// Solo al computer: dal telefono si vede un avviso e il posto resta fermo (come Alien: Isolation 3D).
+// Solo al computer: dal telefono si vede un avviso e il posto resta fermo (come Stazione Abisso 3D).
 (() => {
   const { esc, suono } = window.Nuovi;
   const PB = window.PuttBuche;
@@ -448,7 +448,7 @@
       const p = ctx.partita;
       if (touch()) {
         return `<div class="pt"><div class="pt-telefono"><b>🖥️ Minigolf Party 3D si gioca solo al computer</b>
-          <p>È un gioco in 3D con mouse e tastiera: dal telefono sarebbe troppo scomodo (come Alien: Isolation 3D). Entra nello stesso tavolo dal computer; intanto gli altri giocano senza aspettarti.</p></div>${tabellino(ctx)}</div>`;
+          <p>È un gioco in 3D con mouse e tastiera: dal telefono sarebbe troppo scomodo (come Stazione Abisso 3D). Entra nello stesso tavolo dal computer; intanto gli altri giocano senza aspettarti.</p></div>${tabellino(ctx)}</div>`;
       }
       return `<div class="pt"><div class="pt-box"></div>${tabellino(ctx)}</div>`;
     },

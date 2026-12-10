@@ -187,7 +187,7 @@ module.exports = {
     soloPersone: true,
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
-    descrizione: 'Minesweeper su una griglia condivisa: da soli, insieme o in sfida. 5 difficoltà.',
+    descrizione: 'Il classico campo minato su una griglia condivisa: da soli, insieme o in sfida. 5 difficoltà.',
     opzioni: [
       { id: 'difficolta', nome: 'Difficoltà', valori: Object.keys(DIFFICOLTA), etichette: Object.values(DIFFICOLTA).map((d) => `${d.nome} · ${d.c}×${d.r}, ${d.m} mine`), predefinito: 'facile' },
       { id: 'modo', nome: 'Modalità (in più giocatori)', valori: ['coop', 'sfida'], etichette: ['Collaborazione', 'Sfida a punti'], predefinito: 'coop' },

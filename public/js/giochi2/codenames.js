@@ -1,4 +1,4 @@
-// NOMI IN CODICE: il tavolo nel browser. In alto il punteggio e una fascia del colore della squadra di turno con
+// SPIE E PAROLE: il tavolo nel browser. In alto il punteggio e una fascia del colore della squadra di turno con
 // l'indizio; al centro la griglia 5×5 (il capitano vede i colori segreti, tenui, sulle parole coperte); sotto i
 // comandi (indizio per il capitano, Scopri/Passa per gli agenti) e il registro degli indizi.
 (() => {

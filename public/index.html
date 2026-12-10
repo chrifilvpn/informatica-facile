@@ -9,9 +9,8 @@
   <!-- all'apertura si parte sempre dalle dispense: titolo e icona finti già qui, quelli veri in data-vero (vedi boss.js) -->
   <title data-vero="Informatica Facile">Dispense di Informatica · Informatica Facile</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M7 2h12l7 7v19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z' fill='%231a5fb4'/><path d='M19 2v5a2 2 0 0 0 2 2h5z' fill='%238fb4e3'/><rect x='9' y='14' width='13' height='2' rx='1' fill='%23fff'/><rect x='9' y='18' width='13' height='2' rx='1' fill='%23fff'/><rect x='9' y='22' width='9' height='2' rx='1' fill='%23fff'/></svg>" data-vero="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect x='3' y='6' width='34' height='22' rx='3' fill='%23173f33'/><rect x='6' y='9' width='28' height='16' rx='1' fill='%23f7f0de'/><path d='M20 12c-2 3-5 4-5 7a3 3 0 0 0 5 2 3 3 0 0 0 5-2c0-3-3-4-5-7z' fill='%23b3261e'/><rect x='14' y='30' width='12' height='3' rx='1' fill='%23173f33'/></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&family=Fredoka:wght@500;600&family=Rye&family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- i caratteri stanno sul sito (public/fonti): il browser non chiama Google Fonts -->
+  <link href="/fonti/fonti.css" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/boss.css">
   <link rel="stylesheet" href="/nuovi.css">
@@ -156,6 +155,7 @@
         <button class="bottone">Invia</button>
       </form>
       <p class="suggerimento-prof">💡 Comando rapido: usa <b>!prof</b> per attivare il Boss Key per tutti i giocatori della stanza.</p>
+      <p class="avviso-ia">ℹ️ I messaggi a fantasIA vengono elaborati da Google Gemini. <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>
       <button id="esci-attesa" class="bottone leggero">Lascia il tavolo</button>
     </div>
     <div id="bolle-attesa"></div>
@@ -204,6 +204,7 @@
       <div class="chat-testa"><strong>Chat</strong><button id="chiudi-chat" class="bottone piccolo-bt">Chiudi</button></div>
       <ol id="messaggi" class="messaggi"></ol>
       <p class="suggerimento-prof">💡 Comando rapido: usa <b>!prof</b> per attivare il Boss Key per tutti i giocatori della stanza.</p>
+      <p class="avviso-ia">ℹ️ I messaggi a fantasIA vengono elaborati da Google Gemini. <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>
       <p id="suggerimento-ricarica" class="suggerimento-prof suggerimento-ricarica" hidden>💰 Hai finito le fiche: <button type="button" class="bottone mini-bt" data-rapido="!ricarica">!ricarica</button> te ne ridà di nuove.</p>
       <div class="rapidi" id="rapidi"></div>
       <form id="form-chat" class="riga">
@@ -262,6 +263,7 @@
       <h2 id="benvenuto-titolo">Benvenuto su Informatica Facile!</h2>
       <p id="benvenuto-testo">Come ti chiami? È il nome che vedranno gli altri giocatori (potrai cambiarlo dalla home con «Cambia nome»).</p>
       <input id="nome-ingresso" maxlength="18" autocomplete="nickname" placeholder="Il tuo nome" aria-label="Il tuo nome">
+      <label id="privacy-conferma" class="privacy-conferma" hidden><input type="checkbox" id="privacy-ok"> Ho almeno 14 anni e ho letto la <a href="/privacy" target="_blank" rel="noopener">privacy</a></label>
       <p id="nome-errore" class="nome-errore" role="alert" hidden></p>
       <button class="bottone primario" type="submit" id="nome-ok">Entra 🎮</button>
       <button class="bottone" type="button" id="nome-annulla" hidden>Annulla</button>
@@ -292,13 +294,14 @@
   <aside id="globale" class="chat chat-globale" hidden aria-label="Chat globale">
     <div class="chat-testa"><strong>🌍 Chat globale</strong><button id="chiudi-globale" class="bottone piccolo-bt" type="button">Chiudi</button></div>
     <p class="piccolo">La leggono tutti quelli che sono sul sito, in ogni tavolo.</p>
+    <p class="avviso-ia">ℹ️ I messaggi a fantasIA vengono elaborati da Google Gemini. <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>
     <ol id="messaggi-globale" class="messaggi"></ol>
     <form id="form-globale" class="riga">
       <input id="testo-globale" maxlength="200" placeholder="Scrivi a tutto il sito" autocomplete="off" aria-label="Messaggio per la chat globale">
       <button class="bottone">Invia</button>
     </form>
   </aside>
-  <footer class="firma" aria-label="Autore">made by chry_pala</footer>
+  <footer class="firma" aria-label="Autore">made by chry_pala · <a href="/privacy" target="_blank" rel="noopener">Privacy</a></footer>
 
   <!-- Boss Key: prima di tutto il resto, così vale per ogni pagina e ogni gioco -->
   <script src="/js/boss-pagina.js"></script>

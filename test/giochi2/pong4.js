@@ -1,4 +1,4 @@
-// PONG A QUATTRO: lati per 2/3/4 giocatori, comandi dal punto di vista di chi gioca, rimbalzi su racchette, muri e
+// RACCHETTE A QUATTRO: lati per 2/3/4 giocatori, comandi dal punto di vista di chi gioca, rimbalzi su racchette, muri e
 // blocchi, angolo dal punto d'impatto, accelerazione, vite, lato chiuso, palline in più, partite tra computer.
 const assert = require('assert');
 const M = require('../../giochi2/pong4');
@@ -85,7 +85,7 @@ for (const lato of [0, 1, 2, 3]) for (const s of [100, 300, 450]) { const c = ce
     for (const v of g.risultato.vincitori) vinte[bot[v]]++;
     assert.ok(JSON.stringify(g.vistaTick(0)).length < 600);
   }
-  console.log(`✓ Pong a quattro: lati in 2/3/4, comandi girati, effetto dal punto d'impatto, accelerazione, vite, muri, palline in più; ${N} partite tra computer: vinte f/m/d ${vinte.facile}/${vinte.medio}/${vinte.difficile}, tick medio ${(somma / quanti).toFixed(3)} ms (${Date.now() - t0} ms)`);
+  console.log(`✓ Racchette a quattro: lati in 2/3/4, comandi girati, effetto dal punto d'impatto, accelerazione, vite, muri, palline in più; ${N} partite tra computer: vinte f/m/d ${vinte.facile}/${vinte.medio}/${vinte.difficile}, tick medio ${(somma / quanti).toFixed(3)} ms (${Date.now() - t0} ms)`);
   assert.ok(vinte.difficile > vinte.medio && vinte.medio > vinte.facile);
   assert.ok(somma / quanti < 1);
 }

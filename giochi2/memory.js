@@ -1,4 +1,4 @@
-// MEMORY: carte coperte a coppie sul tavolo. A turno se ne girano due: se la figura è la stessa la coppia è tua e
+// TROVA LE COPPIE: carte coperte a coppie sul tavolo. A turno se ne girano due: se la figura è la stessa la coppia è tua e
 // rigiochi, altrimenti restano scoperte un attimo e poi si ricoprono. Da soli si gioca contro il tempo e le mosse.
 // Le figure (emoji o bandiere disegnate) le conosce il browser: il server manda solo il numero della figura.
 const TEMI = ['animali', 'cibo', 'informatica', 'bandiere'];
@@ -184,7 +184,7 @@ function bot(g, p, livello) {
 module.exports = {
   meta: {
     id: 'memory',
-    nome: 'Memory',
+    nome: 'Trova le coppie',
     tipo: 'tabellone',
     giocatori: [1, 2, 3, 4, 5, 6],
     descrizione: 'Gira le carte due alla volta e trova le coppie. Da soli contro il tempo, oppure a turni con gli amici.',

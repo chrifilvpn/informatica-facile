@@ -1,5 +1,5 @@
-// NOVITÀ: Sudoku con lo schema scritto a mano, Briscola al buio, Wanted! senza facce ferme prima del via, filtro
-// "mouse / tastiera" nella home, e i due bug sistemati (Mahjong che copriva la finestra di "Esci", Human Benchmark
+// NOVITÀ: Sudoku con lo schema scritto a mano, Briscola al buio, Ricercato! senza facce ferme prima del via, filtro
+// "mouse / tastiera" nella home, e i due bug sistemati (Mahjong che copriva la finestra di "Esci", Sfida dei riflessi
 // che restava in pausa dopo le dispense). Chiamato da test/simula.js.
 const assert = require('assert');
 const fs = require('fs');
@@ -71,7 +71,7 @@ const leggi = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
   console.log('✓ Briscola al buio: mano coperta anche per sé, briscola visibile, si gioca per posizione, il computer gioca a caso, 180 partite complete');
 }
 
-// ---- WANTED: nel conto alla rovescia le facce non si vedono ----
+// ---- RICERCATO!: nel conto alla rovescia le facce non si vedono ----
 {
   const g = GIOCHI.wanted.crea({ n: 1, opzioni: {}, bot: [null] });
   assert.strictEqual(g.fase, 'via');
@@ -83,7 +83,7 @@ const leggi = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
   assert.ok(g.fase === 'gioco' && s1.f.length === s1.nf, 'al via le facce arrivano');
   g.impostaPausa && g.impostaPausa(true);
   if (g.inPausa) assert.strictEqual(g.statoTick(0).f.length, 0, 'in pausa nascoste anche loro');
-  console.log('✓ Wanted!: nel conto alla rovescia (e in pausa) le facce non arrivano al browser');
+  console.log('✓ Ricercato!: nel conto alla rovescia (e in pausa) le facce non arrivano al browser');
 }
 
 // ---- FILTRO mouse / tastiera ----
@@ -101,8 +101,8 @@ const leggi = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 // ---- bug sistemati ----
 {
   assert.ok(/\.mj-tavolo \{[^}]*isolation: isolate/.test(leggi('public/js/giochi2/mahjong.css')), 'Mahjong: le tessere restano sotto le finestre (Esci, menu)');
-  assert.ok(/const k = `\$\{p\.k\}-\$\{t\.fase\}-\$\{t\.nPausa\}-\$\{!!t\.pausa\}/.test(leggi('public/js/giochi/benchmark.js')), 'Human Benchmark: alla ripresa la prova si rimonta');
-  console.log('✓ Mahjong: la finestra di "Esci" non è più coperta dalle tessere; Human Benchmark: dopo le dispense la pausa finisce');
+  assert.ok(/const k = `\$\{p\.k\}-\$\{t\.fase\}-\$\{t\.nPausa\}-\$\{!!t\.pausa\}/.test(leggi('public/js/giochi/benchmark.js')), 'Sfida dei riflessi: alla ripresa la prova si rimonta');
+  console.log('✓ Mahjong: la finestra di "Esci" non è più coperta dalle tessere; Sfida dei riflessi: dopo le dispense la pausa finisce');
 }
 
 // ---- ENRICO PAPI: "enrico papi" in chat fa partire il video per tutti ----

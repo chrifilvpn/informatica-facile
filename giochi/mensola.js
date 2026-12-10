@@ -177,7 +177,7 @@ module.exports = {
     tipo: 'tabellone',
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Memoria: ricorda com\'erano disposti gli oggetti sulla mensola, oppure scopri cosa è cambiato.',
-    alias: ['memoria', 'memory', 'mensola'],
+    alias: ['memoria', 'mensola'],
     opzioni: [
       { id: 'modo', nome: 'Versione', valori: ['ordine', 'cambiato'], etichette: ['Rimetti in ordine', 'Cosa è cambiato?'], predefinito: 'ordine' },
       { id: 'round', nome: 'Round', valori: [5, 3, 7], etichette: ['5 round', '3 round', '7 round'], predefinito: 5 },

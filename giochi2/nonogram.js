@@ -1,4 +1,4 @@
-// NONOGRAM (Picross): i numeri accanto a ogni riga e sopra ogni colonna dicono quanti blocchi di caselle colorate
+// NONOGRAM: i numeri accanto a ogni riga e sopra ogni colonna dicono quanti blocchi di caselle colorate
 // ci sono e quanto sono lunghi, nell'ordine. Colorando le caselle giuste esce un disegno.
 // Da 1 a 4 giocatori, tutti insieme sulla stessa griglia in tempo reale (come il sudoku). Solo persone.
 // Ogni griglia (a caso o della raccolta) ha UNA sola soluzione: lo controlla un risolutore prima di darla.
@@ -295,7 +295,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [1, 2, 3, 4],
     descrizione: 'Colora le caselle giuste seguendo i numeri di righe e colonne e scopri il disegno. Da soli o insieme.',
-    alias: ['picross', 'griglia', 'pixel', 'disegno nascosto', 'hanjie'],
+    alias: ['griglia', 'pixel', 'disegno nascosto'],
     opzioni: [
       { id: 'lato', nome: 'Griglia', valori: [10, 5, 15], etichette: ['10×10', '5×5 (facile)', '15×15 (difficile)'], predefinito: 10 },
       { id: 'origine', nome: 'Disegno', valori: ['disegni', 'caso'], etichette: ['Dalla raccolta (cuore, casa, gatto…)', 'Generato a caso'], predefinito: 'disegni' },

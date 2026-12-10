@@ -1,4 +1,4 @@
-/* ALIEN: ISOLATION 3D: il pulsante dello schermo intero sopra la scena */
+/* STAZIONE ABISSO 3D: il pulsante dello schermo intero sopra la scena */
 .is-strato { position: absolute; inset: 0; pointer-events: none; }
 .is-strato .is-bt { pointer-events: auto; border: 1px solid rgba(160, 220, 160, .45); background: rgba(10, 18, 12, .55); color: #d8f0d8; font: 600 1.25rem/1 "Courier New", monospace; border-radius: 12px; min-width: 3rem; min-height: 3rem; touch-action: none; user-select: none; -webkit-user-select: none; }
 .is-strato .is-bt:active { background: rgba(60, 120, 70, .7); }
@@ -54,4 +54,4 @@ html.is-pagina-piena, html.is-pagina-piena body { overflow: hidden; overscroll-b
 .is-tocco[data-chi="nascosto"] .is-respiro { display: grid; }
 .is-tocco[data-chi="morto"] .is-joy, .is-tocco[data-chi="morto"] .is-azioni { display: none; }
 .is-tocco[data-chi="mg"] .is-joy, .is-tocco[data-chi="mg"] .is-fuoco, .is-tocco[data-chi="mg"] .is-piccolo { display: none; }
-#tavolo .ar:has(.is-strato) .ar-gira { display: none; } /* Alien Isolation lo dice già sulla scena */
+#tavolo .ar:has(.is-strato) .ar-gira { display: none; } /* Stazione Abisso lo dice già sulla scena */

@@ -1,4 +1,4 @@
-// HUMAN BENCHMARK 1 CONTRO 1: cinque prove una dopo l'altra (tempo di reazione, memoria di sequenza, memoria di
+// SFIDA DEI RIFLESSI 1 CONTRO 1: cinque prove una dopo l'altra (tempo di reazione, memoria di sequenza, memoria di
 // numeri, clic sui bersagli, memoria visiva), al meglio di 5: chi vince 3 prove vince la partita.
 // Le due persone fanno la stessa prova nello stesso momento, con gli stessi dati (stessi numeri, stesse sequenze,
 // stessi bersagli). Il browser misura i tempi (così il ritardo della rete non conta) e manda al server le risposte,
@@ -266,13 +266,13 @@ class Benchmark {
 module.exports = {
   meta: {
     id: 'benchmark',
-    nome: 'Human Benchmark 1v1',
+    nome: 'Sfida dei riflessi',
     tipo: 'tabellone',
     tempoReale: true,
     pausaBoss: true,
     giocatori: [1, 2],
     descrizione: 'Cinque sfide per il cervello: reazione, memoria di sequenza, di numeri, visiva e mira. Al meglio di 5.',
-    alias: ['human benchmark', 'benchmark', 'reazione', 'memoria', 'riflessi', 'aim', 'mira', '1v1'],
+    alias: ['sfida dei riflessi', 'benchmark', 'reazione', 'memoria', 'riflessi', 'aim', 'mira', '1v1'],
     opzioni: [
       { id: 'ordine', nome: 'Ordine delle prove', valori: ['fisso', 'caso'], etichette: ['Sempre lo stesso', 'A caso'], predefinito: 'fisso' },
     ],

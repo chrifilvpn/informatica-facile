@@ -154,7 +154,7 @@ module.exports = {
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     saltaAssenti: true,
     descrizione: 'Unisci i pallini dello stesso colore con tubi che non si incrociano e riempi tutta la griglia. Livelli sempre nuovi, con una sola soluzione. Da soli o in sfida.',
-    alias: ['collega i colori', 'collega', 'flow', 'flow free', 'tubi', 'unisci i colori', 'unisci i puntini', 'numberlink'],
+    alias: ['collega i colori', 'collega', 'tubi', 'unisci i colori', 'unisci i puntini'],
     opzioni: [
       { id: 'lato', nome: 'Griglia', valori: LATI, etichette: ['5×5', '6×6', '7×7', '8×8', '9×9'], predefinito: 6 },
       { id: 'livelli', nome: 'Livelli', valori: QUANTI, etichette: ['1 livello', '3 livelli di fila', '5 livelli di fila'], predefinito: 3 },

@@ -1,4 +1,4 @@
-// WANTED!: il manifesto "RICERCATO" in alto e la folla sotto. Dodici personaggi originali disegnati sul canvas:
+// RICERCATO!: il manifesto "RICERCATO" in alto e la folla sotto. Dodici personaggi originali disegnati sul canvas:
 // pirata, robot, gatto, cuoco, astronauta, ninja, fantasma, dinosauro, mago, alieno, vichingo e zombie. Quando qualcuno lo trova, il ricercato si illumina e gli altri si spengono.
 (() => {
   const { COLORI } = window.Arena;

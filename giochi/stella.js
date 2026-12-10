@@ -1,4 +1,4 @@
-// 1, 2, 3 STELLA (Squid Game): si parte dalla linea a sinistra e si deve arrivare al traguardo a destra, dove c'è
+// 1, 2, 3 STELLA: si parte dalla linea a sinistra e si deve arrivare al traguardo a destra, dove c'è
 // la bambola. Quando la bambola conta ("1, 2, 3… stella!") è girata e ci si può muovere; quando si gira bisogna
 // restare immobili: chi si muove è eliminato (piccola animazione, macchia rossa stilizzata, nome grigio).
 // Due modi: la bambola la fa il computer (si sente la canzoncina: si capisce quando sta per girarsi), oppure un
@@ -180,8 +180,8 @@ module.exports = {
     tempoReale: true,
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
-    descrizione: 'Squid Game: corri verso il traguardo mentre la bambola conta, e resta immobile quando si gira. Chi si muove è fuori!',
-    alias: ['stella', '123 stella', 'squid game', 'luce rossa', 'luce verde', 'red light green light', 'bambola'],
+    descrizione: 'corri verso il traguardo mentre la bambola conta, e resta immobile quando si gira. Chi si muove è fuori!',
+    alias: ['stella', '123 stella', 'luce rossa', 'luce verde', 'red light green light', 'bambola'],
     opzioni: [
       { id: 'bambola', nome: 'La bambola', valori: ['computer', 'giocatore'], etichette: ['La fa il computer', 'La fa un giocatore (a turno: tutti la fanno lo stesso numero di volte)'], predefinito: 'computer' },
       { id: 'eliminazione', nome: 'Eliminazione', valori: ['margine', 'spietata'], etichette: ['Con margine (0,4 s per fermarsi)', 'Spietata'], predefinito: 'margine' },

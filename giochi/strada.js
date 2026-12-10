@@ -1,4 +1,4 @@
-// ATTRAVERSA LA STRADA (stile Crossy Road): si sale verso l'alto un passo alla volta tra prati, strade con le auto,
+// ATTRAVERSA LA STRADA: si sale verso l'alto un passo alla volta tra prati, strade con le auto,
 // fiumi con i tronchi e binari col treno. Le corsie nascono da un seme (giochi/strada-mondo.js, usato anche dal
 // browser): il server manda solo il seme, le posizioni dei giocatori e il tempo del round.
 // Sfida: vince chi arriva più lontano. Cooperazione: punteggio unico (la somma delle righe fatte da tutti) e chi muore
@@ -236,7 +236,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [1, 2, 3, 4],
     descrizione: 'Un passo alla volta tra strade, fiumi e binari: sfida a chi arriva più lontano o cooperazione a punteggio unico.',
-    alias: ['crossy road', 'crossy', 'strada', 'attraversa', 'rana', 'frogger', 'gallina'],
+    alias: ['strada', 'attraversa', 'rana', 'gallina'],
     opzioni: [
       { id: 'modo', nome: 'Modo', valori: ['sfida', 'coop'], etichette: ['Sfida: chi arriva più lontano', 'Cooperazione: punteggio unico'], predefinito: 'sfida' },
       { id: 'round', nome: 'Round', valori: [3, 1, 5], etichette: ['3 round', '1 round', '5 round'], predefinito: 3 },

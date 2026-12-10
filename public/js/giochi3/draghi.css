@@ -1032,7 +1032,7 @@
 .dr .dr-sip-box p { margin: 0; line-height: 1.45; }
 .dr .dr-sip-box small { opacity: .65; }
 
-/* la scelta morale (SOMA): a turni nel pannello, in tempo reale sopra la mappa */
+/* la scelta morale (Fondale): a turni nel pannello, in tempo reale sopra la mappa */
 .dr .dr-in-scelta p { margin: 0 0 8px; line-height: 1.4; }
 .dr .dr-re-scelta { position: absolute; left: 50%; top: 18%; transform: translateX(-50%); width: min(520px, calc(100% - 32px)); padding: 14px 16px; background: rgba(8, 18, 28, .92); border: 1px solid #5fa8c8; border-radius: 10px; color: #e8f4f8; z-index: 5; display: grid; gap: 8px; }
 .dr .dr-re-scelta p { margin: 0; line-height: 1.4; font-size: 14px; }

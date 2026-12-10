@@ -1,4 +1,4 @@
-// ELIMINAZIONE IN STILE SQUID GAME (comune a 1,2,3 Stella, Tiro alla fune, Dalgona): una piccola animazione che non
+// ELIMINAZIONE DA SFIDA ESTREMA (comune a 1,2,3 Stella, Tiro alla fune, Biscotto di zucchero): una piccola animazione che non
 // ferma il gioco. Il giocatore sussulta e cade, sotto di lui si allarga una macchia rossa stilizzata (niente di
 // realistico: una forma morbida con qualche goccia) e il suo nome diventa grigio chiaro.
 (() => {

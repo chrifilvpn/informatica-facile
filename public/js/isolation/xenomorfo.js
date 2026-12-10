@@ -1,4 +1,4 @@
-// ALIEN: ISOLATION 3D — lo xenomorfo. Il modello è quello fatto dall'utente (alleggerito a 24.000 triangoli, file
+// STAZIONE ABISSO 3D — il mostro. Il modello è quello fatto dall'utente (alleggerito a 24.000 triangoli, file
 // /modelli/xenomorfo.bin) con uno scheletro di 27 ossa: anca, schiena, petto, collo, testa, spalle, gomiti, polsi,
 // cosce, ginocchia, caviglie e dieci ossa nella coda. Le animazioni sono fatte a codice, ogni fotogramma:
 // fermo (respira, la coda ondeggia), cammina (curvo, passi lenti e felini), corre (piegato in avanti, falcate lunghe,

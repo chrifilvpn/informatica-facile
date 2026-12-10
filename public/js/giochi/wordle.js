@@ -1,4 +1,4 @@
-// WORDLE: il tavolo nel browser
+// PAROLA IN SEI: il tavolo nel browser
 (() => {
   const { esc, ritardo } = window.Nuovi;
   const FILE = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];

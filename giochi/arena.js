@@ -1,4 +1,4 @@
-// MOTORE COMUNE dei giochi d'azione in tempo reale (Palloncini, Gatto e topi, Ladro di colori, Bumper Balls, ecc.).
+// MOTORE COMUNE dei giochi d'azione in tempo reale (Palloncini, Gatto e topi, Ladro di colori, Palle a spintoni, ecc.).
 // Ogni gioco estende Arena e scrive solo le sue regole:
 //   iniziaRound(ora)            prepara il campo del round
 //   passo(dt, ora)              fa avanzare il mondo di dt secondi; restituisce true quando il round è finito
@@ -41,7 +41,7 @@ class Arena {
   nuovoRound(ora) {
     this.round++;
     this.fase = 'via';
-    // un gioco può accorciare le attese (this.viaMs, this.pausaRoundMs): per esempio Wanted!, con tanti round brevi
+    // un gioco può accorciare le attese (this.viaMs, this.pausaRoundMs): per esempio Ricercato!, con tanti round brevi
     this.fineFase = ora + (this.round > 1 && this.viaMs ? this.viaMs : VIA_MS);
     this.tempoRound = 0; // secondi di gioco nel round
     this.ultimoTick = null;

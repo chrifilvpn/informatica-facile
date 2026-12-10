@@ -1,5 +1,5 @@
 // SASSO CARTA FORBICE: due giocatori scelgono in segreto nello stesso momento, poi si rivela.
-// Al meglio di 3 o di 5; variante estesa con lucertola e Spock.
+// Al meglio di 3 o di 5; variante estesa con lucertola e robot.
 const MOSSE = { classica: ['sasso', 'carta', 'forbice'], estesa: ['sasso', 'carta', 'forbice', 'lucertola', 'spock'] };
 // chi batte chi, e con quale verbo
 const BATTE = {
@@ -9,7 +9,7 @@ const BATTE = {
   lucertola: { spock: 'avvelena', carta: 'mangia' },
   spock: { forbice: 'rompe', sasso: 'vaporizza' },
 };
-const NOMI = { sasso: 'il sasso', carta: 'la carta', forbice: 'le forbici', lucertola: 'la lucertola', spock: 'Spock' };
+const NOMI = { sasso: 'il sasso', carta: 'la carta', forbice: 'le forbici', lucertola: 'la lucertola', spock: 'il robot' };
 const T = require('./trucco');
 const vince = (a, b) => (a === b ? null : BATTE[a][b] ? 0 : 1); // 0: vince il primo, 1: vince il secondo
 
@@ -19,7 +19,7 @@ class SassoCartaForbice {
     this.n = n;
     this.variante = opzioni.variante === 'estesa' ? 'estesa' : 'classica';
     this.meglio = Number(opzioni.meglio) === 5 ? 5 : 3;
-    // "meno uno" (Squid Game): si mostrano due mani, poi ognuno ne ritira una
+    // "meno uno": si mostrano due mani, poi ognuno ne ritira una
     this.meno1 = opzioni.modo === 'meno1';
     this.fase = 'scegli';
     this.coppie = [null, null];
@@ -196,19 +196,19 @@ module.exports = {
     nome: 'Sasso carta forbice',
     tipo: 'tabellone',
     giocatori: [2],
-    descrizione: 'Il classico in due, al meglio di 3 o di 5. Anche con lucertola e Spock, e nel modo "Meno uno" di Squid Game.',
+    descrizione: 'Il classico in due, al meglio di 3 o di 5. Anche con lucertola e robot, e nel modo "Meno uno".',
     opzioni: [
       { id: 'meglio', nome: 'Partita', valori: [3, 5], etichette: ['Al meglio di 3', 'Al meglio di 5'], predefinito: 3 },
-      { id: 'variante', nome: 'Variante', valori: ['classica', 'estesa'], etichette: ['Classica', 'Con lucertola e Spock'], predefinito: 'classica' },
-      { id: 'modo', nome: 'Modo', valori: ['normale', 'meno1'], etichette: ['Normale', 'Meno uno (Squid Game)'], predefinito: 'normale' },
+      { id: 'variante', nome: 'Variante', valori: ['classica', 'estesa'], etichette: ['Classica', 'Con lucertola e robot'], predefinito: 'classica' },
+      { id: 'modo', nome: 'Modo', valori: ['normale', 'meno1'], etichette: ['Normale', 'Meno uno'], predefinito: 'normale' },
     ],
     regole: [
       'Si gioca in due. Ognuno sceglie in segreto la sua mossa; quando avete scelto entrambi le mani vengono rivelate insieme.',
       'Classica: il sasso rompe le forbici, le forbici tagliano la carta, la carta avvolge il sasso.',
-      'Con lucertola e Spock: in più la lucertola avvelena Spock e mangia la carta; Spock rompe le forbici e vaporizza il sasso; il sasso schiaccia la lucertola; le forbici decapitano la lucertola; la carta smentisce Spock.',
+      'Con lucertola e robot: in più la lucertola arrugginisce il robot e mangia la carta; il robot rompe le forbici e sbriciola il sasso; il sasso schiaccia la lucertola; le forbici decapitano la lucertola; la carta inceppa il robot.',
       'Se scegliete la stessa mossa la mano è pari e si rigioca.',
       'Al meglio di 3 vince chi arriva per primo a 2 mani vinte; al meglio di 5 chi arriva a 3.',
-      'Modo "Meno uno" (come la sfida del Reclutatore in Squid Game): ognuno sceglie in segreto una mossa per ciascuna delle due mani. Poi si mostrano tutte e quattro le mani insieme e ognuno, guardando quelle dell\'altro, ritira in segreto una delle sue ("meno uno"). Si confrontano le due mani rimaste; se sono uguali la mano si rigioca da capo. A fine partita chi perde viene eliminato, come nella serie.',
+      'Modo "Meno uno" (una sfida a eliminazione): ognuno sceglie in segreto una mossa per ciascuna delle due mani. Poi si mostrano tutte e quattro le mani insieme e ognuno, guardando quelle dell\'altro, ritira in segreto una delle sue ("meno uno"). Si confrontano le due mani rimaste; se sono uguali la mano si rigioca da capo. A fine partita chi perde viene eliminato.',
       'Il computer non vede la tua scelta: il difficile però ricorda le tue abitudini e prova a prevederti. Nel Meno uno il facile tiene una mano a caso, il medio tiene quella che vince contro più mani dell\'altro, il difficile pensa anche a quale mano terrai tu.',
     ],
   },

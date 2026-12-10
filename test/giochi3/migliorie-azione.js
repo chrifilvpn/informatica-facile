@@ -1,5 +1,5 @@
 // SISTEMAZIONI dei giochi d'azione e strategia (27/10/2026): Go che aspetta il computer al conteggio, computer
-// difficile che pensa in un thread a parte, Calza dei Dadi bugiardi, vita dei mostri di Difesa, Stick War (guardia,
+// difficile che pensa in un thread a parte, Calza dei Dadi bugiardi, vita dei mostri di Difesa, Guerra dei bastoncini (guardia,
 // chi esce, computer del tavolo, scritte), round della bambola-giocatore di Stella, disco fermo dell'Air Hockey,
 // categoria Rompicapo.
 const assert = require('assert');
@@ -58,7 +58,7 @@ const { GIOCHI } = require('../../giochi');
     assert.ok(Math.abs(vita(11) / vita(10) - 1.08) < 1e-9 && Math.abs(vita(20) / vita(19) - 1.08) < 1e-9, 'poi +8%');
   }
 
-  // ---- Stick War ----
+  // ---- Guerra dei bastoncini ----
   {
     const M = GIOCHI.stickwar, { LIVELLI } = M._test;
     // la guardia di Medusa resta a difendere e non conta per decidere l'attacco
@@ -81,7 +81,7 @@ const { GIOCHI } = require('../../giochi');
     g.vinto = 0; g.chiudi();
     assert.ok(/Medusa, regina del Chaos sconfitta!/.test(g.risultato.titolo), g.risultato.titolo);
     const g2 = M.crea({ n: 1, opzioni: { livello: 2 }, bot: [null] }); g2.vinto = 0; g2.chiudi();
-    assert.ok(/Archidonis del bosco sconfitti!/.test(g2.risultato.titolo), g2.risultato.titolo);
+    assert.ok(/Arcieri del bosco sconfitti!/.test(g2.risultato.titolo), g2.risultato.titolo);
   }
 
   // ---- Stella: con la bambola-giocatore tutti la fanno lo stesso numero di volte ----
@@ -112,5 +112,5 @@ const { GIOCHI } = require('../../giochi');
     for (const id of ['scacchi', 'go', 'draghi']) assert.strictEqual(GIOCHI[id].meta.categoria, 'strategia', id);
   }
 
-  console.log('✓ Sistemazioni azione/strategia: Go aspetta il computer al conteggio, computer difficile a parte, Calza, vita dei mostri, Stick War (guardia, chi esce, squadre, scritte), round di Stella, disco fermo, Rompicapo');
+  console.log('✓ Sistemazioni azione/strategia: Go aspetta il computer al conteggio, computer difficile a parte, Calza, vita dei mostri, Guerra dei bastoncini (guardia, chi esce, squadre, scritte), round di Stella, disco fermo, Rompicapo');
 })().catch((e) => { console.error(e); process.exit(1); });

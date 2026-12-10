@@ -490,7 +490,7 @@ module.exports = {
     tipo: 'tabellone',
     giocatori: [2, 4],
     descrizione: 'Porta la tua pedina dall\'altra parte della tavola 9×9, mettendo muri per allungare la strada agli altri.',
-    alias: ['quoridor', 'muri', 'labirinto', 'pedine e muri', 'corridoio'],
+    alias: ['muri', 'labirinto', 'pedine e muri', 'corridoio'],
     opzioni: [],
     regole: [
       'Si gioca su una tavola di 9×9 caselle, in 2 o in 4. Ognuno parte dal centro del suo lato e deve arrivare per primo in una casella qualsiasi del lato opposto.',

@@ -1,4 +1,4 @@
-// Il trucco segreto nei giochi del gruppo "azione2": giochi d'azione in tempo reale, i giochi di Squid Game e Draghi e
+// Il trucco segreto nei giochi del gruppo "azione2": giochi d'azione in tempo reale, i giochi di Sfide estreme e Draghi e
 // Segrete. Nei giochi in tempo reale il vantaggio dura il round in corso (al massimo 25-30 secondi di gioco), poi il
 // trucco si spegne; a Draghi e Segrete il prossimo d20 del personaggio è un 20 naturale.
 const assert = require('assert');
@@ -180,7 +180,7 @@ try {
     gioca(g, 0.5);
     assert.ok(!g.e[0].fuori, 'patata: in mano al truccato non scoppia');
   }
-  // ---- pong a quattro: la porta del truccato respinge la pallina ----
+  // ---- racchette a quattro: la porta del truccato respinge la pallina ----
   {
     const g = crea('pong4', 2, {}, [null, 'medio']);
     T.arma(g, 0);
@@ -271,4 +271,4 @@ try {
 } finally {
   Date.now = veroNow;
 }
-console.log('✓ Trucco nei giochi d\'azione e di Squid Game: stella, fune, dalgona, buio, ponte, biglie, calamaro, asteroidi, battitura, bomberman, calcetto, carri, corsa, patata, pong4, slither, tron, hockey, draghi');
+console.log('✓ Trucco nei giochi d\'azione e di Sfide estreme: stella, fune, dalgona, buio, ponte, biglie, calamaro, asteroidi, battitura, bomberman, calcetto, carri, corsa, patata, pong4, slither, tron, hockey, draghi');

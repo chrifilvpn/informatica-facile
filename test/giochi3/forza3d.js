@@ -1,4 +1,4 @@
-// FORZA 4 IN 3D: le 76 linee, gravità nei pioli, vittoria in tutte le direzioni, pareggio a cubo pieno, annulla e
+// QUATTRO IN FILA 3D: le 76 linee, gravità nei pioli, vittoria in tutte le direzioni, pareggio a cubo pieno, annulla e
 // partite tra computer.
 const assert = require('assert');
 process.env.TEST_VELOCE = process.env.TEST_VELOCE || '1';
@@ -54,5 +54,5 @@ assert.strictEqual(sette, 16); assert.strictEqual(quattro, 48);
   for (let k = 0; k < 100; k++) mf += sfida('medio', 'facile', k);
   for (let k = 0; k < 24; k++) dm += sfida('difficile', 'medio', k);
   assert.ok(mf > 80 && dm > 13, `medio-facile ${mf}, difficile-medio ${dm}`);
-  console.log(`✓ Forza 4 in 3D: 76 linee (angoli e centri su 7), palline che scendono, piolo pieno, vittoria sul piolo e sulla diagonale del cubo, annulla; partite tra computer: medio-facile ${mf}/100, difficile-medio ${dm}/24 (${Date.now() - t0} ms)`);
+  console.log(`✓ Quattro in fila 3D: 76 linee (angoli e centri su 7), palline che scendono, piolo pieno, vittoria sul piolo e sulla diagonale del cubo, annulla; partite tra computer: medio-facile ${mf}/100, difficile-medio ${dm}/24 (${Date.now() - t0} ms)`);
 }

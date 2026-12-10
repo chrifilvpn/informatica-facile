@@ -1,4 +1,4 @@
-// ALIEN: ISOLATION 3D — le texture della Sevastopol disegnate a codice (niente immagini): pannelli beige anni '70,
+// STAZIONE ABISSO 3D — le texture della stazione Abisso disegnate a codice (niente immagini): pannelli beige anni '70,
 // corridoi a costole di metallo, piastrelle della Medicina, lamiere arrugginite dell'Ingegneria, pavimenti a griglia,
 // porte blindate con le strisce gialle e nere, armadietti con le feritoie, schermi a tubo catodico verdi, casse.
 import * as THREE from '/js/three.module.min.js';
@@ -64,7 +64,7 @@ const MURI = {
     g.fillStyle = '#857a66'; for (let y = S * 0.25; y < S * 0.45; y += 9) g.fillRect(S * 0.61, y, S * 0.26, 4);
     // targhette
     g.fillStyle = '#d9d0bb'; g.fillRect(S * 0.08, S * 0.26, 110, 34); g.strokeStyle = '#4a4236'; g.lineWidth = 2; g.strokeRect(S * 0.08, S * 0.26, 110, 34);
-    scritta(g, 'SEVASTOPOL', S * 0.08 + 8, S * 0.26 + 15, 13); scritta(g, `SEZ. ${Math.floor(r() * 90 + 10)}-${'ABCDEFG'[Math.floor(r() * 7)]}`, S * 0.08 + 8, S * 0.26 + 29, 11);
+    scritta(g, 'ABISSO', S * 0.08 + 8, S * 0.26 + 15, 13); scritta(g, `SEZ. ${Math.floor(r() * 90 + 10)}-${'ABCDEFG'[Math.floor(r() * 7)]}`, S * 0.08 + 8, S * 0.26 + 29, 11);
     rivetti(g, 16, S * 0.2, S - 16, S * 0.54, 64, r);
     sporco(g, S, S, r); rumore(g, S, S, r);
     return c;
@@ -174,7 +174,7 @@ function porta(r) {
   g.fillStyle = '#3d403e'; g.fillRect(S * 0.1, S * 0.1, S * 0.8, S * 0.28); g.fillRect(S * 0.1, S * 0.62, S * 0.8, S * 0.28);
   g.fillStyle = '#6c706c'; g.fillRect(S * 0.12, S * 0.12, S * 0.76, S * 0.24); g.fillRect(S * 0.12, S * 0.64, S * 0.76, S * 0.24);
   rivetti(g, S * 0.15, S * 0.15, S * 0.85, S * 0.33, 40, r); rivetti(g, S * 0.15, S * 0.67, S * 0.85, S * 0.85, 40, r);
-  scritta(g, 'SEVASTOPOL', S * 0.3, S * 0.27, 34, 'rgba(25,25,22,.75)');
+  scritta(g, 'ABISSO', S * 0.3, S * 0.27, 34, 'rgba(25,25,22,.75)');
   sporco(g, S, S, r, 1); rumore(g, S, S, r, 0.06);
   return c;
 }
@@ -239,7 +239,7 @@ export function crea() {
   const cc = cassa(r); out.cassa = { map: tex(cc), bump: bump(cc) };
   const cg = generatore(r); out.generatore = { map: tex(cg), bump: bump(cg) };
   out.schermi = [
-    'SEEGSON SYSTEMS\n> APOLLO: CONNESSO\n> STAZIONE SEVASTOPOL\n> STATO: EMERGENZA\n> ENERGIA: 31%\n> _',
+    'SEEGSON SYSTEMS\n> CUSTODE: CONNESSO\n> STAZIONE ABISSO\n> STATO: EMERGENZA\n> ENERGIA: 31%\n> _',
     'SEEGSON\n> REGISTRO EQUIPAGGIO\n> 1.118 PERSONE\n> ...NESSUNA RISPOSTA\n> RIPROVA? S/N\n> _',
     'WEYLAND-YUTANI\n> NOSTROMO 180924609\n> SCATOLA NERA\n> RECUPERATA\n> TORRENS IN ATTESA\n> _',
     'MARSHAL WAITS:\n> RESTARE IN CASA\n> CHIUDERE LE PORTE\n> NON USARE I\n> CONDOTTI\n> _',

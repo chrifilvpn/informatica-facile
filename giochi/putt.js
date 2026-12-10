@@ -571,13 +571,13 @@ module.exports = {
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Minigolf in 3D (solo al computer) con sette course: Classica, Pirati, Ghiaccio, Giungla, Spazio, Colline e l\'Open Course. Tutti tirano insieme, con quindici superpoteri. Vince chi fa meno colpi.',
-    alias: ['putt party', 'putt party 3d', 'minigolf', 'minigolf 3d', 'golf', 'mini golf', 'putt', 'golf 3d'],
+    alias: ['minigolf', 'minigolf 3d', 'golf', 'mini golf', 'putt', 'golf 3d'],
     opzioni: [
       { id: 'course', nome: 'Course da giocare', valori: [1, 3, 5, 7], etichette: ['1 course (6 buche)', '3 course (18 buche)', '5 course (30 buche)', 'Tutte e 7 (42 buche)'], predefinito: 1 },
       { id: 'prima', nome: 'Course', valori: ['casuale', 'classica', 'pirati', 'ghiaccio', 'giungla', 'spazio', 'colline', 'open'], etichette: ['A caso', 'Classica', 'Spiaggia dei pirati', 'Ghiaccio', 'Tempio nella giungla', 'Spazio', 'Le colline', 'Open Course'], predefinito: 'casuale' },
     ],
     regole: [
-      'Minigolf in 3D da soli o tra amici (niente computer). Si gioca solo al computer, con mouse e tastiera: dal telefono il gioco non parte (come Alien: Isolation 3D) e il tuo posto resta fermo.',
+      'Minigolf in 3D da soli o tra amici (niente computer). Si gioca solo al computer, con mouse e tastiera: dal telefono il gioco non parte (come Stazione Abisso 3D) e il tuo posto resta fermo.',
       'Sette course, ognuna col suo mondo: Classica (le buche di sempre), Spiaggia dei pirati (mare, palme, casse, relitti, passerelle per saltare), Ghiaccio (piste che scivolano, neve che frena, pinguini che camminano), Tempio nella giungla (sabbie mobili, statue, tronchi che girano, il fiume da saltare), Spazio (asteroidi, buchi neri che attirano la pallina, portali), Le colline (dossi, conche e salite, pecore che pascolano, balle di fieno) e l\'Open Course (vedi sotto).',
       'Nella lobby si sceglie quante course giocare di fila (1, 3, 5 o tutte e 7) e, se si vuole, con quale cominciare. Ogni course ha da 11 a 13 buche disegnate: a ogni partita se ne giocano 6 estratte a caso.',
       'Open Course: una mappa unica e grande, una corsia a serpentina con 6 buche in fila (si parte dove era la buca prima). Ci sono rampe per saltare l\'acqua e i muretti, tubi che passano sotto le altre corsie e ti portano alla fila dopo (attenzione: lontano dalla buca giusta), respingenti, mulini e ostacoli che si muovono.',

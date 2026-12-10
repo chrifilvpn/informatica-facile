@@ -139,7 +139,7 @@ module.exports = {
     pausaBoss: true,
     giocatori: [2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Uno in cima rotola giù i massi, gli altri salgono schivandoli. Chi viene preso scivola indietro!',
-    alias: ['massi', 'montagna', 'schiva', 'rocce', 'mario party', 'sassi'],
+    alias: ['massi', 'montagna', 'schiva', 'rocce', 'sassi'],
     opzioni: [{ id: 'round', nome: 'Round', valori: [0, 2, 4], etichette: ['Ognuno tira una volta', '2 round', '4 round'], predefinito: 0 }],
     regole: [
       'A ogni round uno è in cima alla montagna e tira i massi; tutti gli altri partono dal basso e devono arrivare in cima. Chi tira cambia a ogni round: di solito ognuno lo fa una volta.',

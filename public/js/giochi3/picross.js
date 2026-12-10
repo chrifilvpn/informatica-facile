@@ -1,4 +1,4 @@
-// PICROSS A COLORI: tavolozza in alto (colori e croce), indizi colorati a sinistra e sopra (si spengono quando la fila
+// NONOGRAM A COLORI: tavolozza in alto (colori e croce), indizi colorati a sinistra e sopra (si spengono quando la fila
 // è giusta), griglia a quadretti con una linea più marcata ogni 5. Si colora toccando o trascinando; le mosse si
 // vedono subito, prima della risposta del server.
 (() => {

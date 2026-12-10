@@ -1,4 +1,4 @@
-// FORZA 4 IN 3D: la base di legno vista in prospettiva (obliqua) con i 16 pioli e le palline infilate; sotto, i
+// QUATTRO IN FILA 3D: la base di legno vista in prospettiva (obliqua) con i 16 pioli e le palline infilate; sotto, i
 // quattro piani visti dall'alto (per vedere bene le diagonali). Si tocca un piolo, o una casella di un piano.
 (() => {
   const { esc, primaVolta, suono } = window.Nuovi;

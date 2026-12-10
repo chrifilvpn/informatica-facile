@@ -1,4 +1,4 @@
-// ALLEGRO CHIRURGO: un percorso stretto da seguire trascinando il mouse o il dito, senza toccare i bordi.
+// MANO FERMA: un percorso stretto da seguire trascinando il mouse o il dito, senza toccare i bordi.
 // Tutti hanno lo stesso percorso nello stesso momento: vince il round chi arriva prima. Se tocchi il bordo (o lasci
 // andare il mouse o il dito) ricominci da zero, dalla partenza. In tempo reale: il browser controlla i bordi al
 // volo e manda al server la posizione; il server ricalcola l'avanzamento e rifiuta i salti impossibili.
@@ -367,13 +367,13 @@ class Chirurgo {
 module.exports = {
   meta: {
     id: 'chirurgo',
-    nome: 'Allegro chirurgo',
+    nome: 'Mano ferma',
     tipo: 'tabellone',
     tempoReale: true,
     pausaBoss: true,
     giocatori: [1, 2, 3, 4, 5, 6, 7, 8],
     descrizione: 'Trascina il mouse o il dito lungo il percorso senza toccare i bordi. Se tocchi, si ricomincia!',
-    alias: ['chirurgo', 'operation', 'filo', 'mano ferma', 'percorso', 'labirinto', 'buzz wire'],
+    alias: ['chirurgo', 'filo', 'mano ferma', 'percorso', 'labirinto', 'buzz wire'],
     opzioni: [
       { id: 'difficolta', nome: 'Difficoltà', valori: ['normale', 'facile', 'difficile', 'esperto', 'impossibile', 'estremo'], etichette: ['Normale', 'Facile', 'Difficile', 'Esperto', 'Impossibile', 'Impossibile estremo'], predefinito: 'normale' },
       { id: 'round', nome: 'Round', valori: ROUND, etichette: ['3 percorsi', '1 percorso', '5 percorsi'], predefinito: 3 },
